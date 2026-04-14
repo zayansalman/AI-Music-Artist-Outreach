@@ -1,42 +1,79 @@
-# Article Digest -- Zayan Khan
+# Article / Proof-Point Digest — Zayan Khan
 
-*Compact proof points. Updated manually as press / credits accumulate. Music-Ops reads this alongside `epk.md` on every evaluation and pitch. KEEP NUMBERS ACCURATE.*
+*Cite-ready proof points. Every metric here must match `epk.md` and `config/profile.yml` exactly. When drafting pitches, quote from this file — do not invent numbers, do not round up.*
 
-## Headline metrics
+## Top-line metrics
 
-- 500K+ total plays across platforms (as of *[date]*)
-- 10+ years active (since 2014)
-- 3 artist aliases spanning club / bass / cinematic electronic
-- Based Dhaka, BD; previously London (UK)
+- **500,000+** total plays across all projects and platforms
+- **10+ years** active (since 2014)
+- **3 distinct projects:** Zayan Khan (solo, 2020–present), Bedheadz (2014–2019), Fantasy Induced × MESSUP (collaboration)
+- **Live format:** duo — **Zayan Khan × SupahFunk** (DJing + live saxophone / guitar / grooveboxes)
 
-## Press quotes
+## Per-track numbers (verified)
 
-*(Fill in as features land. Format: "<quote>" -- <outlet>, <date>, <link>.)*
+| Track | Project | Platform | Plays | Year |
+|-------|---------|----------|-------|------|
+| Circles | Bedheadz (feat. Albab Rana & Samin Al Sabah) | YouTube | 180,000+ | 2016 |
+| Shakle Habetek (ZK Remix) | Zayan Khan | YouTube | 100,000+ | — |
+| AGONY | Fantasy Induced × MESSUP | SoundCloud | 80,500 | 2018 |
+| Circles | Bedheadz | SoundCloud | 50,000+ | 2016 |
+| Same Old Reason | Zayan Khan | SoundCloud | 26,900 | — |
+| think & feel | Zayan Khan | Spotify | 9,157 | 2022 |
+| LOVERBOY | Zayan Khan | Spotify | 5,682 | 2024 |
+| Loverboy Re-Work | Zayan Khan | SoundCloud | 4,800 | — |
+| EKAKI MON (feat. Kadin) | Zayan Khan | Spotify | 2,533 | 2025 |
+| Cigarette Smile (feat. SZH) | Zayan Khan | Spotify | 1,102 | 2025 |
 
-## Standout shows
+## Press features (to cite)
 
-*(Fill in as shows happen. Format: <festival/venue>, <city>, <date>, <set format>, <audience size if known>.)*
+### Homegrown India
+> Featured in "8 Emerging Bangladeshi Musicians You Should Be Listening To Right Now"
+> — Homegrown India
 
-## Radio / mix credits
+### Border Movement
+> Featured in "New Sounds From Dhaka & Beyond"
+> — Border Movement
 
-*(Fill in as mixes air. Format: <outlet>, <series>, <date>, <duration>, <link>.)*
+### Soundplate
+> "Circles" selected as a Featured Release
+> — Soundplate
 
-## Releases
+### MrDeepSense
+> First Bangladeshi act featured on the channel — "Circles" (Radio Edit)
+> — MrDeepSense
 
-*(Fill in catalogue. Format: <title>, <label or self>, <date>, <format>, <play count>.)*
+### GaanBangla TV
+> Bedheadz music video for "Circles" aired on national television — among the first Bangladeshi electronic acts to do so.
 
-## Awards / grants / residencies
+### Radio airplay
+- Radio Shadhin 92.4 FM (Dhaka)
+- Colors FM (Dhaka)
+- Sunset Studio Podcast
 
-*(Fill in as awarded.)*
+## Standout live moments
 
-## Scene credentials
+- **2017** — Opening slot for **Diplo** in Dhaka (as Bedheadz) — landmark moment for Bangladesh's electronic music scene
+- **2017+** — Closeup Volt (Bangladesh's largest nationally-sponsored concert series, Unilever)
+- Mixmag Lab Dhaka *(as Zayan Khan × SupahFunk / SupahFunk)*
+- Burning Crab Festival *(SupahFunk)*
+- Breakfast Club Dhaka, Butternote Jazz Cafe residency, Bhai Bhai Soundsystem, Pryzm
 
-- Berenberg / London -- career period with UK exposure to electronic-music scene.
-- Dhaka -- active local scene participant.
-- 3-alias discipline across 10 years demonstrates range without diluting positioning.
+## Positioning quotes (internal, for pitch reuse)
 
-## Signature talking points
+- **The duo line:** *"All live performances are delivered as Zayan Khan × SupahFunk — a duo combining live music creation, DJing, and live instrumental improvisation. Every set is a curated sonic journey — no requests, no open format."*
+- **The bridge line:** *"Neither fully diasporic nor fully local — Zayan carries a UK scene education back to Dhaka, and works as a practitioner at the source."*
+- **The decade line:** *"10+ years across three projects, 500K+ plays, and a live duo format that can't be replicated by pressing play."*
 
-- "South-Asian sonic DNA, UK club lineage, based at the source."
-- "Rare case of a South-Asian electronic artist who is neither fully diasporic nor fully local."
-- "Bridge between South Asia and global dance music."
+## Reference artists (for blog/playlist sits-alongside)
+
+Use one or two per pitch — don't stack:
+- **House / deep house:** Midland, Peach, Ross From Friends, Folamour
+- **Bass / UK club:** TSHA, India Jordan, Joy Orbison
+- **South Asian diaspora electronic:** Priya Ragu, Sainrosé, Jitwam, Nabihah Iqbal, Chhabi, Nooran Sisters × Karsh Kale (reference axis)
+- **Live-duo-with-saxophone comparatives:** FKJ (loose influence for SupahFunk), Masego (for live-electronic-instrument context)
+
+## Label / press tier references (for "I think this sits with…" framing)
+
+- Tier 1 (natural fit): Naya Beat, Krunk, Wild City label arm
+- Tier 2 (reach): Hyperdub, Planet Mu, Trule, Innervisions
+- Tier 3 (stretch / long-term): Ninja Tune, Brainfeeder, XL

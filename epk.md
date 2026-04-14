@@ -1,74 +1,128 @@
 # Zayan Khan -- EPK
 
-*This file is your master artist bio in markdown. Music-Ops reads it for every pitch, evaluation, and EPK PDF generation. Keep it updated. Numbers here should match `config/profile.yml` and `article-digest.md` exactly.*
+*Master artist bio in markdown. Music-Ops reads this for every pitch, evaluation, and EPK PDF. Keep it updated. Numbers here must match `config/profile.yml` and `article-digest.md` exactly. Source: https://zayankhanmusic.netlify.app*
 
 ## Hero tagline
 
-**Bangladeshi producer, London-trained, Dhaka-based.**
-Electronic music fusing South-Asian sonic DNA with contemporary club culture.
+**Electronic music producer & DJ from Dhaka, Bangladesh.**
+Versatile across house, deep house, techno, and electronic genres since 2014. Live shows always performed as the duo **Zayan Khan × SupahFunk**.
 
 ## One-liner
 
-Zayan Khan is an electronic producer and DJ bridging South Asian sounds with global dance music. 10+ years active, 500K+ plays, three artist aliases spanning club, bass, and cinematic electronic.
+Zayan Khan is an electronic music producer, DJ, and audio engineer from Dhaka. 10+ years active, 500K+ total plays, three distinct projects (solo / Bedheadz / Fantasy Induced × MESSUP). All live shows delivered as **Zayan Khan × SupahFunk** — a production+DJ+live-instrumental duo.
 
-## Short bio (80 words -- for festival lineups, playlist submissions)
+## Short bio (80 words)
 
-Zayan Khan is an electronic producer and DJ based in Dhaka, Bangladesh. Formerly based in London, he fuses South-Asian instrumentation with UK club-music lineage -- garage, bass, and cinematic house. Active since 2014, Zayan has clocked 500K+ plays across three artist aliases and is building a bridge between South Asia and the global electronic conversation. His work has been covered across regional and international press, and his sets are a blend of tradition and forward-motion club music.
+Zayan Khan is an electronic producer, DJ, and audio engineer from Dhaka, Bangladesh. Active since 2014, he works across three projects: **Zayan Khan** (solo, 2020–present), **Bedheadz** (duo with Kadin, 2014–2019), and **Fantasy Induced × MESSUP** (collaborative alias). His 2016 Bedheadz single "Circles" crossed 180K YouTube and 50K SoundCloud plays, aired on GaanBangla TV, and led to an opening slot for **Diplo in Dhaka (2017)**. All live shows are performed as **Zayan Khan × SupahFunk**.
 
-## Long bio (~180 words -- for press interviews, label submissions)
+## Long bio (~180 words — press / label submissions)
 
-Zayan Khan is an electronic music producer and DJ moving between Dhaka, Bangladesh -- where he is currently based -- and London, where he spent formative years. Active since 2014, Zayan has spent a decade threading South-Asian instrumentation and vocal traditions through UK dance-music lineage: garage, bass, house, and the cinematic end of club music. His catalogue spans three artist aliases, with 500K+ total plays across platforms and a presence that has grown in step with the rise of South-Asian electronic music on the global stage.
+Zayan Khan is an electronic music producer, DJ, and audio engineer from Dhaka, Bangladesh, active since 2014 across three distinct projects: **Zayan Khan** (solo productions, 2020–present), **Bedheadz** (duo with Kadin, 2014–2019), and **Fantasy Induced / MESSUP** (collaborative alias with longtime partner MESSUP).
 
-What distinguishes Zayan from most South-Asian electronic artists is that he is neither fully diasporic nor fully local -- he carries a UK scene education back to Dhaka, and works as a practitioner *at the source*. His music reflects that duality: warm, detailed, dance-floor-ready, and culturally specific without being decorative.
+His breakout moment came as Bedheadz, when "Circles" (feat. Albab Rana & Samin Al Sabah) surpassed 180,000 YouTube views and 50,000 SoundCloud plays, earning features on MrDeepSense, Soundplate, and Homegrown India. The track's music video aired on GaanBangla TV, making Bedheadz one of the first Bangladeshi electronic acts on national television. In 2017, Bedheadz opened for **Diplo in Dhaka** — a landmark moment for Bangladesh's electronic music scene — and performed at Closeup Volt, the country's largest nationally-sponsored concert series (Unilever).
 
-Zayan is available for international bookings with standard artist-visa lead-time, and is actively submitting to labels and festivals that share his sonic axis.
+Zayan holds a BSc in Business from Brunel University London and worked in London's financial sector at Berenberg before returning to Dhaka. Live shows are performed as **Zayan Khan × SupahFunk**, combining DJing with live instrumentation.
 
-## Metrics (cite-ready)
+## The Live Show — Zayan Khan × SupahFunk (verbatim from EPK)
 
-- 10+ years active (since 2014)
-- 500K+ total plays across platforms
-- 3 artist aliases
-- Based in Dhaka, Bangladesh (Bangladeshi passport)
-- Previously London-based
+> All live performances are delivered as **Zayan Khan × SupahFunk** — a duo combining live music creation, DJing, and live instrumental improvisation. Together, they build sets in real time using saxophone, guitar, grooveboxes, and carefully selected electronic tracks. Every set is a curated sonic journey — no requests, no open format. The duo controls the arc from start to finish, creating moments that can't be replicated by pressing play.
+
+### SupahFunk (Shadwaan) — live partner
+
+**SupahFunk is Shadwaan** — a live electronic artist from Dhaka whose journey started with rock guitar, wound through Pink Floyd, FKJ, and left-field breakbeat techno, and arrived at a singular sound: repetitive, groove-driven house music with extended sections that create space for live instrumental jamming. He plays saxophone, guitar, and grooveboxes.
+
+Shadwaan is also founder of **Sauce.koi** (band booking) and **Off Record** (grassroots electronic events), resident artist at **Butternote Jazz Cafe**, and has performed at Burning Crab Festival, Mixmag Lab Dhaka, Breakfast Club Dhaka, Bhai Bhai Soundsystem, and Pryzm. 6+ releases on Spotify (Bondhua, Maya Lagaise, Priyotoma Megh, Dreams).
+
+**→ Hard booking rule: no solo live bookings for Zayan Khan. All live = duo.** Solo bookings are for DJ sets only when explicitly scoped as such; otherwise the offer goes to Zayan × SupahFunk.
+
+## Metrics (cite-ready, from EPK)
+
+### Overall
+- **500K+** total plays across platforms
+- **10+ years active** (since 2014)
+- **3 projects**: Zayan Khan (solo) / Bedheadz / Fantasy Induced × MESSUP
+
+### Per track
+- **180K+** YouTube — *Circles* (Bedheadz, 2016)
+- **100K+** YouTube — *Shakle Habetek (ZK Remix)*
+- **80.5K** SoundCloud — *AGONY* (Fantasy Induced × MESSUP, 2018)
+- **50K+** SoundCloud — *Circles* (Bedheadz)
+- **26.9K** SoundCloud — *Same Old Reason*
+- **9,157** Spotify — *think & feel* (highest-performing solo Spotify)
+- **5,682** Spotify — *LOVERBOY*
+- **4.8K** SoundCloud — *Loverboy Re-Work*
+- **2,533** Spotify — *EKAKI MON*
+- **1,102** Spotify — *Cigarette Smile*
+
+## Selected releases
+
+- **2026** — *By My Side* (Zayan Khan, solo)
+- **2025** — *Sad Dance Music* EP (4 tracks); *BOL NA*; *EKAKI MON* (feat. Kadin); *Cigarette Smile* (feat. SZH); *"1"* (feat. ZTC & tbcg)
+- **2024** — *LOVERBOY*; *Circles (Remastered)*
+- **2022** — *think & feel*
+- **~2020** — *Shakle Habetek (ZK Remix)*
+- **2018** — *AGONY* (Fantasy Induced × MESSUP)
+- **2016** — *Circles* (Bedheadz feat. Albab Rana & Samin Al Sabah); *And You Know* (Bedheadz)
+
+## Selected shows & residencies
+
+- **2017** — Opening slot for **Diplo** in Dhaka (as Bedheadz)
+- **2017+** — **Closeup Volt** (Unilever national concert series)
+- Burning Crab Festival (SupahFunk)
+- Mixmag Lab Dhaka (SupahFunk)
+- Breakfast Club Dhaka
+- Butternote Jazz Cafe (SupahFunk residency)
+- Bhai Bhai Soundsystem; Pryzm
+
+## Press features
+
+- **Homegrown India** — *8 Emerging Bangladeshi Musicians You Should Be Listening To Right Now*
+- **Border Movement** — *New Sounds From Dhaka & Beyond*
+- **Soundplate** — *Circles* (Featured Release)
+- **MrDeepSense** — First Bangladeshi act featured ("Circles" Radio Edit)
+- **GaanBangla TV** — Circles music video aired on national television
+- **Radio Shadhin 92.4 FM**, **Colors FM** — airplay
+- **Sunset Studio Podcast**
 
 ## Sonic DNA
 
-- **Foundations:** UK garage, bass, deep house, cinematic electronic
-- **South-Asian palette:** tabla, sitar, qawwali-adjacent vocals, film-score-era strings
-- **Contemporary anchors:** deep-house grooves, club-ready drums, 120-128 BPM headroom
-- **Cinematic textures** across all three aliases
-
-## Selected credits
-
-*(Fill in -- festivals played, labels released on, radio mixes, press features. Each line: year - venue/outlet - format - territory.)*
-
-## Press quotes
-
-*(Fill in from `article-digest.md`. Each quote: "…" -- Outlet, Date.)*
+- **Core:** house, deep house, techno, electronic — groove-driven, club-ready
+- **Live (duo):** repetitive groove-forward house with extended jam sections; live saxophone, guitar, grooveboxes layered over DJ'd selections; curated arc, no requests
+- **South-Asian palette** (solo releases): Bengali vocals, regional instrumentation woven into contemporary club production
+- **BPM headroom:** 118–128
 
 ## Links
 
-- Website / EPK: https://zayankhanmusic.netlify.app
-- Spotify: *(fill)*
-- Bandcamp: *(fill)*
-- SoundCloud: *(fill)*
-- Instagram: *(fill)*
-- YouTube: *(fill)*
-- Booking: zayan_k@icloud.com
+- **Website / EPK:** https://zayankhanmusic.netlify.app
+- **Spotify:** https://open.spotify.com/artist/4oVuqDzKMv1OFaYbiyqqN5
+- **Apple Music:** https://music.apple.com/us/artist/zayan-khan/1529037891
+- **SoundCloud (current):** https://soundcloud.com/zayankhan
+- **SoundCloud (Bedheadz legacy):** https://soundcloud.com/bedheadz
+- **TIDAL:** https://tidal.com/browse/artist/14998592
+- **Deezer:** https://www.deezer.com/en/artist/57921152
+- **Instagram:** https://www.instagram.com/zayan_k
+- **Instagram (Bedheadz legacy):** https://www.instagram.com/bedheadzmusic
+
+### SupahFunk (live partner)
+- **Shadwaan / SupahFunk** (Spotify, Sauce.koi, Butternote Jazz Cafe — see notes in `modes/_profile.md`)
 
 ## Territory & availability
 
 - **Based:** Dhaka, Bangladesh (BD passport)
-- **Available for bookings in:** South Asia, SE Asia, GCC on standard notice; EU / UK / NA with full cost coverage + artist-visa invitation letter (EU: 6 weeks lead-time; US/CA: 90+ days lead-time).
-- **Hard filter:** EU/NA bookings require promoter coverage of round-trip flights, hotel, per-diem, ground transport, and a visa invitation letter.
+- **Available for:** DJ sets (solo ok), live duo performances (Zayan Khan × SupahFunk), festival bookings, collaborations, sync licensing — worldwide.
+- **South Asia / SE Asia / GCC:** standard notice
+- **EU / UK / NA:** costs-covered only — promoter must cover round-trip flights × 2 (for duo), hotel, per-diem, ground transport, and artist-visa invitation letters. EU lead-time 6 weeks; US/CA lead-time 90+ days.
 
-## Rider (short)
+**Hard filter:** EU/NA bookings require promoter coverage of travel × 2 (duo), hotel, per-diem, ground transport, visa invitation letters. Scope clearly whether a booking is DJ-solo or duo-live — they are priced differently.
 
-*(Fill in -- technical rider, hospitality, accommodation standard.)*
+## Education & background
+
+- **BSc Business**, Brunel University London
+- **Berenberg Bank** (London financial sector) before returning to Dhaka
+- Active in Dhaka's electronic music scene since 2014
 
 ## Contact
 
-- **Booking:** zayan_k@icloud.com
-- **Press / interviews:** zayan_k@icloud.com
-- **Label A&R / demo:** zayan_k@icloud.com
-- **Sync / licensing:** zayan_k@icloud.com
+- **Booking / management / press / sync:** zayan_k@icloud.com
+- **Website:** https://zayankhanmusic.netlify.app
+- **Available for:** DJ sets, live duo performances, festival bookings, collaborations, sync licensing — worldwide.

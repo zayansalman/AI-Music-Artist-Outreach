@@ -3,7 +3,7 @@ name: music-ops
 description: AI music-career command center -- evaluate gigs/labels/grants, generate EPKs, scan portals, track submissions
 user_invocable: true
 args: mode
-argument-hint: "[scan | deep | epk | gig | compare | pitch | batch | tracker | pipeline | outreach | release | collab | patterns | followup]"
+argument-hint: "[scan | deep | epk | gig | compare | pitch | promo | batch | tracker | pipeline | outreach | release | collab | patterns | followup]"
 ---
 
 # music-ops -- Router
@@ -26,6 +26,7 @@ Determine the mode from `{{mode}}`:
 | `tracker` | `tracker` |
 | `pipeline` | `pipeline` |
 | `pitch` | `pitch` |
+| `promo` | `promo` |
 | `scan` | `scan` |
 | `batch` | `batch` |
 | `patterns` | `patterns` |
@@ -54,6 +55,7 @@ Available commands:
   /music-ops collab        → Evaluate a collab or remix idea
   /music-ops tracker       → Submission status overview
   /music-ops pitch         → Draft a pitch (label / promoter / press / playlist / sync)
+  /music-ops promo         → Launch a promo campaign — blogs / playlists / radio / YT (plays + views)
   /music-ops scan          → Scan portals and discover new opportunities
   /music-ops batch         → Batch evaluation with parallel workers
   /music-ops patterns      → Analyse rejection / silence patterns
@@ -71,7 +73,7 @@ After determining the mode, load these files before executing:
 ### Modes that require `_shared.md` + their mode file:
 Read `modes/_shared.md` + `modes/_profile.md` + `modes/{mode}.md`
 
-Applies to: `auto-pipeline`, `gig`, `compare`, `epk`, `outreach`, `pitch`, `pipeline`, `scan`, `batch`.
+Applies to: `auto-pipeline`, `gig`, `compare`, `epk`, `outreach`, `pitch`, `promo`, `pipeline`, `scan`, `batch`.
 
 ### Standalone modes (only their mode file + `_profile.md`):
 Read `modes/_profile.md` + `modes/{mode}.md`

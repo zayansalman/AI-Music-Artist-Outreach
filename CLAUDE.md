@@ -58,6 +58,7 @@ AI-powered music-career automation built on Claude Code: opportunity pipeline tr
 | `/music-ops collab` | Evaluate a collab/remix idea against North Star |
 | `/music-ops tracker` | Submission status overview |
 | `/music-ops pitch` | Draft a pitch email for a specific target |
+| `/music-ops promo` | Launch a promo campaign — blogs, playlists, radio, YouTube, curators (plays + views) |
 | `/music-ops scan` | Scan portals for new opportunities |
 | `/music-ops batch` | Batch-evaluate multiple pending opportunities in parallel |
 | `/music-ops patterns` | Analyse rejection / silence patterns; improve targeting |
@@ -76,18 +77,27 @@ On session start, check silently:
 
 If ANY are missing -> short onboarding: ask for the missing pieces, create them, confirm.
 
+## Duo Policy — HARD RULE
+
+**All LIVE PERFORMANCES are delivered as the duo `Zayan Khan × SupahFunk`.** Never draft a solo-live pitch for Zayan alone. Use `duo_live_*` and `festival_duo` fee bands, not `dj_solo_club`. For EU/NA, require promoter coverage for TWO artists (travel × 2, hotel nights × 2, visa invitation letters × 2).
+
+**Exception:** opportunity is explicitly scoped as a **DJ set only** (no live instruments, no stage setup for them) → solo Zayan is fine and the `dj_solo_club` band applies. When unclear, ask the promoter.
+
+SupahFunk (real name: Shadwaan) plays saxophone, guitar, and grooveboxes. He founded Sauce.koi and Off Record, is resident at Butternote Jazz Cafe, and has played Burning Crab Festival and Mixmag Lab Dhaka. Full details in `modes/_profile.md` and `epk.md`.
+
 ## Archetypes (Opportunity Types)
 
-Every incoming opportunity is classified into one of these seven archetypes (or a hybrid of two):
+Every incoming opportunity is classified into one of these eight archetypes (or a hybrid). **Gigs are one of four equal pillars — releases, streams/promo, and grants carry the same weight.** Music-Ops is not a gig-finder only; it's the full career pipeline.
 
 | Archetype | Signals |
 |-----------|---------|
-| **Festival** | Multi-stage, public-facing, fee + travel + accommodation expected |
-| **Club / Residency** | Single venue, booking fee, city-based |
-| **Label Release** | Demo submission, A&R, EP/LP/single contract |
-| **Sync / Licensing** | Film, TV, games, ads, brand content |
+| **Festival** | Multi-stage, public-facing, fee + travel + accommodation expected (→ duo) |
+| **Club / Residency** | Single venue, booking fee, city-based (→ duo live or DJ solo) |
+| **Label Release** | Demo submission, A&R, EP/LP/single contract (→ solo Zayan Khan project) |
+| **Promo / Streams** | Blog features, playlist pitches, radio mixes, YouTube channels, SubmitHub-style platforms — anything that drives plays/views/streams |
+| **Press / Interview** | Editorial interviews, long-form features, podcasts, panel appearances |
 | **Grant / Residency / Fellowship** | Arts council, foundation, institutional funding |
-| **Press / Radio / Playlist** | Features, interviews, editorial placements, mix submissions |
+| **Sync / Licensing** | Film, TV, games, ads, brand content |
 | **Brand / Commercial** | Activations, private events, corporate, brand partnership |
 
 ## Scoring Dimensions (A-F)
@@ -122,6 +132,7 @@ Always present as findings, not accusations. Ask the promoter if unclear. Never 
 ## Ethical Guardrails
 
 - Music-Ops **never submits** a pitch, demo, or application automatically. It drafts; the artist sends.
-- **Never misrepresent** (streams, followers, plays, past performances). All numbers come from `config/profile.yml` + `article-digest.md` and must match reality.
+- **Never misrepresent** (streams, followers, plays, past performances). All numbers come from `config/profile.yml` + `article-digest.md` and must match reality. *Do not round 5,682 Spotify plays up to "10K".*
+- **Credit Supah Funk.** When drafting live-booking pitches, always name "Zayan Khan × SupahFunk" — never claim solo-live performance history for duo shows.
 - **Respect portal ToS** -- no spray-and-pray, no bulk-emailing A&R, no scraping behind login.
 - **Flag pay-to-play.** If a promoter or playlister asks the artist to buy tickets, run paid ads, or pay for placement, Block E flags it.

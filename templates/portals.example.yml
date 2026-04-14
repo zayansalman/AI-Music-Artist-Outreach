@@ -633,3 +633,79 @@ search_queries:
   - "Movement Detroit 2026 artist application"
   - "MUTEK Montreal open call electronic"
   - "Dubai festival electronic 2026 lineup"
+
+# ================================================================
+# 9. PROMO CHANNELS — blog / playlist / radio / YouTube (streams + views)
+# Anything that drives plays, views, streams. Scanned by scan.mjs and
+# consumed by /music-ops promo to build campaign target lists.
+# ================================================================
+
+blog_targets:
+  # Tier 1: strong past fit / South-Asian focus
+  - { name: "Homegrown India",        url: "https://homegrown.co.in/",                aesthetic: "South Asian music & culture editorial", past_feature: true, enabled: true }
+  - { name: "Border Movement",        url: "https://bordermovement.com/",             aesthetic: "South Asia + Germany electronic exchange", past_feature: true, enabled: true }
+  - { name: "Wild City",              url: "https://www.thewildcity.com/",            aesthetic: "India electronic tastemaker", enabled: true }
+  - { name: "Rolling Stone India",    url: "https://rollingstoneindia.com/",          aesthetic: "India mainstream + indie", enabled: true }
+  - { name: "O.cult Magazine",        url: "https://ocultmag.com/",                   aesthetic: "Asian festivals + scenes", enabled: true }
+  - { name: "Mixmag South Asian Series", url: "https://mixmag.net/feature/guide-to-mixmag-south-asian-series", enabled: true }
+  # Tier 2: broad electronic blog pool
+  - { name: "EKM.CO",                 url: "https://ekm.co/",                         aesthetic: "established EDM blog since 2009", enabled: true }
+  - { name: "Earmilk",                url: "https://earmilk.com/",                    aesthetic: "broad electronic / indie", enabled: true }
+  - { name: "Sidekick Music",         url: "https://sidekick.fm/",                    aesthetic: "trendy electronic / indie / nu-disco playlist network", enabled: true }
+  - { name: "This Song Is Sick",      url: "https://thissongissick.com/",             aesthetic: "EDM / future beats / indie-electronic crossover", enabled: true }
+  - { name: "Run The Trap",           url: "https://runthetrap.com/",                 aesthetic: "bass / house / experimental", enabled: true }
+  - { name: "Magnetic Magazine",      url: "https://magneticmag.com/",                aesthetic: "house / techno editorial", enabled: true }
+  - { name: "Your EDM",               url: "https://www.youredm.com/",                aesthetic: "mainstream electronic", enabled: true }
+  - { name: "Dancing Astronaut",      url: "https://dancingastronaut.com/",           aesthetic: "dance music editorial", enabled: true }
+  # Tier 3 (stretch)
+  - { name: "XLR8R",                  url: "https://xlr8r.com/",                      aesthetic: "underground / leftfield electronic", enabled: true }
+  - { name: "FACT Magazine",          url: "https://www.factmag.com/",                aesthetic: "experimental / club culture", enabled: true }
+  - { name: "Soundplate",             url: "https://soundplate.com/",                 aesthetic: "dance curator network + blog", past_feature: true, enabled: true }
+  - { name: "MrDeepSense",            url: "https://mrdeepsense.com/",                aesthetic: "deep house / indie dance", past_feature: true, enabled: true }
+
+radio_and_mix_series:
+  # Global tastemaker radio
+  - { name: "NTS Radio",              url: "https://www.nts.live/",                   notes: "pitch via submissions form; bar is high", enabled: true }
+  - { name: "Rinse FM",               url: "https://rinse.fm/",                       enabled: true }
+  - { name: "Worldwide FM",           url: "https://worldwidefm.net/",                enabled: true }
+  - { name: "Kiosk Radio",            url: "https://kioskradio.com/",                 enabled: true }
+  - { name: "Fault Radio",            url: "https://www.faultradio.com/",             enabled: true }
+  - { name: "Cashmere Radio",         url: "https://cashmereradio.com/",              enabled: true }
+  - { name: "Hor Berlin",             url: "https://www.hoer.berlin/",                enabled: true }
+  - { name: "BBC Radio 1 Dance / Pete Tong", url: "https://www.bbc.co.uk/programmes/b006wkqb", enabled: true }
+  - { name: "Boiler Room Open Mic",   url: "https://boilerroom.tv/openmic/",          notes: "always open, free, most direct path to Boiler Room visibility", enabled: true }
+  - { name: "Boiler Room Broadcast Lab", url: "https://boilerroom.tv/article/broadcast-lab-10/", notes: "periodic £10K grant + stream", enabled: true }
+  # Regional / Dhaka
+  - { name: "Radio Shadhin 92.4 FM",  url: "",                                        aesthetic: "Dhaka", past_feature: true, enabled: true }
+  - { name: "Colors FM",              url: "",                                        aesthetic: "Dhaka", past_feature: true, enabled: true }
+  # Podcast / mix series
+  - { name: "Sunset Studio Podcast",  url: "",                                        past_feature: true, enabled: true }
+  - { name: "Crack Magazine Podcast", url: "https://crackmagazine.net/podcasts/",     enabled: true }
+  - { name: "XLR8R Podcast",          url: "https://xlr8r.com/podcasts/",             enabled: true }
+  - { name: "DJ Mag Mixes",           url: "https://djmag.com/mixes",                 enabled: true }
+  - { name: "Resident Advisor Podcast", url: "https://ra.co/podcast",                 enabled: true }
+
+playlist_and_curator_engines:
+  # Paid / credit-based pitch platforms
+  - { name: "SubmitHub",              url: "https://www.submithub.com/",              model: "credits", notes: "blog + playlist curators", enabled: true }
+  - { name: "Musosoup",               url: "https://musosoup.com/",                   model: "campaign", notes: "verified curators; SubmitHub alternative", enabled: true }
+  - { name: "SubmitLink",             url: "https://submitlink.io/",                  model: "free + premium", notes: "AI-matched, 300+ curators, 21% placement rate", enabled: true }
+  - { name: "DropTrack",              url: "https://droptrack.com/",                  model: "free + paid", notes: "dance curators + direct label demo access", enabled: true }
+  - { name: "Groover",                url: "https://groover.co/",                     model: "credits", enabled: true }
+  - { name: "Playlist Push",          url: "https://playlistpush.com/",               model: "paid campaign", enabled: true }
+  - { name: "IndieMono",              url: "https://indiemono.com/",                  model: "free + premium", enabled: true }
+  - { name: "Soundplate",             url: "https://soundplate.com/",                 model: "free curator-submission tool", past_feature: true, enabled: true }
+  # Direct platform editorial
+  - { name: "Spotify for Artists (editorial pitch)", url: "https://artists.spotify.com/", notes: "pitch 3-4 weeks before release", enabled: true }
+  - { name: "Apple Music for Artists (pitch)", url: "https://artists.apple.com/",     enabled: true }
+
+youtube_channels:
+  # YouTube curator channels that take submissions
+  - { name: "Majestic Casual",        url: "https://www.youtube.com/@majestic",       aesthetic: "chill / deep / indie-electronic", enabled: true }
+  - { name: "The Sound You Need",     url: "https://www.youtube.com/@thesoundyouneed/", enabled: true }
+  - { name: "Selected",               url: "https://www.youtube.com/@Selected",       aesthetic: "house / deep house", enabled: true }
+  - { name: "Chillhop Music",         url: "https://www.youtube.com/@ChillhopDotCom", aesthetic: "lo-fi / chill", enabled: true }
+  - { name: "La Belle Musique",       url: "https://www.youtube.com/@LaBelleMusique", enabled: true }
+  - { name: "Proximity",              url: "https://www.youtube.com/@proximity",      enabled: true }
+  - { name: "Trap Nation",            url: "https://www.youtube.com/@TrapNation",     enabled: true }
+  - { name: "Chill Nation",           url: "https://www.youtube.com/@ChillNation",    enabled: true }
