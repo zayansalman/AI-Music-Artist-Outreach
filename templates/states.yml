@@ -1,0 +1,41 @@
+# Canonical submission statuses for music-ops.
+# Used by normalize-statuses.mjs to keep data/submissions.md clean.
+
+states:
+  - "Drafted"              # pitch/demo/EPK written but not sent
+  - "Ready to send"        # approved by artist, awaiting send
+  - "Sent"                 # outreach out
+  - "Awaiting response"    # after sent, within normal response window
+  - "Follow-up due"        # auto-flagged by followup.md cadence
+  - "Follow-up sent"
+  - "In conversation"      # they replied, discussion ongoing
+  - "Offer received"
+  - "Negotiating"
+  - "Booked"               # gig confirmed on calendar
+  - "Signed"               # label deal / sync deal signed
+  - "Released"             # release live
+  - "Featured"             # press/radio/playlist confirmed + live
+  - "Declined (them)"
+  - "Declined (me)"
+  - "Ghosted"              # no reply after full cadence
+  - "Expired"              # deadline passed before action
+  - "Archived"
+
+archetype_options:
+  - "Festival"
+  - "Club / Residency"
+  - "Label Release"
+  - "Sync / Licensing"
+  - "Grant / Residency / Fellowship"
+  - "Press / Radio / Playlist"
+  - "Brand / Commercial"
+
+territory_buckets:
+  - "South Asia"
+  - "SE Asia"
+  - "GCC"
+  - "EU / UK"
+  - "NA"
+  - "APAC tier-2"
+  - "LATAM"
+  - "Africa"

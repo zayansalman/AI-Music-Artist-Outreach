@@ -1,0 +1,24 @@
+# User data
+data/submissions.md
+data/pipeline.md
+data/scan-history.tsv
+data/follow-ups.md
+data/archive/
+reports/*
+!reports/.gitkeep
+output/*
+!output/.gitkeep
+press-kit/*
+!press-kit/.gitkeep
+
+# Personal config
+config/profile.yml
+modes/_profile.md
+portals.yml
+
+# Node
+node_modules/
+*.log
+
+# OS
+.DS_Store

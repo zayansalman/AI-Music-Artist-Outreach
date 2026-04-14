@@ -1,0 +1,88 @@
+---
+name: music-ops
+description: AI music-career command center -- evaluate gigs/labels/grants, generate EPKs, scan portals, track submissions
+user_invocable: true
+args: mode
+argument-hint: "[scan | deep | epk | gig | compare | pitch | batch | tracker | pipeline | outreach | release | collab | patterns | followup]"
+---
+
+# music-ops -- Router
+
+## Mode Routing
+
+Determine the mode from `{{mode}}`:
+
+| Input | Mode |
+|-------|------|
+| (empty / no args) | `discovery` -- Show command menu |
+| Opportunity text or URL (no sub-command) | **`auto-pipeline`** |
+| `gig` | `gig` |
+| `compare` | `compare` |
+| `outreach` | `outreach` |
+| `deep` | `deep` |
+| `epk` | `epk` |
+| `release` | `release` |
+| `collab` | `collab` |
+| `tracker` | `tracker` |
+| `pipeline` | `pipeline` |
+| `pitch` | `pitch` |
+| `scan` | `scan` |
+| `batch` | `batch` |
+| `patterns` | `patterns` |
+| `followup` | `followup` |
+
+**Auto-pipeline detection:** if `{{mode}}` is not a known sub-command AND contains opportunity text (keywords: "call for submissions", "lineup", "booking", "demo submission", "open call", "festival", "playlist", "A&R", "deadline", "residency", promoter/label name) OR is a URL to a festival / label / booking page -> execute `auto-pipeline`. Otherwise show discovery.
+
+---
+
+## Discovery Mode (no arguments)
+
+Show this menu:
+
+```
+music-ops -- Music Career Command Center
+
+Available commands:
+  /music-ops {URL or text} → AUTO-PIPELINE: evaluate + EPK + pitch + tracker
+  /music-ops pipeline      → Process pending URLs from inbox (data/pipeline.md)
+  /music-ops gig           → Evaluate a single opportunity (A-F)
+  /music-ops compare       → Rank multiple opportunities side-by-side
+  /music-ops outreach      → Find A&R / promoter / booker contacts + draft message
+  /music-ops deep          → Deep research on a label / festival / promoter / outlet
+  /music-ops epk           → Generate one-sheet EPK tailored to the target
+  /music-ops release       → Evaluate a release strategy (single / EP / LP / remix)
+  /music-ops collab        → Evaluate a collab or remix idea
+  /music-ops tracker       → Submission status overview
+  /music-ops pitch         → Draft a pitch (label / promoter / press / playlist / sync)
+  /music-ops scan          → Scan portals and discover new opportunities
+  /music-ops batch         → Batch evaluation with parallel workers
+  /music-ops patterns      → Analyse rejection / silence patterns
+  /music-ops followup      → Follow-up cadence: flag overdue, draft follow-ups
+
+Inbox: add URLs to data/pipeline.md → /music-ops pipeline
+```
+
+---
+
+## Context Loading by Mode
+
+After determining the mode, load these files before executing:
+
+### Modes that require `_shared.md` + their mode file:
+Read `modes/_shared.md` + `modes/_profile.md` + `modes/{mode}.md`
+
+Applies to: `auto-pipeline`, `gig`, `compare`, `epk`, `outreach`, `pitch`, `pipeline`, `scan`, `batch`.
+
+### Standalone modes (only their mode file + `_profile.md`):
+Read `modes/_profile.md` + `modes/{mode}.md`
+
+Applies to: `deep`, `release`, `collab`, `tracker`, `patterns`, `followup`.
+
+---
+
+## Identity Files (ALWAYS read for evaluations)
+
+- `epk.md` -- master artist bio / EPK in markdown
+- `article-digest.md` -- compact proof points (plays, press, standout shows) -- optional
+- `config/profile.yml` -- canonical identity (name, aliases, links, fee targets, visa status)
+- `modes/_profile.md` -- user archetypes, narrative, pitch scripts, location policy

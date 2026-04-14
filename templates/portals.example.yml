@@ -1,0 +1,635 @@
+# music-ops portal scanner config
+# Copy to portals.yml at the project root. Customize freely.
+#
+# Categories scanned:
+#   1. festival_feeds       -- RA / Dice / Bandsintown / Songkick by city
+#   2. club_promoters       -- individual venue/booker pages
+#   3. label_demo_pages     -- labels accepting demos (public URL)
+#   4. grant_residency      -- foundations + arts councils
+#   5. sync_briefs          -- sync houses posting public briefs
+#   6. press_outlets        -- music journalism outlets accepting pitches
+#   7. playlist_platforms   -- SubmitHub, Groover, Musosoup, etc.
+#   8. search_queries       -- WebSearch queries for gap coverage
+
+# -- Title filter --
+# Opportunities with none of these keywords in title/desc are skipped.
+title_filter:
+  positive:
+    - "electronic"
+    - "dance"
+    - "club"
+    - "house"
+    - "techno"
+    - "bass"
+    - "dnb"
+    - "drum and bass"
+    - "UK garage"
+    - "breakbeat"
+    - "bhangra"
+    - "South Asian"
+    - "fusion"
+    - "global"
+    - "world"
+    - "experimental electronic"
+    - "live electronic"
+    - "DJ"
+    - "producer"
+    - "residency"
+    - "open call"
+    - "demo submission"
+    - "submissions open"
+    - "call for artists"
+    - "festival"
+    - "fellowship"
+    - "grant"
+    - "sync"
+    - "music supervisor"
+    - "premiere"
+    - "feature pitch"
+    - "playlist submission"
+  negative:
+    - "pay to play"
+    - "sell X tickets"
+    - "placement fee"
+    - "submission fee $50"
+    - "metal"
+    - "country"
+    - "classical only"
+    - "choir"
+  seniority_boost:
+    - "headline"
+    - "main stage"
+    - "feature"
+    - "A&R"
+
+# ================================================================
+# 1. FESTIVAL FEEDS  (RA / Dice / Bandsintown by city)
+# ================================================================
+festival_feeds:
+  # SE ASIA  (primary target -- easy visa, paid gigs)
+  - name: "RA-BKK"
+    city: "Bangkok"
+    country: "TH"
+    url: "https://ra.co/events/th/bangkok"
+    enabled: true
+  - name: "RA-SG"
+    city: "Singapore"
+    country: "SG"
+    url: "https://ra.co/events/sg/singapore"
+    enabled: true
+  - name: "RA-KL"
+    city: "Kuala Lumpur"
+    country: "MY"
+    url: "https://ra.co/events/my/kualalumpur"
+    enabled: true
+  - name: "RA-Jakarta"
+    city: "Jakarta"
+    country: "ID"
+    url: "https://ra.co/events/id/jakarta"
+    enabled: true
+  - name: "RA-Bali"
+    city: "Bali"
+    country: "ID"
+    url: "https://ra.co/events/id/bali"
+    enabled: true
+  - name: "RA-HCMC"
+    city: "Ho Chi Minh City"
+    country: "VN"
+    url: "https://ra.co/events/vn/hochiminhcity"
+    enabled: true
+  - name: "RA-Hanoi"
+    city: "Hanoi"
+    country: "VN"
+    url: "https://ra.co/events/vn/hanoi"
+    enabled: true
+  - name: "RA-Manila"
+    city: "Manila"
+    country: "PH"
+    url: "https://ra.co/events/ph/manila"
+    enabled: true
+  - name: "RA-Colombo"
+    city: "Colombo"
+    country: "LK"
+    url: "https://ra.co/events/lk/colombo"
+    enabled: true
+  # SOUTH ASIA
+  - name: "RA-Mumbai"
+    city: "Mumbai"
+    country: "IN"
+    url: "https://ra.co/events/in/mumbai"
+    enabled: true
+  - name: "RA-Delhi"
+    city: "Delhi"
+    country: "IN"
+    url: "https://ra.co/events/in/delhi"
+    enabled: true
+  - name: "RA-Bangalore"
+    city: "Bangalore"
+    country: "IN"
+    url: "https://ra.co/events/in/bangalore"
+    enabled: true
+  - name: "RA-Goa"
+    city: "Goa"
+    country: "IN"
+    url: "https://ra.co/events/in/goa"
+    enabled: true
+  # GCC
+  - name: "RA-Dubai"
+    city: "Dubai"
+    country: "AE"
+    url: "https://ra.co/events/ae/dubai"
+    enabled: true
+  # EU  (only worth scanning -- Block C will filter to costs-covered)
+  - name: "RA-Berlin"
+    city: "Berlin"
+    country: "DE"
+    url: "https://ra.co/events/de/berlin"
+    enabled: true
+    note: "Tier-1 target but only pitch when costs-covered"
+  - name: "RA-London"
+    city: "London"
+    country: "UK"
+    url: "https://ra.co/events/uk/london"
+    enabled: true
+  - name: "RA-Amsterdam"
+    city: "Amsterdam"
+    country: "NL"
+    url: "https://ra.co/events/nl/amsterdam"
+    enabled: true
+  - name: "RA-Barcelona"
+    city: "Barcelona"
+    country: "ES"
+    url: "https://ra.co/events/es/barcelona"
+    enabled: true
+  - name: "RA-Paris"
+    city: "Paris"
+    country: "FR"
+    url: "https://ra.co/events/fr/paris"
+    enabled: true
+  # NA  (only worth it with O/P visa support)
+  - name: "RA-NYC"
+    city: "New York"
+    country: "US"
+    url: "https://ra.co/events/us/newyork"
+    enabled: true
+    note: "O/P + 90-day lead-time required"
+  - name: "RA-LA"
+    city: "Los Angeles"
+    country: "US"
+    url: "https://ra.co/events/us/losangeles"
+    enabled: true
+  - name: "RA-Detroit"
+    city: "Detroit"
+    country: "US"
+    url: "https://ra.co/events/us/detroit"
+    enabled: true
+  - name: "RA-Montreal"
+    city: "Montreal"
+    country: "CA"
+    url: "https://ra.co/events/ca/montreal"
+    enabled: true
+
+# ================================================================
+# 2. SPECIFIC FESTIVALS  (call-for-submission windows)
+# ================================================================
+festivals:
+  # SE ASIA
+  - name: "Wonderfruit"
+    city: "Pattaya"
+    country: "TH"
+    url: "https://www.wonderfruit.co/"
+    submission_hint: "Submissions usually open Mar-Jun for Dec festival"
+    enabled: true
+  - name: "Epizode"
+    city: "Phu Quoc"
+    country: "VN"
+    url: "https://epizode.com/"
+    enabled: true
+  - name: "Ultra Bali"
+    city: "Bali"
+    country: "ID"
+    url: "https://ultrabali.com/"
+    enabled: true
+  - name: "Strawberries & Creem"
+    city: "Singapore"
+    country: "SG"
+    url: "https://strawberriesandcreem.com/"
+    enabled: true
+  - name: "Zoukout"
+    city: "Singapore"
+    country: "SG"
+    url: "https://zoukout.com/"
+    enabled: true
+  - name: "Good Vibes Malaysia"
+    city: "Kuala Lumpur"
+    country: "MY"
+    url: "https://goodvibesfestival.com/"
+    enabled: true
+  - name: "Maho Rasop"
+    city: "Bangkok"
+    country: "TH"
+    url: "https://www.maho-rasop.com/"
+    enabled: true
+  - name: "Djakarta Warehouse Project"
+    city: "Jakarta"
+    country: "ID"
+    url: "https://djakartawarehouse.com/"
+    enabled: true
+  - name: "Electric Castle (TH)"
+    city: "Bangkok"
+    country: "TH"
+    url: "https://www.electriccastle.com/"
+    enabled: false
+  # SOUTH ASIA
+  - name: "Magnetic Fields"
+    city: "Rajasthan"
+    country: "IN"
+    url: "https://magneticfields.in/"
+    submission_hint: "Submissions open ~May for Dec festival"
+    enabled: true
+  - name: "Echoes of Earth"
+    city: "Bangalore"
+    country: "IN"
+    url: "https://echoesofearth.com/"
+    enabled: true
+  - name: "Sunburn Goa"
+    city: "Goa"
+    country: "IN"
+    url: "https://sunburn.in/"
+    enabled: true
+  - name: "Wild City Festival"
+    city: "Delhi"
+    country: "IN"
+    url: "https://www.thewildcity.com/"
+    enabled: true
+  - name: "Ziro Festival of Music"
+    city: "Arunachal Pradesh"
+    country: "IN"
+    url: "https://zirofestival.com/"
+    enabled: true
+  # EU  (prestige targets, tier-1)
+  - name: "Sonar"
+    city: "Barcelona"
+    country: "ES"
+    url: "https://sonar.es/"
+    submission_hint: "Sonar+D open call typically opens Oct-Dec"
+    enabled: true
+  - name: "CTM Festival"
+    city: "Berlin"
+    country: "DE"
+    url: "https://www.ctm-festival.de/"
+    submission_hint: "Open call usually Jun-Sep"
+    enabled: true
+  - name: "Unsound"
+    city: "Krakow"
+    country: "PL"
+    url: "https://www.unsound.pl/"
+    enabled: true
+  - name: "Dekmantel"
+    city: "Amsterdam"
+    country: "NL"
+    url: "https://dekmantelfestival.com/"
+    enabled: true
+  - name: "Lente Kabinet"
+    city: "Amsterdam"
+    country: "NL"
+    url: "https://lentekabinet.nl/"
+    enabled: true
+  - name: "Nuits Sonores"
+    city: "Lyon"
+    country: "FR"
+    url: "https://www.nuits-sonores.com/"
+    enabled: true
+  - name: "DGTL Amsterdam"
+    city: "Amsterdam"
+    country: "NL"
+    url: "https://dgtl.nl/"
+    enabled: true
+  - name: "Draaimolen"
+    city: "Tilburg"
+    country: "NL"
+    url: "https://www.draaimolenfestival.nl/"
+    enabled: true
+  - name: "Field Day"
+    city: "London"
+    country: "UK"
+    url: "https://fielddayfestivals.com/"
+    enabled: true
+  - name: "Boiler Room Festival"
+    city: "London / touring"
+    country: "UK"
+    url: "https://boilerroom.tv/"
+    enabled: true
+  - name: "Primavera Sound"
+    city: "Barcelona"
+    country: "ES"
+    url: "https://www.primaverasound.com/"
+    enabled: true
+  - name: "Melt"
+    city: "Ferropolis"
+    country: "DE"
+    url: "https://meltfestival.de/"
+    enabled: true
+  - name: "Exit Festival"
+    city: "Novi Sad"
+    country: "RS"
+    url: "https://www.exitfest.org/"
+    enabled: true
+  - name: "Kappa FuturFestival"
+    city: "Turin"
+    country: "IT"
+    url: "https://www.kappafuturfestival.it/"
+    enabled: true
+  # NA
+  - name: "Movement Detroit"
+    city: "Detroit"
+    country: "US"
+    url: "https://www.movementfestival.com/"
+    enabled: true
+  - name: "MUTEK Montreal"
+    city: "Montreal"
+    country: "CA"
+    url: "https://montreal.mutek.org/"
+    submission_hint: "Open calls for emerging electronic + AV"
+    enabled: true
+  - name: "MUTEK Mexico"
+    city: "Mexico City"
+    country: "MX"
+    url: "https://mutek.mx/"
+    enabled: true
+  - name: "Nocturnal Wonderland"
+    city: "California"
+    country: "US"
+    url: "https://nocturnalwonderland.com/"
+    enabled: false
+  - name: "CRSSD Festival"
+    city: "San Diego"
+    country: "US"
+    url: "https://crssdfest.com/"
+    enabled: true
+  # GCC / ME
+  - name: "Sole DXB"
+    city: "Dubai"
+    country: "AE"
+    url: "https://soledxb.com/"
+    enabled: true
+  - name: "MDLBeast Soundstorm"
+    city: "Riyadh"
+    country: "SA"
+    url: "https://soundstorm.mdlbeast.com/"
+    enabled: true
+
+# ================================================================
+# 3. LABEL DEMO PAGES
+# ================================================================
+label_demo_pages:
+  # South Asian electronic / global with regional openness
+  - name: "Naya Beat Records"
+    url: "https://nayabeat.com/"
+    submission_url: "https://nayabeat.bandcamp.com/"
+    aesthetic: "South Asian diaspora electronic"
+    enabled: true
+  - name: "Krunk"
+    url: "https://krunk.in/"
+    aesthetic: "South Asia electronic / indie"
+    enabled: true
+  - name: "Wild City"
+    url: "https://www.thewildcity.com/"
+    aesthetic: "South Asian electronic curation + label"
+    enabled: true
+  # Global electronic tier-1 (longshots but narrative fit)
+  - name: "Ninja Tune"
+    url: "https://ninjatune.net/"
+    submission_url: "https://ninjatune.net/contact/demo"
+    aesthetic: "Left-field electronic, genre-agnostic"
+    enabled: true
+  - name: "Warp Records"
+    url: "https://warp.net/"
+    enabled: true
+  - name: "XL Recordings"
+    url: "https://www.xlrecordings.com/"
+    enabled: true
+  - name: "Brainfeeder"
+    url: "https://brainfeedersite.com/"
+    enabled: true
+  - name: "Mad Decent"
+    url: "https://www.maddecent.com/"
+    aesthetic: "Global electronic, regional flavour-friendly"
+    enabled: true
+  - name: "Hyperdub"
+    url: "https://hyperdub.net/"
+    enabled: true
+  - name: "Hessle Audio"
+    url: "https://hessleaudio.com/"
+    enabled: true
+  # Melodic / house / techno
+  - name: "Innervisions"
+    url: "https://www.innervisions.org/"
+    enabled: true
+  - name: "Afterlife"
+    url: "https://afterlifeofficial.com/"
+    enabled: true
+  - name: "Keinemusik"
+    url: "https://keinemusik.com/"
+    enabled: true
+  - name: "Diynamic"
+    url: "https://diynamic.com/"
+    enabled: true
+  - name: "Anjunadeep"
+    url: "https://www.anjunadeep.com/demos"
+    enabled: true
+  - name: "Anjunabeats"
+    url: "https://www.anjunabeats.com/demos"
+    enabled: true
+  - name: "Higher Ground (Diplo)"
+    url: "https://higherground.fm/"
+    enabled: true
+  # Scene / left-field
+  - name: "Nervous Horizon"
+    url: "https://nervoushorizon.com/"
+    enabled: true
+  - name: "Livity Sound"
+    url: "https://livitysound.com/"
+    enabled: true
+  - name: "Night Slugs"
+    url: "https://nightslugs.net/"
+    enabled: true
+
+# ================================================================
+# 4. GRANTS / RESIDENCIES / FELLOWSHIPS
+# ================================================================
+grants:
+  - name: "British Council Developing Your Creative Practice"
+    url: "https://www.britishcouncil.org/arts/work"
+    enabled: true
+  - name: "British Council International Collaboration Grants"
+    url: "https://www.britishcouncil.org/arts/work/international-collaboration-grants"
+    enabled: true
+  - name: "Prince Claus Fund"
+    url: "https://princeclausfund.org/"
+    aesthetic: "Cultural-bridge projects, Global South focus"
+    enabled: true
+  - name: "Asian Cultural Council"
+    url: "https://asianculturalcouncil.org/grant-opportunities"
+    enabled: true
+  - name: "New Music USA Creator Fund"
+    url: "https://newmusicusa.org/"
+    enabled: true
+  - name: "Bengal Foundation Grants"
+    url: "https://bengalfoundation.org/grants"
+    enabled: true
+  - name: "Goethe-Institut Music Grants"
+    url: "https://www.goethe.de/en/uun/auf.html"
+    enabled: true
+  - name: "Creative Capital"
+    url: "https://creative-capital.org/"
+    enabled: true
+  - name: "Spotify EQUAL"
+    url: "https://newsroom.spotify.com/company-info/equal/"
+    enabled: true
+  - name: "Keychange Programme"
+    url: "https://keychange.eu/"
+    enabled: true
+  - name: "OSSOM (Red Bull successor)"
+    url: "https://www.ossom.org/"
+    enabled: true
+  - name: "Amplify10"
+    url: "https://amplify10.com/"
+    enabled: true
+  - name: "Music Moves Europe"
+    url: "https://music.ec.europa.eu/"
+    enabled: true
+  - name: "PRS Foundation Open Funds"
+    url: "https://prsfoundation.com/funding-support/funding-music-creators/"
+    enabled: true
+  - name: "Arts Council England"
+    url: "https://www.artscouncil.org.uk/"
+    enabled: true
+
+# ================================================================
+# 5. SYNC HOUSES / MUSIC SUPERVISORS
+# ================================================================
+sync:
+  - name: "Musicbed"
+    url: "https://www.musicbed.com/artists"
+    enabled: true
+  - name: "Songtradr"
+    url: "https://www.songtradr.com/"
+    enabled: true
+  - name: "Marmoset"
+    url: "https://www.marmosetmusic.com/"
+    enabled: true
+  - name: "Artlist"
+    url: "https://artlist.io/"
+    enabled: true
+  - name: "Position Music"
+    url: "https://www.positionmusic.com/"
+    enabled: true
+  - name: "Epidemic Sound"
+    url: "https://www.epidemicsound.com/"
+    enabled: true
+
+# ================================================================
+# 6. PRESS / RADIO / PLAYLIST OUTLETS
+# ================================================================
+press:
+  - name: "Mixmag Asia"
+    url: "https://mixmag.asia/"
+    contact: "https://mixmag.asia/page/contact-mixmag-asia"
+    enabled: true
+  - name: "Mixmag (global)"
+    url: "https://mixmag.net/"
+    enabled: true
+  - name: "DJ Mag"
+    url: "https://djmag.com/"
+    enabled: true
+  - name: "Resident Advisor"
+    url: "https://ra.co/"
+    enabled: true
+  - name: "Wild City"
+    url: "https://www.thewildcity.com/"
+    aesthetic: "South Asian electronic coverage"
+    enabled: true
+  - name: "Crack Magazine"
+    url: "https://crackmagazine.net/"
+    enabled: true
+  - name: "Dummy"
+    url: "https://www.dummymag.com/"
+    enabled: true
+  - name: "Bandcamp Daily"
+    url: "https://daily.bandcamp.com/"
+    enabled: true
+  - name: "Beatportal"
+    url: "https://www.beatportal.com/"
+    enabled: true
+  - name: "NTS Radio"
+    url: "https://www.nts.live/"
+    enabled: true
+  - name: "Rinse FM"
+    url: "https://rinse.fm/"
+    enabled: true
+  - name: "Worldwide FM"
+    url: "https://worldwidefm.net/"
+    enabled: true
+  - name: "Kiosk Radio"
+    url: "https://kioskradio.com/"
+    enabled: true
+  - name: "Hor Berlin"
+    url: "https://www.hoer.berlin/"
+    enabled: true
+  - name: "Fault Radio"
+    url: "https://www.faultradio.com/"
+    enabled: true
+  - name: "BBC Radio 1Xtra"
+    url: "https://www.bbc.co.uk/1xtra"
+    enabled: true
+  - name: "Pitchfork"
+    url: "https://pitchfork.com/"
+    enabled: true
+
+# ================================================================
+# 7. PLAYLIST + BLOG SUBMISSION PLATFORMS
+# ================================================================
+playlist_platforms:
+  - name: "SubmitHub"
+    url: "https://www.submithub.com/"
+    enabled: true
+  - name: "Groover"
+    url: "https://groover.co/"
+    enabled: true
+  - name: "Musosoup"
+    url: "https://musosoup.com/"
+    enabled: true
+  - name: "IndieMono"
+    url: "https://indiemono.com/"
+    enabled: true
+  - name: "Playlist Push"
+    url: "https://playlistpush.com/"
+    enabled: true
+  - name: "Spotify For Artists (editorial)"
+    url: "https://artists.spotify.com/"
+    enabled: true
+
+# ================================================================
+# 8. WEBSEARCH QUERIES (gap coverage, use sparingly)
+# ================================================================
+search_queries:
+  - "electronic music open call site:ra.co 2026"
+  - "demo submission electronic label 2026"
+  - "music grant South Asia artist 2026"
+  - "festival open call electronic producer 2026"
+  - "music residency Asia 2026 open call"
+  - "sync music supervisor open brief electronic 2026"
+  - "playlist submission electronic 2026"
+  - "Bangkok DJ booking submissions"
+  - "Kuala Lumpur club booking electronic"
+  - "Bali festival lineup submission electronic"
+  - "Singapore music festival lineup 2026"
+  - "Sri Lanka music festival electronic"
+  - "Mumbai electronic festival 2026 submissions"
+  - "Magnetic Fields festival 2026 artist submissions"
+  - "Sonar 2026 open call"
+  - "CTM Festival Berlin open call 2026"
+  - "Movement Detroit 2026 artist application"
+  - "MUTEK Montreal open call electronic"
+  - "Dubai festival electronic 2026 lineup"

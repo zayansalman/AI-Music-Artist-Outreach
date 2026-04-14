@@ -1,0 +1,142 @@
+# music-ops Profile Configuration
+# Copy to config/profile.yml and fill in your details.
+# Single source of truth for your artist identity across all modes.
+
+artist:
+  stage_name: "Zayan Khan"
+  aliases:
+    - "(alias 1)"
+    - "(alias 2)"
+    - "(alias 3)"
+  real_name: "Zayan Khan"
+  email: "zayan_k@icloud.com"
+  booking_email: "zayan_k@icloud.com"   # update when an agent is onboarded
+  phone: ""
+  website: "https://zayankhanmusic.netlify.app"
+  base_city: "Dhaka"
+  base_country: "Bangladesh"
+  passport: "Bangladesh"
+  tax_country: "Bangladesh"
+  management: ""                        # self-managed for now
+  agent: ""
+
+links:
+  spotify: ""
+  apple_music: ""
+  soundcloud: ""
+  bandcamp: ""
+  youtube: ""
+  instagram: ""
+  twitter: ""
+  beatport: ""
+  discogs: ""
+
+metrics:
+  total_plays: "500000+"                # 500K+ across platforms (cite exact source in article-digest.md)
+  monthly_listeners: ""
+  followers_total: ""
+  years_active: 10                      # since 2014
+  tracks_released: ""
+  aliases_count: 3
+
+positioning:
+  one_liner: "UK-trained producer, Dhaka-based, fusing South-Asian sonic DNA with contemporary club music."
+  genre_primary: "Electronic / dance"
+  genre_secondary:
+    - "House"
+    - "Bass"
+    - "Global club"
+    - "South Asian fusion"
+  influences: []                        # fill in
+  sonic_dna:
+    - "South Asian instrumentation (tabla, sitar, qawwali-adjacent vocals)"
+    - "UK club music lineage (garage / bass / house)"
+    - "Cinematic textures"
+
+target_archetypes:
+  - name: "Festival (SE Asia)"
+    fit: "primary"
+  - name: "Club booking (EU) -- costs covered only"
+    fit: "primary"
+  - name: "Label release"
+    fit: "primary"
+  - name: "Grant / Residency"
+    fit: "primary"
+  - name: "Press feature / mix"
+    fit: "secondary"
+  - name: "Sync placement"
+    fit: "secondary"
+  - name: "Brand activation"
+    fit: "adjacent"
+
+fee_targets:
+  currency: "USD"
+  club:
+    south_asia: { min: 300, target: "500-800" }
+    se_asia: { min: 500, target: "800-1500" }
+    gcc: { min: 600, target: "1000-2000" }
+    eu_costs_covered: { min: 600, target: "1200-2500" }
+    na_costs_covered: { min: 1200, target: "2000-4000" }
+  festival:
+    south_asia: { min: 800, target: "1500-3000" }
+    se_asia: { min: 1000, target: "2000-5000" }
+    eu_costs_covered: { min: 1500, target: "3000-8000" }
+    na_costs_covered: { min: 2500, target: "5000-10000" }
+  label_advance_ep:
+    min: 500
+    target: "1500-5000"
+  sync_non_exclusive:
+    min_upfront: 500
+    target_upfront: "2000-10000"
+    backend_floor: "standard 50/50"
+
+travel_requirements:
+  eu_uk_schengen:
+    must_cover: ["flights_round_trip", "hotel_nights", "per_diem", "visa_invitation_letter", "ground_transport"]
+    lead_time_days: 42
+  north_america:
+    must_cover: ["flights_round_trip", "hotel_nights", "per_diem", "visa_fees_O_or_P", "visa_petition_sponsorship", "ground_transport"]
+    lead_time_days: 90
+  japan_korea_au_nz:
+    must_cover: ["flights_round_trip", "hotel_nights", "visa_invitation_letter"]
+    lead_time_days: 30
+  gcc:
+    must_cover: ["flights_round_trip", "hotel_nights"]
+    lead_time_days: 14
+  se_asia_south_asia:
+    must_cover: ["fee"]
+    lead_time_days: 10
+
+priorities:
+  territories_order:
+    - "South Asia (IN, LK, NP, MV)"
+    - "SE Asia (TH, MY, SG, ID, VN, PH)"
+    - "GCC (UAE, SA, QA)"
+    - "EU (DE, UK, NL, ES, FR) -- costs covered"
+    - "NA (US, CA) -- costs + O/P visa covered"
+    - "APAC tier-2 (JP, KR, AU, NZ)"
+  archetypes_order:
+    - "Festival"
+    - "Label Release"
+    - "Grant / Residency"
+    - "Club / Residency"
+    - "Sync"
+    - "Press / Playlist"
+    - "Brand"
+
+visuals:
+  hero_image: "assets/hero.jpg"
+  press_shots_dir: "assets/press-shots/"
+  logo: "assets/logo.svg"
+  brand_colors:
+    background: "#0a0a0a"
+    accent: "#C9FF3B"
+  fonts:
+    heading: "Space Grotesk"
+    body: "DM Sans"
+
+demo_assets:
+  mix_20min_url: ""     # e.g. SoundCloud private
+  demo_ep_zip_url: ""   # e.g. Dropbox / WeTransfer long-expiry
+  instrumentals_folder: ""
+  sync_reel_url: ""

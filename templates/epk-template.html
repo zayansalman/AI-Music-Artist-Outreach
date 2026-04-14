@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{{artist.stage_name}} -- EPK</title>
+<style>
+  @font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk.ttf'); }
+  @font-face { font-family: 'DM Sans'; src: url('../fonts/DMSans.ttf'); }
+  :root { --bg: #0a0a0a; --fg: #f2f2f2; --accent: #C9FF3B; --muted: #8a8a8a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg); font-family: 'DM Sans', sans-serif; font-size: 10.5pt; }
+  .page { width: 210mm; min-height: 297mm; padding: 14mm 14mm; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 32pt; line-height: 1; color: var(--accent); letter-spacing: -1px; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-size: 14pt; color: var(--accent); margin-top: 10pt; margin-bottom: 4pt; text-transform: uppercase; letter-spacing: 1px; }
+  .tagline { font-family: 'Space Grotesk', sans-serif; font-size: 12pt; color: var(--fg); margin-top: 4pt; }
+  .hero-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10mm; margin-top: 8mm; }
+  .hero-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border: 1px solid var(--accent); }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 6mm; }
+  .metric { border-top: 1px solid var(--accent); padding-top: 3mm; }
+  .metric .n { font-family: 'Space Grotesk', sans-serif; font-size: 18pt; color: var(--accent); }
+  .metric .l { font-size: 8.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .quote { border-left: 2px solid var(--accent); padding-left: 4mm; margin: 3mm 0; font-style: italic; color: var(--fg); }
+  .quote .src { display: block; margin-top: 1.5mm; color: var(--muted); font-size: 8.5pt; font-style: normal; }
+  .credits { column-count: 2; column-gap: 8mm; font-size: 9.5pt; }
+  .credits li { margin-bottom: 1.5mm; break-inside: avoid; list-style: none; border-left: 1px solid var(--accent); padding-left: 3mm; }
+  .links { display: flex; flex-wrap: wrap; gap: 4mm; margin-top: 3mm; }
+  .links a { color: var(--accent); text-decoration: none; border: 1px solid var(--accent); padding: 1.5mm 3mm; font-size: 9pt; }
+  .footer { margin-top: 8mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; font-size: 9pt; color: var(--muted); }
+  .accent { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>{{artist.stage_name}}</h1>
+  <div class="tagline">{{positioning.one_liner}}</div>
+
+  <div class="hero-row">
+    <div><img class="hero-img" src="{{visuals.hero_image}}" alt="{{artist.stage_name}}" /></div>
+    <div>
+      <h2>Bio</h2>
+      <p>{{bio_short}}</p>
+      <h2>Sonic DNA</h2>
+      <p>{{sonic_dna}}</p>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="n">{{metrics.total_plays}}</div><div class="l">total plays</div></div>
+    <div class="metric"><div class="n">{{metrics.years_active}}+</div><div class="l">years active</div></div>
+    <div class="metric"><div class="n">{{metrics.aliases_count}}</div><div class="l">aliases</div></div>
+    <div class="metric"><div class="n">{{artist.base_city}}</div><div class="l">based in</div></div>
+  </div>
+
+  <h2>Press</h2>
+  <div>{{press_quotes}}</div>
+
+  <h2>Selected Credits</h2>
+  <ul class="credits">{{credits_list}}</ul>
+
+  <h2>Listen</h2>
+  <div class="links">{{links_block}}</div>
+
+  <div class="footer">
+    <div>
+      <div class="accent">BOOKING / PRESS / SYNC</div>
+      <div>{{artist.booking_email}}</div>
+      <div>{{artist.website}}</div>
+    </div>
+    <div>
+      <div class="accent">BASED</div>
+      <div>{{artist.base_city}}, {{artist.base_country}}</div>
+      <div>Passport: {{artist.passport}}</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

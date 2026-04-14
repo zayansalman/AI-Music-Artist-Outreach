@@ -1,0 +1,38 @@
+{
+  "name": "music-ops",
+  "version": "1.0.0",
+  "description": "AI-powered music-career pipeline built on Claude Code -- gigs, labels, grants, press, sync, playlists",
+  "scripts": {
+    "doctor": "node doctor.mjs",
+    "verify": "node verify-pipeline.mjs",
+    "normalize": "node normalize-statuses.mjs",
+    "dedup": "node dedup-tracker.mjs",
+    "merge": "node merge-tracker.mjs",
+    "epk": "node generate-pdf.mjs",
+    "sync-check": "node cv-sync-check.mjs",
+    "liveness": "node check-liveness.mjs",
+    "scan": "node scan.mjs"
+  },
+  "keywords": [
+    "music",
+    "electronic-music",
+    "dj",
+    "producer",
+    "booking",
+    "a-and-r",
+    "claude-code",
+    "agentic",
+    "ai"
+  ],
+  "author": "Zayan Khan <zayan_k@icloud.com> (https://zayankhanmusic.netlify.app)",
+  "homepage": "https://github.com/zayank/music-ops",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zayank/music-ops"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "playwright": "^1.58.1"
+  }
+}
