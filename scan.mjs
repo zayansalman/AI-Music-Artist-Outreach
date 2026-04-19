@@ -1,21 +1,37 @@
 #!/usr/bin/env node
 
 /**
- * scan.mjs — Zero-token portal scanner
+ * scan.mjs — Zero-token music portal scanner
  *
- * Fetches Greenhouse, Ashby, and Lever APIs directly, applies title
- * filters from portals.yml, deduplicates against existing history,
- * and appends new offers to pipeline.md + scan-history.tsv.
+ * Reads portals.yml, hits public URLs, detects open-call signals,
+ * and appends real opportunities to data/pipeline.md + data/scan-history.tsv.
  *
- * Zero Claude API tokens — pure HTTP + JSON.
+ * Handles (open-call signal detection):
+ *   - festivals:         Festival homepages — submission window signals
+ *   - label_demo_pages:  Label demo submission signals
+ *   - grants:            Grant/residency open-call signals
+ *   - sync:              Sync brief/open-call signals
+ *
+ * Skips (reference-only, used by /music-ops promo + /music-ops outreach):
+ *   - festival_feeds, press, playlist_platforms, blog_targets,
+ *     radio_and_mix_series, playlist_and_curator_engines, youtube_channels
+ *
+ * Skips (requires LLM):
+ *   - search_queries → run /music-ops scan
+ *
+ * Zero Claude API tokens — HTTP + Playwright browser fallback + regex.
  *
  * Usage:
- *   node scan.mjs                  # scan all enabled companies
- *   node scan.mjs --dry-run        # preview without writing files
- *   node scan.mjs --company Cohere # scan a single company
+ *   node scan.mjs                        # scan all enabled categories
+ *   node scan.mjs --dry-run              # preview without writing files
+ *   node scan.mjs --portal "MUTEK"       # scan a single portal by name
+ *   node scan.mjs --category grants      # scan a single category
+ *   node scan.mjs --territory SE_ASIA    # filter by territory group
+ *   node scan.mjs --no-browser           # HTTP-only, skip Playwright fallback
  */
 
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'fs';
+import { chromium } from 'playwright';
 import yaml from 'js-yaml';
 const parseYaml = yaml.load;
 
@@ -24,114 +40,163 @@ const parseYaml = yaml.load;
 const PORTALS_PATH = 'portals.yml';
 const SCAN_HISTORY_PATH = 'data/scan-history.tsv';
 const PIPELINE_PATH = 'data/pipeline.md';
-const APPLICATIONS_PATH = 'data/applications.md';
+const SUBMISSIONS_PATH = 'data/submissions.md';
 
-// Ensure required directories exist (fresh setup)
 mkdirSync('data', { recursive: true });
 
-const CONCURRENCY = 10;
 const FETCH_TIMEOUT_MS = 10_000;
+const BROWSER_TIMEOUT_MS = 30_000;
+const MAX_CONCURRENT_HOSTS = 8;
+const INTRA_HOST_DELAY_MS = 2_000;
 
-// ── API detection ───────────────────────────────────────────────────
+// ── Territory groups ────────────────────────────────────────────────
 
-function detectApi(company) {
-  // Greenhouse: explicit api field
-  if (company.api && company.api.includes('greenhouse')) {
-    return { type: 'greenhouse', url: company.api };
-  }
+const TERRITORY_GROUPS = {
+  SE_ASIA:    ['TH', 'SG', 'MY', 'ID', 'VN', 'PH', 'LK', 'MM', 'KH', 'LA'],
+  SOUTH_ASIA: ['IN', 'BD', 'NP', 'PK', 'MV'],
+  EU:         ['DE', 'UK', 'NL', 'ES', 'FR', 'IT', 'PL', 'RS', 'PT', 'BE', 'AT', 'CH', 'SE', 'NO', 'DK', 'FI', 'IE', 'CZ', 'HU', 'RO', 'HR', 'GR'],
+  NA:         ['US', 'CA', 'MX'],
+  GCC:        ['AE', 'SA', 'QA', 'BH', 'KW', 'OM'],
+};
 
-  const url = company.careers_url || '';
+// ── Category dispatch ───────────────────────────────────────────────
 
-  // Ashby
-  const ashbyMatch = url.match(/jobs\.ashbyhq\.com\/([^/?#]+)/);
-  if (ashbyMatch) {
-    return {
-      type: 'ashby',
-      url: `https://api.ashbyhq.com/posting-api/job-board/${ashbyMatch[1]}?includeCompensation=true`,
-    };
-  }
+const CATEGORY_ARCHETYPE = {
+  festivals:        'festival',
+  label_demo_pages: 'label',
+  grants:           'grant',
+  sync:             'sync',
+};
 
-  // Lever
-  const leverMatch = url.match(/jobs\.lever\.co\/([^/?#]+)/);
-  if (leverMatch) {
-    return {
-      type: 'lever',
-      url: `https://api.lever.co/v0/postings/${leverMatch[1]}`,
-    };
-  }
+const SKIPPED_CATEGORIES = [
+  'festival_feeds', 'press', 'playlist_platforms', 'blog_targets',
+  'radio_and_mix_series', 'playlist_and_curator_engines', 'youtube_channels',
+];
 
-  // Greenhouse EU boards
-  const ghEuMatch = url.match(/job-boards(?:\.eu)?\.greenhouse\.io\/([^/?#]+)/);
-  if (ghEuMatch && !company.api) {
-    return {
-      type: 'greenhouse',
-      url: `https://boards-api.greenhouse.io/v1/boards/${ghEuMatch[1]}/jobs`,
-    };
-  }
+// ── Fetch helpers ───────────────────────────────────────────────────
 
-  return null;
-}
-
-// ── API parsers ─────────────────────────────────────────────────────
-
-function parseGreenhouse(json, companyName) {
-  const jobs = json.jobs || [];
-  return jobs.map(j => ({
-    title: j.title || '',
-    url: j.absolute_url || '',
-    company: companyName,
-    location: j.location?.name || '',
-  }));
-}
-
-function parseAshby(json, companyName) {
-  const jobs = json.jobs || [];
-  return jobs.map(j => ({
-    title: j.title || '',
-    url: j.jobUrl || '',
-    company: companyName,
-    location: j.location || '',
-  }));
-}
-
-function parseLever(json, companyName) {
-  if (!Array.isArray(json)) return [];
-  return json.map(j => ({
-    title: j.text || '',
-    url: j.hostedUrl || '',
-    company: companyName,
-    location: j.categories?.location || '',
-  }));
-}
-
-const PARSERS = { greenhouse: parseGreenhouse, ashby: parseAshby, lever: parseLever };
-
-// ── Fetch with timeout ──────────────────────────────────────────────
-
-async function fetchJson(url) {
+async function fetchTextPlain(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; music-ops-scanner/1.0)',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      },
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
+    return await res.text();
   } finally {
     clearTimeout(timer);
   }
 }
 
-// ── Title filter ────────────────────────────────────────────────────
+async function fetchTextBrowser(url, browser) {
+  const context = await browser.newContext({
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  });
+  const page = await context.newPage();
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'webdriver', { get: () => false });
+    });
+    await page.goto(url, { waitUntil: 'networkidle', timeout: BROWSER_TIMEOUT_MS });
+    const html = await page.content();
+    if (html.length < 5000 && /Attention Required|You have been blocked|Please verify you are a human/i.test(html)) {
+      throw new Error('blocked by captcha');
+    }
+    return html;
+  } finally {
+    await page.close();
+    await context.close();
+  }
+}
 
-function buildTitleFilter(titleFilter) {
-  const positive = (titleFilter?.positive || []).map(k => k.toLowerCase());
-  const negative = (titleFilter?.negative || []).map(k => k.toLowerCase());
+async function fetchText(url, browser) {
+  try {
+    return await fetchTextPlain(url);
+  } catch (httpErr) {
+    if (!browser) throw httpErr;
+    return await fetchTextBrowser(url, browser);
+  }
+}
 
-  return (title) => {
-    const lower = title.toLowerCase();
-    const hasPositive = positive.length === 0 || positive.some(k => lower.includes(k));
-    const hasNegative = negative.some(k => lower.includes(k));
-    return hasPositive && !hasNegative;
-  };
+// ── HTML → plain text ───────────────────────────────────────────────
+
+function htmlToPlainText(html) {
+  let text = html;
+  text = text.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, ' ');
+  text = text.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, ' ');
+  text = text.replace(/<[^>]+>/g, ' ');
+  text = text.replace(/&amp;/g, '&');
+  text = text.replace(/&lt;/g, '<');
+  text = text.replace(/&gt;/g, '>');
+  text = text.replace(/&quot;/g, '"');
+  text = text.replace(/&#39;/g, "'");
+  text = text.replace(/&nbsp;/g, ' ');
+  text = text.replace(/\s+/g, ' ');
+  return text.trim();
+}
+
+// ── Open-call signal detection ──────────────────────────────────────
+
+const POSITIVE_SIGNALS = [
+  /submissions?\s+open/i,
+  /open\s+call/i,
+  /now\s+accepting/i,
+  /currently\s+accepting/i,
+  /apply\s+now/i,
+  /applications?\s+open/i,
+  /call\s+for\s+(artists|submissions|proposals)/i,
+  /accepting\s+demos/i,
+  /demo\s+submissions?/i,
+  /submit\s+your\s+(demo|music|track)/i,
+  /deadline:?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[\/\-]\d{1,2})/i,
+];
+
+const NEGATIVE_SIGNALS = [
+  /submissions?\s+closed/i,
+  /applications?\s+closed/i,
+  /deadline\s+(has\s+)?passed/i,
+  /no\s+longer\s+accepting/i,
+  /closed\s+for\s+(submissions|applications)/i,
+  /currently\s+not\s+accepting/i,
+];
+
+function fetchOpenCallSignal(portal, html, _titleFilter, category) {
+  const plainText = htmlToPlainText(html);
+
+  let hasNegative = false;
+  for (const neg of NEGATIVE_SIGNALS) {
+    if (neg.test(plainText)) {
+      hasNegative = true;
+      break;
+    }
+  }
+
+  let matchedSignal = null;
+  for (const pos of POSITIVE_SIGNALS) {
+    const m = plainText.match(pos);
+    if (m) {
+      matchedSignal = m[0].trim();
+      break;
+    }
+  }
+
+  if (matchedSignal && !hasNegative) {
+    return [{
+      url: portal.submission_url || portal.url,
+      title: `${portal.name} — ${matchedSignal}`,
+      source: portal.name,
+      category,
+      archetype: CATEGORY_ARCHETYPE[category],
+      territory: portal.country || '',
+    }];
+  }
+
+  return hasNegative ? { _closedSignal: true } : [];
 }
 
 // ── Dedup ───────────────────────────────────────────────────────────
@@ -139,16 +204,14 @@ function buildTitleFilter(titleFilter) {
 function loadSeenUrls() {
   const seen = new Set();
 
-  // scan-history.tsv
   if (existsSync(SCAN_HISTORY_PATH)) {
     const lines = readFileSync(SCAN_HISTORY_PATH, 'utf-8').split('\n');
-    for (const line of lines.slice(1)) { // skip header
+    for (const line of lines.slice(1)) {
       const url = line.split('\t')[0];
       if (url) seen.add(url);
     }
   }
 
-  // pipeline.md — extract URLs from checkbox lines
   if (existsSync(PIPELINE_PATH)) {
     const text = readFileSync(PIPELINE_PATH, 'utf-8');
     for (const match of text.matchAll(/- \[[ x]\] (https?:\/\/\S+)/g)) {
@@ -156,9 +219,8 @@ function loadSeenUrls() {
     }
   }
 
-  // applications.md — extract URLs from report links and any inline URLs
-  if (existsSync(APPLICATIONS_PATH)) {
-    const text = readFileSync(APPLICATIONS_PATH, 'utf-8');
+  if (existsSync(SUBMISSIONS_PATH)) {
+    const text = readFileSync(SUBMISSIONS_PATH, 'utf-8');
     for (const match of text.matchAll(/https?:\/\/[^\s|)]+/g)) {
       seen.add(match[0]);
     }
@@ -167,48 +229,29 @@ function loadSeenUrls() {
   return seen;
 }
 
-function loadSeenCompanyRoles() {
-  const seen = new Set();
-  if (existsSync(APPLICATIONS_PATH)) {
-    const text = readFileSync(APPLICATIONS_PATH, 'utf-8');
-    // Parse markdown table rows: | # | Date | Company | Role | ...
-    for (const match of text.matchAll(/\|[^|]+\|[^|]+\|\s*([^|]+)\s*\|\s*([^|]+)\s*\|/g)) {
-      const company = match[1].trim().toLowerCase();
-      const role = match[2].trim().toLowerCase();
-      if (company && role && company !== 'company') {
-        seen.add(`${company}::${role}`);
-      }
-    }
-  }
-  return seen;
-}
-
 // ── Pipeline writer ─────────────────────────────────────────────────
 
 function appendToPipeline(offers) {
   if (offers.length === 0) return;
 
-  let text = readFileSync(PIPELINE_PATH, 'utf-8');
+  let text = existsSync(PIPELINE_PATH) ? readFileSync(PIPELINE_PATH, 'utf-8') : '';
 
-  // Find "## Pendientes" section and append after it
   const marker = '## Pendientes';
   const idx = text.indexOf(marker);
   if (idx === -1) {
-    // No Pendientes section — append at end before Procesadas
     const procIdx = text.indexOf('## Procesadas');
     const insertAt = procIdx === -1 ? text.length : procIdx;
     const block = `\n${marker}\n\n` + offers.map(o =>
-      `- [ ] ${o.url} | ${o.company} | ${o.title}`
+      `- [ ] ${o.url} | ${o.source} | ${o.title} | ${o.archetype} | ${o.territory}`
     ).join('\n') + '\n\n';
     text = text.slice(0, insertAt) + block + text.slice(insertAt);
   } else {
-    // Find the end of existing Pendientes content (next ## or end)
     const afterMarker = idx + marker.length;
     const nextSection = text.indexOf('\n## ', afterMarker);
     const insertAt = nextSection === -1 ? text.length : nextSection;
 
     const block = '\n' + offers.map(o =>
-      `- [ ] ${o.url} | ${o.company} | ${o.title}`
+      `- [ ] ${o.url} | ${o.source} | ${o.title} | ${o.archetype} | ${o.territory}`
     ).join('\n') + '\n';
     text = text.slice(0, insertAt) + block + text.slice(insertAt);
   }
@@ -217,43 +260,116 @@ function appendToPipeline(offers) {
 }
 
 function appendToScanHistory(offers, date) {
-  // Ensure file + header exist
-  if (!existsSync(SCAN_HISTORY_PATH)) {
-    writeFileSync(SCAN_HISTORY_PATH, 'url\tfirst_seen\tportal\ttitle\tcompany\tstatus\n', 'utf-8');
+  const header = 'url\tfirst_seen\tportal_category\ttitle\tsource\tarchetype\tterritory\tstatus\n';
+  if (!existsSync(SCAN_HISTORY_PATH) || readFileSync(SCAN_HISTORY_PATH, 'utf-8').length === 0) {
+    writeFileSync(SCAN_HISTORY_PATH, header, 'utf-8');
   }
 
   const lines = offers.map(o =>
-    `${o.url}\t${date}\t${o.source}\t${o.title}\t${o.company}\tadded`
+    `${o.url}\t${date}\t${o.category}\t${o.title}\t${o.source}\t${o.archetype}\t${o.territory}\tadded`
   ).join('\n') + '\n';
 
   appendFileSync(SCAN_HISTORY_PATH, lines, 'utf-8');
 }
 
-// ── Parallel fetch with concurrency limit ───────────────────────────
+// ── Per-host rate-limited scheduler ─────────────────────────────────
 
-async function parallelFetch(tasks, limit) {
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function rateLimitedFetch(tasks) {
+  const hostGroups = new Map();
+  for (const task of tasks) {
+    let hostname;
+    try {
+      hostname = new URL(task.url).hostname;
+    } catch {
+      hostname = '__unknown__';
+    }
+    if (!hostGroups.has(hostname)) hostGroups.set(hostname, []);
+    hostGroups.get(hostname).push(task);
+  }
+
   const results = [];
-  let i = 0;
+  const hostEntries = [...hostGroups.entries()];
 
-  async function next() {
-    while (i < tasks.length) {
-      const task = tasks[i++];
-      results.push(await task());
+  async function processHost(hostTasks) {
+    for (let i = 0; i < hostTasks.length; i++) {
+      const result = await hostTasks[i].run();
+      results.push(result);
+      if (i < hostTasks.length - 1) {
+        await sleep(INTRA_HOST_DELAY_MS);
+      }
     }
   }
 
-  const workers = Array.from({ length: Math.min(limit, tasks.length) }, () => next());
+  let hostIdx = 0;
+  async function nextHost() {
+    while (true) {
+      const idx = hostIdx++;
+      if (idx >= hostEntries.length) break;
+      const [, hostTasks] = hostEntries[idx];
+      await processHost(hostTasks);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(MAX_CONCURRENT_HOSTS, hostEntries.length) },
+    () => nextHost()
+  );
   await Promise.all(workers);
+
   return results;
+}
+
+// ── CLI arg parsing ─────────────────────────────────────────────────
+
+function parseArgs(argv) {
+  const args = argv.slice(2);
+  const flags = {
+    dryRun: false,
+    portal: null,
+    category: null,
+    territory: null,
+    noBrowser: false,
+  };
+
+  for (let i = 0; i < args.length; i++) {
+    switch (args[i]) {
+      case '--dry-run':
+        flags.dryRun = true;
+        break;
+      case '--no-browser':
+        flags.noBrowser = true;
+        break;
+      case '--portal':
+        flags.portal = args[++i]?.toLowerCase() || null;
+        break;
+      case '--category':
+        flags.category = args[++i]?.toLowerCase() || null;
+        break;
+      case '--territory':
+        flags.territory = args[++i]?.toUpperCase() || null;
+        break;
+    }
+  }
+
+  return flags;
+}
+
+function resolveTerritory(territory) {
+  if (!territory) return null;
+  if (TERRITORY_GROUPS[territory]) {
+    return new Set(TERRITORY_GROUPS[territory]);
+  }
+  return new Set([territory]);
 }
 
 // ── Main ────────────────────────────────────────────────────────────
 
 async function main() {
-  const args = process.argv.slice(2);
-  const dryRun = args.includes('--dry-run');
-  const companyFlag = args.indexOf('--company');
-  const filterCompany = companyFlag !== -1 ? args[companyFlag + 1]?.toLowerCase() : null;
+  const flags = parseArgs(process.argv);
 
   // 1. Read portals.yml
   if (!existsSync(PORTALS_PATH)) {
@@ -262,103 +378,190 @@ async function main() {
   }
 
   const config = parseYaml(readFileSync(PORTALS_PATH, 'utf-8'));
-  const companies = config.tracked_companies || [];
-  const titleFilter = buildTitleFilter(config.title_filter);
+  const territorySet = resolveTerritory(flags.territory);
 
-  // 2. Filter to enabled companies with detectable APIs
-  const targets = companies
-    .filter(c => c.enabled !== false)
-    .filter(c => !filterCompany || c.name.toLowerCase().includes(filterCompany))
-    .map(c => ({ ...c, _api: detectApi(c) }))
-    .filter(c => c._api !== null);
+  // 2. Build task list from scannable categories
+  const scannableCategories = Object.keys(CATEGORY_ARCHETYPE);
+  const categoriesToScan = flags.category
+    ? scannableCategories.filter(c => c === flags.category)
+    : scannableCategories;
 
-  const skippedCount = companies.filter(c => c.enabled !== false).length - targets.length;
+  if (flags.category && categoriesToScan.length === 0) {
+    console.error(`Error: unknown category "${flags.category}". Valid: ${scannableCategories.join(', ')}`);
+    process.exit(1);
+  }
 
-  console.log(`Scanning ${targets.length} companies via API (${skippedCount} skipped — no API detected)`);
-  if (dryRun) console.log('(dry run — no files will be written)\n');
+  const scanTasks = [];
+  const categoryPortalCounts = {};
+  const skippedCategoryCounts = {};
 
-  // 3. Load dedup sets
+  for (const cat of categoriesToScan) {
+    const portals = config[cat] || [];
+    categoryPortalCounts[cat] = 0;
+
+    for (const portal of portals) {
+      if (portal.enabled === false) continue;
+      if (flags.portal && !portal.name?.toLowerCase().includes(flags.portal)) continue;
+      if (territorySet && portal.country && !territorySet.has(portal.country.toUpperCase())) continue;
+
+      categoryPortalCounts[cat]++;
+      scanTasks.push({
+        url: portal.url,
+        portal,
+        category: cat,
+      });
+    }
+  }
+
+  // Collect skipped category counts
+  for (const cat of SKIPPED_CATEGORIES) {
+    const portals = config[cat] || [];
+    const count = Array.isArray(portals)
+      ? portals.filter(p => typeof p === 'object' && p.enabled !== false).length
+      : 0;
+    if (count > 0) skippedCategoryCounts[cat] = count;
+  }
+  const searchQueries = config.search_queries || [];
+  if (searchQueries.length > 0) {
+    skippedCategoryCounts['search_queries'] = searchQueries.length;
+  }
+
+  const totalPortals = Object.values(categoryPortalCounts).reduce((a, b) => a + b, 0);
+  console.log(`Scanning ${totalPortals} portals across ${categoriesToScan.length} categories`);
+  if (flags.dryRun) console.log('(dry run — no files will be written)');
+
+  // 3. Launch browser (unless --no-browser)
+  let browser = null;
+  if (!flags.noBrowser) {
+    try {
+      browser = await chromium.launch({
+        headless: true,
+        args: ['--disable-blink-features=AutomationControlled'],
+      });
+      console.log('Browser: Chromium headless (fallback for 403/blocked sites)');
+    } catch (err) {
+      console.log(`Browser: unavailable (${err.message}) — HTTP-only mode`);
+    }
+  } else {
+    console.log('Browser: disabled (--no-browser)');
+  }
+  console.log('');
+
+  // 4. Load dedup
   const seenUrls = loadSeenUrls();
-  const seenCompanyRoles = loadSeenCompanyRoles();
 
-  // 4. Fetch all APIs
+  // 5. Fetch all portals with per-host rate limiting
   const date = new Date().toISOString().slice(0, 10);
+  const runnableTasks = scanTasks.map(t => ({
+    url: t.url,
+    run: async () => {
+      try {
+        const html = await fetchText(t.url, browser);
+        const result = fetchOpenCallSignal(t.portal, html, null, t.category);
+        return { portal: t.portal, category: t.category, result, error: null };
+      } catch (err) {
+        let msg = err.message;
+        const netErr = msg.match(/net::(\S+)/);
+        if (netErr) msg = netErr[1].replace('ERR_', '').replace(/_/g, ' ').toLowerCase();
+        else if (msg.includes('Timeout')) msg = `timeout (${BROWSER_TIMEOUT_MS / 1000}s)`;
+        else if (msg.length > 60) msg = msg.split('\n')[0].slice(0, 60);
+        return { portal: t.portal, category: t.category, result: [], error: msg };
+      }
+    },
+  }));
+  const fetchResults = await rateLimitedFetch(runnableTasks);
+
+  // 6. Close browser
+  if (browser) await browser.close();
+
+  // 7. Process results
   let totalFound = 0;
-  let totalFiltered = 0;
   let totalDupes = 0;
+  let totalClosed = 0;
   const newOffers = [];
   const errors = [];
+  const categoryBreakdown = {};
 
-  const tasks = targets.map(company => async () => {
-    const { type, url } = company._api;
-    try {
-      const json = await fetchJson(url);
-      const jobs = PARSERS[type](json, company.name);
-      totalFound += jobs.length;
-
-      for (const job of jobs) {
-        if (!titleFilter(job.title)) {
-          totalFiltered++;
-          continue;
-        }
-        if (seenUrls.has(job.url)) {
-          totalDupes++;
-          continue;
-        }
-        const key = `${job.company.toLowerCase()}::${job.title.toLowerCase()}`;
-        if (seenCompanyRoles.has(key)) {
-          totalDupes++;
-          continue;
-        }
-        // Mark as seen to avoid intra-scan dupes
-        seenUrls.add(job.url);
-        seenCompanyRoles.add(key);
-        newOffers.push({ ...job, source: `${type}-api` });
-      }
-    } catch (err) {
-      errors.push({ company: company.name, error: err.message });
+  for (const { portal, category, result, error } of fetchResults) {
+    if (error) {
+      errors.push({ name: portal.name, error });
+      continue;
     }
-  });
 
-  await parallelFetch(tasks, CONCURRENCY);
+    if (result && result._closedSignal) {
+      totalClosed++;
+      continue;
+    }
 
-  // 5. Write results
-  if (!dryRun && newOffers.length > 0) {
+    const opportunities = Array.isArray(result) ? result : [];
+    totalFound += opportunities.length;
+
+    if (!categoryBreakdown[category]) categoryBreakdown[category] = 0;
+
+    for (const opp of opportunities) {
+      if (seenUrls.has(opp.url)) {
+        totalDupes++;
+        continue;
+      }
+      seenUrls.add(opp.url);
+      categoryBreakdown[category]++;
+      newOffers.push(opp);
+    }
+  }
+
+  // 8. Write results
+  if (!flags.dryRun && newOffers.length > 0) {
     appendToPipeline(newOffers);
     appendToScanHistory(newOffers, date);
   }
 
-  // 6. Print summary
-  console.log(`\n${'━'.repeat(45)}`);
+  // 9. Print summary
+  const portalsReached = fetchResults.length - errors.length;
+  console.log(`\n${'─'.repeat(40)}`);
   console.log(`Portal Scan — ${date}`);
-  console.log(`${'━'.repeat(45)}`);
-  console.log(`Companies scanned:     ${targets.length}`);
-  console.log(`Total jobs found:      ${totalFound}`);
-  console.log(`Filtered by title:     ${totalFiltered} removed`);
-  console.log(`Duplicates:            ${totalDupes} skipped`);
-  console.log(`New offers added:      ${newOffers.length}`);
+  console.log(`${'─'.repeat(40)}`);
+  console.log(`Categories scanned:    ${categoriesToScan.length} (${categoriesToScan.join(', ')})`);
+  console.log(`Portals reached:       ${portalsReached} / ${totalPortals}${errors.length > 0 ? ` (${errors.length} errors)` : ''}`);
+  console.log(`Opportunities found:   ${totalFound}`);
+
+  const signalCount = Object.values(categoryBreakdown).reduce((a, b) => a + b, 0);
+  if (signalCount > 0) console.log(`  • open-call signals:       ${signalCount}`);
+  if (totalClosed > 0) console.log(`Confirmed closed:      ${totalClosed}`);
+  console.log(`Already tracked:       ${totalDupes} (dedup)`);
+  console.log(`New added to pipeline: ${newOffers.length}`);
+
+  if (Object.keys(skippedCategoryCounts).length > 0) {
+    console.log(`\nSkipped categories:`);
+    const refCats = Object.entries(skippedCategoryCounts).filter(([k]) => k !== 'search_queries');
+    if (refCats.length > 0) {
+      console.log(`  • ${refCats.map(([k, v]) => `${k} (${v})`).join(', ')}`);
+      console.log(`    → reference data for /music-ops promo + /music-ops outreach`);
+    }
+    if (skippedCategoryCounts['search_queries']) {
+      console.log(`  • search_queries (${skippedCategoryCounts['search_queries']}) → run /music-ops scan for WebSearch coverage`);
+    }
+  }
 
   if (errors.length > 0) {
-    console.log(`\nErrors (${errors.length}):`);
+    console.log(`\nErrors:`);
     for (const e of errors) {
-      console.log(`  ✗ ${e.company}: ${e.error}`);
+      console.log(`  ✗ ${e.name}: ${e.error}`);
     }
   }
 
   if (newOffers.length > 0) {
-    console.log('\nNew offers:');
+    console.log('\nNew opportunities:');
     for (const o of newOffers) {
-      console.log(`  + ${o.company} | ${o.title} | ${o.location || 'N/A'}`);
+      console.log(`  + ${o.source} | ${o.title} | ${o.archetype} | ${o.territory}`);
     }
-    if (dryRun) {
+    if (flags.dryRun) {
       console.log('\n(dry run — run without --dry-run to save results)');
     } else {
       console.log(`\nResults saved to ${PIPELINE_PATH} and ${SCAN_HISTORY_PATH}`);
     }
   }
 
-  console.log(`\n→ Run /career-ops pipeline to evaluate new offers.`);
-  console.log('→ Share results and get help: https://discord.gg/8pRpHETxa4');
+  console.log(`\n→ Run /music-ops pipeline to evaluate new offers.`);
 }
 
 main().catch(err => {
