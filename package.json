@@ -10,7 +10,6 @@
     "merge": "node merge-tracker.mjs",
     "epk": "node generate-pdf.mjs",
     "sync-check": "node cv-sync-check.mjs",
-    "liveness": "node check-liveness.mjs",
     "scan": "node scan.mjs"
   },
   "keywords": [
