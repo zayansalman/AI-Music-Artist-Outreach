@@ -3,7 +3,7 @@ name: music-ops
 description: AI music-career command center -- evaluate gigs/labels/grants, generate EPKs, scan portals, track submissions
 user_invocable: true
 args: mode
-argument-hint: "[scan | deep | epk | gig | compare | pitch | promo | batch | tracker | pipeline | outreach | release | collab | patterns | followup]"
+argument-hint: "[scan | deep | epk | gig | compare | pitch | promo | djs | batch | tracker | pipeline | outreach | release | collab | patterns | followup]"
 ---
 
 # music-ops -- Router
@@ -27,12 +27,19 @@ Determine the mode from `{{mode}}`:
 | `pipeline` | `pipeline` |
 | `pitch` | `pitch` |
 | `promo` | `promo` |
+| `djs` | `djs` |
+| `djs {genre or track description}` | `djs` |
+| `{bare genre/BPM/mood string}` (e.g. "afro house 120bpm") | `djs` |
 | `scan` | `scan` |
 | `batch` | `batch` |
 | `patterns` | `patterns` |
 | `followup` | `followup` |
 
-**Auto-pipeline detection:** if `{{mode}}` is not a known sub-command AND contains opportunity text (keywords: "call for submissions", "lineup", "booking", "demo submission", "open call", "festival", "playlist", "A&R", "deadline", "residency", promoter/label name) OR is a URL to a festival / label / booking page -> execute `auto-pipeline`. Otherwise show discovery.
+**Auto-pipeline detection:** if `{{mode}}` is not a known sub-command AND contains opportunity text (keywords: "call for submissions", "lineup", "booking", "demo submission", "open call", "festival", "playlist", "A&R", "deadline", "residency", promoter/label name) OR is a URL to a festival / label / booking page -> execute `auto-pipeline`.
+
+**DJ-query detection:** if `{{mode}}` is a bare genre / BPM / style / mood string (e.g. "afro house 120bpm", "organic house downtempo, sax lead", "jazz-electronic 95bpm") with no opportunity keywords -> execute `djs`.
+
+Otherwise show discovery.
 
 ---
 
@@ -56,6 +63,7 @@ Available commands:
   /music-ops tracker       → Submission status overview
   /music-ops pitch         → Draft a pitch (label / promoter / press / playlist / sync)
   /music-ops promo         → Launch a promo campaign — blogs / playlists / radio / YT (plays + views)
+  /music-ops djs {genre}   → Reachable DJs / curators / hosts with IG handles + DM drafts
   /music-ops scan          → Scan portals and discover new opportunities
   /music-ops batch         → Batch evaluation with parallel workers
   /music-ops patterns      → Analyse rejection / silence patterns
@@ -73,7 +81,7 @@ After determining the mode, load these files before executing:
 ### Modes that require `_shared.md` + their mode file:
 Read `modes/_shared.md` + `modes/_profile.md` + `modes/{mode}.md`
 
-Applies to: `auto-pipeline`, `gig`, `compare`, `epk`, `outreach`, `pitch`, `promo`, `pipeline`, `scan`, `batch`.
+Applies to: `auto-pipeline`, `gig`, `compare`, `epk`, `outreach`, `pitch`, `promo`, `djs`, `pipeline`, `scan`, `batch`.
 
 ### Standalone modes (only their mode file + `_profile.md`):
 Read `modes/_profile.md` + `modes/{mode}.md`
