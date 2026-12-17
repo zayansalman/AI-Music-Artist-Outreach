@@ -17,12 +17,16 @@
 | Shakle Habetek (ZK Remix) | Zayan Khan | YouTube | 100,000+ | — |
 | AGONY | Fantasy Induced × MESSUP | SoundCloud | 80,500 | 2018 |
 | Circles | Bedheadz | SoundCloud | 50,000+ | 2016 |
+| Slowdown (Shibu) — produced by Zayan | Shibu's release | Spotify | 77,000 | 2026 |
+| Slowdown (Shibu) — produced by Zayan | Shibu's release | YouTube | 46,000 | 2026 |
 | Same Old Reason | Zayan Khan | SoundCloud | 26,900 | — |
 | think & feel | Zayan Khan | Spotify | 9,157 | 2022 |
 | LOVERBOY | Zayan Khan | Spotify | 5,682 | 2024 |
 | Loverboy Re-Work | Zayan Khan | SoundCloud | 4,800 | — |
 | EKAKI MON (feat. Kadin) | Zayan Khan | Spotify | 2,533 | 2025 |
 | Cigarette Smile (feat. SZH) | Zayan Khan | Spotify | 1,102 | 2025 |
+
+**Latest production credit:** *Slowdown* by Shibu (Shehab Shahariar, established Dhaka artist; Daily Star / TBS coverage), 2026 — released on Shibu's profile, **produced by Zayan Khan**. 77K Spotify + 46K YouTube (artist-reported 2026-11-10). Always credit as "produced by", never as Zayan's own release.
 
 ## Press features (to cite)
 

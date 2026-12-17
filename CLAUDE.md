@@ -14,7 +14,7 @@ There are two layers. Read `DATA_CONTRACT.md` for the full list.
 
 **User Layer (NEVER auto-updated, personalization goes HERE):**
 - `epk.md`, `config/profile.yml`, `modes/_profile.md`, `article-digest.md`, `portals.yml`
-- `data/*` (including `data/djs.yml`), `reports/*`, `output/*`, `press-kit/*`
+- `data/*` (including `data/djs.yml`, `data/managers.yml`), `reports/*`, `output/*`, `press-kit/*`
 
 **System Layer (auto-updatable, DON'T put user data here):**
 - `modes/_shared.md`, `modes/gig.md`, all other modes
@@ -60,6 +60,7 @@ AI-powered music-career automation built on Claude Code: opportunity pipeline tr
 | `/music-ops pitch` | Draft a pitch email for a specific target |
 | `/music-ops promo` | Launch a promo campaign — blogs, playlists, radio, YouTube, curators (plays + views) |
 | `/music-ops djs` | Find reachable DJs / curators / hosts to send a track to, ranked by fit, with IG handles + DM drafts |
+| `/music-ops management` | Find managers / management agencies to pitch for representation + drafts (cached in `data/managers.yml`) |
 | `/music-ops scan` | Scan portals for new opportunities |
 | `/music-ops batch` | Batch-evaluate multiple pending opportunities in parallel |
 | `/music-ops patterns` | Analyse rejection / silence patterns; improve targeting |

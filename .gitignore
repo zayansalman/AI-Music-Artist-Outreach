@@ -4,6 +4,7 @@ data/pipeline.md
 data/scan-history.tsv
 data/follow-ups.md
 data/djs.yml
+data/managers.yml
 data/archive/
 reports/*
 !reports/.gitkeep

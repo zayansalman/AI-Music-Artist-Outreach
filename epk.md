@@ -21,7 +21,9 @@ Zayan Khan is an electronic music producer, DJ, and audio engineer from Dhaka, B
 
 His breakout moment came as Bedheadz, when "Circles" (feat. Albab Rana & Samin Al Sabah) surpassed 180,000 YouTube views and 50,000 SoundCloud plays, earning features on MrDeepSense, Soundplate, and Homegrown India. The track's music video aired on GaanBangla TV, making Bedheadz one of the first Bangladeshi electronic acts on national television. In 2017, Bedheadz opened for **Diplo in Dhaka** — a landmark moment for Bangladesh's electronic music scene — and performed at Closeup Volt, the country's largest nationally-sponsored concert series (Unilever).
 
-Zayan holds a BSc in Business from Brunel University London and worked in London's financial sector at Berenberg before returning to Dhaka. Live shows are performed as **Zayan Khan × SupahFunk**, combining DJing with live instrumentation.
+Most recently, Zayan produced *Slowdown* (2026) for established Dhaka artist **Shibu** (Shehab Shahariar). Released on Shibu's profile, it has passed 77K Spotify streams and 46K YouTube views.
+
+Zayan holds a First-Class BSc in Computer Science from Brunel University London and worked in London's financial sector at Berenberg before returning to Dhaka. Live shows are performed as **Zayan Khan × SupahFunk**, combining DJing with live instrumentation.
 
 ## The Live Show — Zayan Khan × SupahFunk (verbatim from EPK)
 
@@ -37,6 +39,7 @@ Shadwaan is also founder of **Sauce.koi** (band booking) and **Off Record** (gra
 
 ## Metrics (cite-ready, from EPK)
 
+
 ### Overall
 - **500K+** total plays across platforms
 - **10+ years active** (since 2014)
@@ -46,7 +49,9 @@ Shadwaan is also founder of **Sauce.koi** (band booking) and **Off Record** (gra
 - **180K+** YouTube — *Circles* (Bedheadz, 2016)
 - **100K+** YouTube — *Shakle Habetek (ZK Remix)*
 - **80.5K** SoundCloud — *AGONY* (Fantasy Induced × MESSUP, 2018)
+- **77K** Spotify — *Slowdown* (Shibu, 2026 — produced by Zayan Khan)
 - **50K+** SoundCloud — *Circles* (Bedheadz)
+- **46K** YouTube — *Slowdown* (Shibu, 2026 — produced by Zayan Khan)
 - **26.9K** SoundCloud — *Same Old Reason*
 - **9,157** Spotify — *think & feel* (highest-performing solo Spotify)
 - **5,682** Spotify — *LOVERBOY*
@@ -56,7 +61,7 @@ Shadwaan is also founder of **Sauce.koi** (band booking) and **Off Record** (gra
 
 ## Selected releases
 
-- **2026** — *By My Side* (Zayan Khan, solo)
+- **2026** — *Slowdown* by Shibu (Shehab Shahariar), **produced by Zayan Khan** — released on Shibu's profile, 77K Spotify + 46K YouTube; *By My Side* (Zayan Khan, solo)
 - **2025** — *Sad Dance Music* EP (4 tracks); *BOL NA*; *EKAKI MON* (feat. Kadin); *Cigarette Smile* (feat. SZH); *"1"* (feat. ZTC & tbcg)
 - **2024** — *LOVERBOY*; *Circles (Remastered)*
 - **2022** — *think & feel*
@@ -117,7 +122,7 @@ Shadwaan is also founder of **Sauce.koi** (band booking) and **Off Record** (gra
 
 ## Education & background
 
-- **BSc Business**, Brunel University London
+- **BSc (Hons) Computer Science, First-Class**, Brunel University London
 - **Berenberg Bank** (London financial sector) before returning to Dhaka
 - Active in Dhaka's electronic music scene since 2014
 
