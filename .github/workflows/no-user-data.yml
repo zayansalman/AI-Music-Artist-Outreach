@@ -1,7 +1,7 @@
 name: No private data in PRs
 
 # Blocks any PR that adds or changes the artist's private files. Those live only
-# on the artist's own machine (see DATA_CONTRACT.md). Fictional sample data goes
+# on the artist's own machine (see DATA_CONTRACT.md). Example and sample data go
 # under examples/. Tracked placeholders (.gitkeep, folder READMEs) are fine.
 # Adapted from upstream career-ops. Uses the API so it works for fork PRs too.
 

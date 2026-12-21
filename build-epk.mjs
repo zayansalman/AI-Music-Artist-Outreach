@@ -3,7 +3,7 @@
  * build-epk.mjs -- one-page EPK from your profile and bio
  *
  *   node build-epk.mjs                      uses config/profile.yml + epk.md
- *   node build-epk.mjs --example            builds the fictional Aria Vale EPK
+ *   node build-epk.mjs --example            builds the example EPK (Zayan Khan, public details)
  *   node build-epk.mjs --for="Cais Records" adds "Prepared for ..." to the footer
  *   node build-epk.mjs --bio=long           uses the long bio instead of the 80-word one
  *   node build-epk.mjs --html-only          skip the PDF (no browser needed)
@@ -23,7 +23,7 @@ import { ROOT, CODE_ROOT, parseFlags } from './lib/tracker.mjs';
 const flags = parseFlags(process.argv.slice(2), ['--example', '--for', '--bio', '--html-only', '--out', '--profile', '--epk'],
   'Usage: node build-epk.mjs [--example] [--for=NAME] [--bio=short|long] [--html-only] [--out=PATH]');
 
-const base = flags.example ? join(CODE_ROOT, 'examples', 'aria-vale') : null;
+const base = flags.example ? join(CODE_ROOT, 'examples', 'zayan-khan') : null;
 const profilePath = resolve(flags.profile || (base ? join(base, 'profile.yml') : join(ROOT, 'config', 'profile.yml')));
 const epkPath = resolve(flags.epk || (base ? join(base, 'epk.md') : join(ROOT, 'epk.md')));
 const bioKind = flags.bio === 'long' ? 'long' : 'short';

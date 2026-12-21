@@ -3,7 +3,7 @@
  * setup.mjs -- first-run setup for a new artist
  *
  *   node setup.mjs             copy the blank templates into place
- *   node setup.mjs --example   copy the fictional example artist (Aria Vale) instead,
+ *   node setup.mjs --example   copy the example artist (Zayan Khan, public details, sample tracker rows) instead,
  *                              so you can try every mode before writing your own
  *
  * Never overwrites a file that already exists. Prints what it did and what is next.
@@ -20,7 +20,7 @@ for (const a of args) {
   if (a !== '--example') { console.error(`Unknown argument: ${a}\nUsage: node setup.mjs [--example]`); process.exit(2); }
 }
 const example = args.includes('--example');
-const ex = (f) => join('examples', 'aria-vale', f);
+const ex = (f) => join('examples', 'zayan-khan', f);
 
 const plan = example
   ? [
@@ -55,7 +55,7 @@ for (const [from, to] of plan) {
 
 console.log(`\n${created} file(s) created.`);
 if (example) {
-  console.log('You are running as the fictional artist Aria Vale. Try: claude, then /music-ops tracker');
+  console.log('You are running the example artist Zayan Khan (public details; tracker rows are sample data). Try: claude, then /music-ops tracker');
   console.log('When you are ready for real use, delete those files and run: node setup.mjs');
 } else {
   console.log('Next:');

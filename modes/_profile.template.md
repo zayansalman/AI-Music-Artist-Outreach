@@ -4,8 +4,8 @@
      THIS FILE IS YOURS. It is never auto-updated.
      Copy to modes/_profile.md (node setup.mjs does it for you) and
      rewrite every section in your own words. Your overrides win over
-     modes/_shared.md. A filled-in fictional version is in
-     examples/aria-vale/_profile.md.
+     modes/_shared.md. A filled-in example is in
+     examples/zayan-khan/_profile.md.
      ============================================================ -->
 
 ## North Star

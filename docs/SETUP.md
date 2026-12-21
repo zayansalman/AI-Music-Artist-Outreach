@@ -17,7 +17,7 @@ npm install
 ## First run
 
 ```bash
-node setup.mjs --example   # try the fictional artist Aria Vale
+node setup.mjs --example   # try the example artist Zayan Khan
 node setup.mjs             # or: blank templates for you
 node doctor.mjs            # what is missing
 node sync-check.mjs        # is your profile consistent

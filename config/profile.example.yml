@@ -1,7 +1,7 @@
 # music-ops profile. Copy to config/profile.yml (node setup.mjs does it for you).
 # Single source of truth for every mode: who you are, how you perform, what you charge.
 # Fill in only what is true. Modes quote these numbers, so never round up.
-# A filled-in fictional version lives in examples/aria-vale/profile.yml.
+# A filled-in example lives in examples/zayan-khan/profile.yml.
 
 artist:
   stage_name: "Your Stage Name"

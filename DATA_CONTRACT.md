@@ -33,7 +33,7 @@ Two layers. Do not mix them.
 | `config/profile.example.yml`, `modes/_profile.template.md` | Blank templates `setup.mjs` copies from |
 | `batch/` | Batch runner + worker prompt |
 | `*.mjs`, `lib/`, `tests/` | All scripts and their tests |
-| `examples/` | Fictional example artist (Aria Vale). Never real data |
+| `examples/` | Example artist (Zayan Khan, public details only). Tracker rows are marked sample data |
 | `.upstream.json`, `docs/UPSTREAM.md` | Record of what we follow from career-ops |
 | `.claude/skills/music-ops/SKILL.md` | Router |
 | `package.json`, `VERSION`, `LICENSE` | Repo metadata |

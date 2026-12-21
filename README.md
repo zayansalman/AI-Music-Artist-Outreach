@@ -14,12 +14,14 @@ You need [Node 20+](https://nodejs.org) and [Claude Code](https://claude.com/cla
 git clone https://github.com/zayansalman/claude-code-music-career.git
 cd claude-code-music-career
 npm install
-node setup.mjs --example     # fills in a fictional artist, Aria Vale
-node build-epk.mjs --example --for="Cais Records"   # one-page EPK, HTML and PDF
+node setup.mjs --example     # fills in the example artist, Zayan Khan
+node build-epk.mjs --example --for="Sample Label"   # one-page EPK, HTML and PDF
 claude                        # then type: /music-ops
 ```
 
-The example is a made-up Lisbon house and breaks artist with five tracked submissions. Ask Claude to "show my tracker" or "who is overdue a follow-up".
+The example is Zayan Khan, the maker of this project, using only his public artist story (bio, releases, press, his live duo with SupahFunk). The five tracker rows are **sample data** (targets are called "Sample ..."), not real bookings. Ask Claude to "show my tracker" or "who is overdue a follow-up".
+
+It lives in its own folder, [`examples/zayan-khan/`](examples/zayan-khan/). To use Music-Ops for yourself, run `node setup.mjs` for blank templates, or copy that folder and replace every detail with your own.
 
 ## Set it up for you
 

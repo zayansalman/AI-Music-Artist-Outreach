@@ -4,7 +4,7 @@ Run these instead of doing date or counting maths by hand. Every script refuses 
 
 | Command | What it does |
 |---------|--------------|
-| `node setup.mjs [--example]` | First run: copies blank templates, or the fictional Aria Vale. Never overwrites. |
+| `node setup.mjs [--example]` | First run: copies blank templates, or the example artist Zayan Khan. Never overwrites. |
 | `node doctor.mjs [--check-data]` | Is Node, are packages, Chrome and your files in place. `--check-data` also runs the tracker check. |
 | `node sync-check.mjs` | Is your profile and EPK consistent (missing fields, still the example name, stale digest). |
 | `node merge-tracker.mjs [--dry-run] [--verify]` | The only way new rows enter `data/submissions.md`. Reads `batch/tracker-additions/*.tsv`. |

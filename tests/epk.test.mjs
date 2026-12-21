@@ -10,12 +10,12 @@ const build = (root, ...args) => spawnSync('node', [join(CODE, 'build-epk.mjs'),
 
 test('the example EPK builds to HTML with real content and no leftover placeholders', () => {
   const root = mkdtempSync(join(tmpdir(), 'music-ops-epk-'));
-  const r = build(root, '--example', '--html-only', '--for=Cais Records', '--out=' + join(root, 'epk'));
+  const r = build(root, '--example', '--html-only', '--for=Sample Label', '--out=' + join(root, 'epk'));
   assert.equal(r.status, 0, r.stderr);
   const html = readFileSync(join(root, 'epk.html'), 'utf-8');
-  assert.match(html, /Aria Vale/);
-  assert.match(html, /Prepared for Cais Records/);
-  assert.match(html, /250K\+/);
+  assert.match(html, /Zayan Khan/);
+  assert.match(html, /Prepared for Sample Label/);
+  assert.match(html, /500K\+/);
   assert.doesNotMatch(html, /\{\{/);
 });
 

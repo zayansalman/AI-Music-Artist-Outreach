@@ -1,6 +1,6 @@
 # Your Stage Name -- EPK
 
-*Master bio in markdown. Every pitch and EPK reads this. Numbers must match `config/profile.yml`. A filled-in fictional version is in `examples/aria-vale/epk.md`.*
+*Master bio in markdown. Every pitch and EPK reads this. Numbers must match `config/profile.yml`. A filled-in example is in `examples/zayan-khan/epk.md`.*
 
 ## Hero tagline
 

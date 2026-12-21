@@ -34,7 +34,7 @@ The repo had no shared history with upstream, so nothing was merged. Files were 
 
 **Skipped:** the Go dashboard (not in this repo), job-board registry and map, interview, salary and application features, translated READMEs, plugins and web UI, upstream's seven-thousand-line scanner, OpenRouter and Gemini runners.
 
-**Added here, not from upstream:** modes `offer`, `contract`, `rider`, `advance`; a fictional example artist (`examples/aria-vale/`); profile-driven duo and visa rules; the dated release plan.
+**Added here, not from upstream:** modes `offer`, `contract`, `rider`, `advance`; an example artist folder (`examples/zayan-khan/`, public details, sample tracker rows); profile-driven duo and visa rules; the dated release plan.
 
 ## Detach plan (written, not done)
 

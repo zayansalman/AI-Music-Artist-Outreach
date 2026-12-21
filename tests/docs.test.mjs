@@ -46,19 +46,30 @@ test('modes and docs only link to files that exist', () => {
   assert.deepEqual(missing, []);
 });
 
-test('no mode hardcodes a real artist or the passport of a particular artist', () => {
+test('no mode hardcodes a particular artist', () => {
   const offenders = [];
   for (const f of readdirSync(join(CODE, 'modes'))) {
     const t = read(`modes/${f}`);
-    if (/Zayan|SupahFunk|Bedheadz|Dhaka|Bangladesh/i.test(t)) offenders.push(f);
+    if (/SupahFunk|Bedheadz|Dhaka|Bangladesh/i.test(t)) offenders.push(f);
   }
   assert.deepEqual(offenders, []);
 });
 
-test('tracked example and template files contain no real contact details', () => {
-  for (const f of ['config/profile.example.yml', 'examples/aria-vale/profile.yml', 'examples/aria-vale/epk.md', 'templates/epk.template.md']) {
+test('blank templates carry no personal details', () => {
+  for (const f of ['config/profile.example.yml', 'templates/epk.template.md', 'templates/article-digest.template.md']) {
     const t = read(f);
     assert.doesNotMatch(t, /@(gmail|icloud|hotmail|yahoo|outlook)\./i, f);
-    assert.doesNotMatch(t, /zayan/i, f);
+    assert.doesNotMatch(t.replace(/examples\/zayan-khan\/[\w.-]+/g, ''), /zayan/i, f);
   }
+});
+
+test('the example folder marks its tracker rows as sample data and has no phone or private notes', () => {
+  for (const f of ['submissions.md', 'follow-ups.md']) {
+    assert.match(read(`examples/zayan-khan/${f}`), /SAMPLE DATA/, f);
+  }
+  const rows = read('examples/zayan-khan/submissions.md').split('\n').filter((l) => /^\| \d+ /.test(l));
+  assert.ok(rows.length >= 3);
+  for (const r of rows) assert.match(r, /\(sample\)/, r);
+  assert.match(read('examples/zayan-khan/README.md'), /sample data/i);
+  assert.doesNotMatch(read('examples/zayan-khan/profile.yml'), /^\s*phone:\s*"\+?\d/m);
 });

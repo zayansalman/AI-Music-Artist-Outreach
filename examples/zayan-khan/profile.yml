@@ -1,0 +1,110 @@
+# EXAMPLE. Public artist details for Zayan Khan, taken from his press kit site and tracked epk.md.
+# Fees are blank on purpose. Tracker rows in this folder are SAMPLE DATA.
+# Your own file lives at config/profile.yml (see config/profile.example.yml).
+
+artist:
+  stage_name: "Zayan Khan"
+  real_name: "Zayan Khan"
+  email: "zayan_k@icloud.com"
+  booking_email: "zayan_k@icloud.com"
+  phone: ""
+  website: "https://zayankhanmusic.netlify.app"
+  base_city: "Dhaka"
+  base_country: "Bangladesh"
+  passport: "Bangladesh"
+  tax_country: ""
+  management: ""
+  agent: ""
+
+projects:
+  - name: "Zayan Khan"
+    type: "solo"
+    active: "2020-present"
+    role: "producer / DJ / audio engineer"
+    primary: true
+  - name: "Bedheadz"
+    type: "duo with Kadin"
+    active: "2014-2019"
+    legacy: true
+    breakout: "Circles (2016), 180K+ YouTube views, 50K+ SoundCloud plays"
+  - name: "Fantasy Induced x MESSUP"
+    type: "collaborative alias"
+    active: "2018-2019"
+    legacy: true
+    breakout: "AGONY (2018), 80.5K SoundCloud plays"
+
+# All live shows are the duo. Modes price, pitch and plan travel for both people.
+live_performance:
+  format: "duo"
+  duo_required_for_live: true
+  partner: "SupahFunk"
+  live_format: "Duo: DJing plus live saxophone, guitar and grooveboxes"
+  set_policy: "curated arc, no requests, no open format"
+
+links:
+  spotify: "https://open.spotify.com/artist/4oVuqDzKMv1OFaYbiyqqN5"
+  soundcloud: "https://soundcloud.com/zayankhan"
+  bandcamp: ""
+  instagram: "https://www.instagram.com/zayan_k"
+  youtube: ""
+  apple_music: "https://music.apple.com/us/artist/zayan-khan/1529037891"
+  tidal: "https://tidal.com/browse/artist/14998592"
+  deezer: "https://www.deezer.com/en/artist/57921152"
+
+metrics:
+  total_plays: "500000+"
+  years_active: 10
+  projects_count: 3
+  top_tracks:
+    - { title: "Circles", project: "Bedheadz", platform: "YouTube", plays: 180000, year: 2016 }
+    - { title: "AGONY", project: "Fantasy Induced x MESSUP", platform: "SoundCloud", plays: 80500, year: 2018 }
+    - { title: "think & feel", project: "Zayan Khan", platform: "Spotify", plays: 9157, year: 2022 }
+
+positioning:
+  one_liner: "Electronic producer and DJ from Dhaka. House, deep house and techno since 2014. Live shows as the duo Zayan Khan x SupahFunk."
+  genre_primary: "House"
+  genre_secondary: ["Deep house", "Techno", "Electronic"]
+  sonic_dna:
+    - "Groove-driven house with extended jam sections"
+    - "Live saxophone, guitar and grooveboxes over DJ'd selections"
+    - "Bengali vocals and regional instrumentation in solo releases"
+    - "118 to 128 BPM"
+
+target_archetypes:
+  - { name: "Festival", fit: "primary" }
+  - { name: "Club / Residency", fit: "primary" }
+  - { name: "Label Release", fit: "primary" }
+  - { name: "Promo / Streams", fit: "secondary" }
+  - { name: "Sync / Licensing", fit: "secondary" }
+
+# Left blank on purpose: set your own. The scorer asks you if a number it needs is missing.
+fee_targets:
+  currency: ""
+  dj_solo_club: {}
+  festival_duo: {}
+
+# EXAMPLE of a sponsorship-driven travel policy. Edit for your own passport.
+travel:
+  passport: "Bangladesh"
+  visa_easy: ["South Asia", "SE Asia", "GCC"]
+  sponsorship_required: ["EU / UK / Schengen", "North America"]
+  must_cover:
+    eu: ["flights for both performers", "hotel", "per-diem", "ground transport", "visa invitation letters"]
+    north_america: ["flights for both performers", "hotel", "per-diem", "visa sponsorship"]
+  lead_time_days:
+    eu: 42
+    north_america: 90
+
+priorities:
+  territories_order: ["South Asia", "SE Asia", "GCC", "EU / UK (costs covered)", "North America (costs covered)"]
+  archetypes_order: ["Festival", "Club / Residency", "Label Release", "Promo / Streams", "Sync / Licensing"]
+
+visuals:
+  hero_image: ""
+  brand_colors:
+    background: "#0a0a0a"
+    accent: "#C9FF3B"
+
+demo_assets:
+  mix_20min_url: ""
+  demo_ep_zip_url: ""

@@ -20,7 +20,7 @@ Two layers. `DATA_CONTRACT.md` has the full list.
 
 At session start, check silently with `node doctor.mjs`. If `epk.md`, `config/profile.yml`, `modes/_profile.md` or `portals.yml` is missing:
 
-1. Offer `node setup.mjs --example` to try the fictional artist (Aria Vale), or `node setup.mjs` for blank templates.
+1. Offer `node setup.mjs --example` to try the example artist (Zayan Khan), or `node setup.mjs` for blank templates.
 2. For a real artist, ask for the missing pieces in plain language (stage name, city and passport, links, live format, a rough fee floor, a bio paragraph) and fill `config/profile.yml`, `epk.md`, `modes/_profile.md`. Do not invent numbers: leave a blank rather than guess.
 3. Run `node doctor.mjs` and `node sync-check.mjs`, then offer `/music-ops` with a first real opportunity.
 

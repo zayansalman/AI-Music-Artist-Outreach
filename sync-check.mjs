@@ -23,7 +23,7 @@ const errors = [];
 // 1. epk.md
 const epkPath = join(ROOT, 'epk.md');
 if (!existsSync(epkPath)) {
-  errors.push('epk.md not found. Run: node setup.mjs   (or copy examples/aria-vale/epk.md and rewrite it)');
+  errors.push('epk.md not found. Run: node setup.mjs   (or copy examples/zayan-khan/epk.md and rewrite it)');
 } else if (readFileSync(epkPath, 'utf-8').trim().length < 200) {
   warnings.push('epk.md looks like a stub. Add your bio, one-liner and sonic DNA.');
 }
@@ -42,7 +42,7 @@ if (!existsSync(profilePath)) {
     if (!p.metrics) warnings.push('config/profile.yml: no metrics block. EPKs and pitches will have no numbers to quote.');
     const name = String(p.artist?.stage_name ?? '');
     if (/^your /i.test(name)) warnings.push('config/profile.yml still has the template placeholder name.');
-    if (name === 'Aria Vale') warnings.push('config/profile.yml is still the fictional example artist (Aria Vale). Fine for a trial run; replace before pitching anyone.');
+    if (/^#\s*EXAMPLE/m.test(readFileSync(profilePath, 'utf-8'))) warnings.push('config/profile.yml is still the example profile. Fine for a trial run; replace it with your own details before pitching anyone.');
   } catch (e) {
     errors.push(`config/profile.yml is not valid YAML: ${e.reason ?? e.message}${e.mark ? ` (line ${e.mark.line + 1})` : ''}`);
   }
