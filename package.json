@@ -24,10 +24,10 @@
     "ai"
   ],
   "author": "Zayan Khan <zayan_k@icloud.com> (https://zayankhanmusic.netlify.app)",
-  "homepage": "https://github.com/zayank/music-ops",
+  "homepage": "https://github.com/zayansalman/claude-code-music-career",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zayank/music-ops"
+    "url": "https://github.com/zayansalman/claude-code-music-career"
   },
   "license": "MIT",
   "dependencies": {

@@ -13,7 +13,7 @@ cd "~/Documents/Claude/Projects/Artist EPK/music-ops"
 gh repo create music-ops --public --source=. --remote=origin --push
 
 # Option B: manual — create an empty repo on github.com first, then:
-git remote add origin https://github.com/<your-username>/music-ops.git
+git remote add origin https://github.com/<your-username>/claude-code-music-career.git
 git branch -M main
 git push -u origin main
 ```
