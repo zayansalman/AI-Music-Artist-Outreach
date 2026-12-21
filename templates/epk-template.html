@@ -4,12 +4,13 @@
 <meta charset="utf-8" />
 <title>{{artist.stage_name}} -- EPK</title>
 <style>
-  @font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk.ttf'); }
-  @font-face { font-family: 'DM Sans'; src: url('../fonts/DMSans.ttf'); }
-  :root { --bg: #0a0a0a; --fg: #f2f2f2; --accent: #C9FF3B; --muted: #8a8a8a; }
+  @page { size: A4; margin: 0; }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('./fonts/space-grotesk-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Sans'; font-weight: 100 1000; src: url('./fonts/dm-sans-latin.woff2') format('woff2'); }
+  :root { --bg: {{brand.background}}; --fg: #f2f2f2; --accent: {{brand.accent}}; --muted: #8a8a8a; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--fg); font-family: 'DM Sans', sans-serif; font-size: 10.5pt; }
-  .page { width: 210mm; min-height: 297mm; padding: 14mm 14mm; }
+  .page { width: 210mm; height: 297mm; padding: 14mm 14mm; overflow: hidden; }
   h1 { font-family: 'Space Grotesk', sans-serif; font-size: 32pt; line-height: 1; color: var(--accent); letter-spacing: -1px; }
   h2 { font-family: 'Space Grotesk', sans-serif; font-size: 14pt; color: var(--accent); margin-top: 10pt; margin-bottom: 4pt; text-transform: uppercase; letter-spacing: 1px; }
   .tagline { font-family: 'Space Grotesk', sans-serif; font-size: 12pt; color: var(--fg); margin-top: 4pt; }
@@ -26,6 +27,8 @@
   .links { display: flex; flex-wrap: wrap; gap: 4mm; margin-top: 3mm; }
   .links a { color: var(--accent); text-decoration: none; border: 1px solid var(--accent); padding: 1.5mm 3mm; font-size: 9pt; }
   .footer { margin-top: 8mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; font-size: 9pt; color: var(--muted); }
+  .hero-img.mono { display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 48pt; color: var(--accent); }
+  .for { margin-top: 3mm; font-size: 9pt; color: var(--muted); }
   .accent { color: var(--accent); }
 </style>
 </head>
@@ -35,7 +38,7 @@
   <div class="tagline">{{positioning.one_liner}}</div>
 
   <div class="hero-row">
-    <div><img class="hero-img" src="{{visuals.hero_image}}" alt="{{artist.stage_name}}" /></div>
+    <div>{{hero_block}}</div>
     <div>
       <h2>Bio</h2>
       <p>{{bio_short}}</p>
@@ -44,15 +47,9 @@
     </div>
   </div>
 
-  <div class="metrics">
-    <div class="metric"><div class="n">{{metrics.total_plays}}</div><div class="l">total plays</div></div>
-    <div class="metric"><div class="n">{{metrics.years_active}}+</div><div class="l">years active</div></div>
-    <div class="metric"><div class="n">{{metrics.aliases_count}}</div><div class="l">aliases</div></div>
-    <div class="metric"><div class="n">{{artist.base_city}}</div><div class="l">based in</div></div>
-  </div>
+  <div class="metrics">{{metrics_block}}</div>
 
-  <h2>Press</h2>
-  <div>{{press_quotes}}</div>
+  {{press_section}}
 
   <h2>Selected Credits</h2>
   <ul class="credits">{{credits_list}}</ul>
@@ -69,7 +66,7 @@
     <div>
       <div class="accent">BASED</div>
       <div>{{artist.base_city}}, {{artist.base_country}}</div>
-      <div>Passport: {{artist.passport}}</div>
+      {{for_line}}
     </div>
   </div>
 </div>

@@ -4,29 +4,27 @@
  * generate-pdf.mjs — HTML → PDF via Playwright
  *
  * Usage:
- *   node career-ops/generate-pdf.mjs <input.html> <output.pdf> [--format=letter|a4]
+ *   node generate-pdf.mjs <input.html> <output.pdf> [--format=letter|a4]
  *
- * Requires: @playwright/test (or playwright) installed.
- * Uses Chromium headless to render the HTML and produce a clean, ATS-parseable PDF.
+ * Needs Playwright's chromium (npx playwright install chromium).
+ * build-epk.mjs calls this for you; use it directly only for your own HTML.
  */
 
-import { chromium } from 'playwright';
-import { resolve, dirname } from 'path';
-import { readFile } from 'fs/promises';
+import { resolve, dirname, join } from 'path';
+import { readFile, writeFile, rename } from 'fs/promises';
 import { mkdirSync } from 'fs';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Ensure output directory exists (fresh setup)
-mkdirSync(resolve(__dirname, 'output'), { recursive: true });
+const RENDER_TIMEOUT_MS = 60_000;
 
 /**
- * Normalize text for ATS compatibility by converting problematic Unicode.
+ * Normalize text for plain-text compatibility by converting problematic Unicode.
  *
- * ATS parsers and legacy systems often fail on em-dashes, smart quotes,
+ * Some mail clients, parsers and legacy systems often fail on em-dashes, smart quotes,
  * zero-width characters, and non-breaking spaces. These cause mojibake,
- * parsing errors, or display issues. See issue #1.
+ * parsing errors, or display issues.
  *
  * Only touches body text — preserves CSS, JS, tag attributes, and URLs.
  * Returns { html, replacements } so the caller can log what was changed.
@@ -74,110 +72,71 @@ function normalizeTextForATS(html) {
   }
 }
 
-async function generatePDF() {
-  const args = process.argv.slice(2);
-
-  // Parse arguments
-  let inputPath, outputPath, format = 'a4';
-
-  for (const arg of args) {
-    if (arg.startsWith('--format=')) {
-      format = arg.split('=')[1].toLowerCase();
-    } else if (!inputPath) {
-      inputPath = arg;
-    } else if (!outputPath) {
-      outputPath = arg;
-    }
-  }
-
-  if (!inputPath || !outputPath) {
-    console.error('Usage: node generate-pdf.mjs <input.html> <output.pdf> [--format=letter|a4]');
-    process.exit(1);
-  }
-
+/** Render an HTML file to PDF. Throws on failure. */
+export async function renderPdf(inputPath, outputPath, format = 'a4') {
   inputPath = resolve(inputPath);
   outputPath = resolve(outputPath);
+  if (!['a4', 'letter'].includes(format)) throw new Error(`Invalid format "${format}". Use: a4, letter`);
+  mkdirSync(dirname(outputPath), { recursive: true });
 
-  // Validate format
-  const validFormats = ['a4', 'letter'];
-  if (!validFormats.includes(format)) {
-    console.error(`Invalid format "${format}". Use: ${validFormats.join(', ')}`);
-    process.exit(1);
-  }
-
-  console.log(`📄 Input:  ${inputPath}`);
-  console.log(`📁 Output: ${outputPath}`);
-  console.log(`📏 Format: ${format.toUpperCase()}`);
-
-  // Read HTML to inject font paths as absolute file:// URLs
   let html = await readFile(inputPath, 'utf-8');
 
-  // Resolve font paths relative to career-ops/fonts/
-  const fontsDir = resolve(__dirname, 'fonts');
-  html = html.replace(
-    /url\(['"]?\.\/fonts\//g,
-    `url('file://${fontsDir}/`
-  );
-  // Close any unclosed quotes from the replacement (handles all font formats)
-  html = html.replace(
-    /file:\/\/([^'")]+)\.(woff2?|ttf|otf)['"]?\)/g,
-    `file://$1.$2')`
-  );
+  // Fonts live in the repo, not next to the HTML: point ./fonts/ at them as file:// URLs.
+  const fontsUrl = pathToFileURL(join(__dirname, 'fonts')).href;
+  html = html.replace(/url\((['"]?)\.\.?\/fonts\//g, (_, q) => `url(${q || "'"}${fontsUrl}/`);
 
-  // Normalize text for ATS compatibility (issue #1)
   const normalized = normalizeTextForATS(html);
   html = normalized.html;
-  const totalReplacements = Object.values(normalized.replacements).reduce((a, b) => a + b, 0);
-  if (totalReplacements > 0) {
-    const breakdown = Object.entries(normalized.replacements).map(([k, v]) => `${k}=${v}`).join(', ');
-    console.log(`🧹 ATS normalization: ${totalReplacements} replacements (${breakdown})`);
+  const total = Object.values(normalized.replacements).reduce((a, b) => a + b, 0);
+  if (total > 0) {
+    console.log(`Text cleanup: ${total} replacements (${Object.entries(normalized.replacements).map(([k, v]) => `${k}=${v}`).join(', ')})`);
   }
 
-  const browser = await chromium.launch({ headless: true });
+  const { chromium } = await import('playwright');
+  // No Playwright chromium? Point MUSIC_OPS_CHROME at any Chrome or Chromium binary.
+  const executablePath = process.env.MUSIC_OPS_CHROME || undefined;
+  const browser = await chromium.launch({ headless: true, executablePath });
   try {
     const page = await browser.newPage();
-
-    // Set content with file base URL for any relative resources
-    await page.setContent(html, {
-      waitUntil: 'networkidle',
-      baseURL: `file://${dirname(inputPath)}/`,
-    });
-
-    // Wait for fonts to load
+    page.setDefaultTimeout(RENDER_TIMEOUT_MS);
+    await page.setContent(html, { waitUntil: 'networkidle', timeout: RENDER_TIMEOUT_MS });
     await page.evaluate(() => document.fonts.ready);
-
-    // Generate PDF
     const pdfBuffer = await page.pdf({
-      format: format,
+      format,
       printBackground: true,
-      margin: {
-        top: '0.6in',
-        right: '0.6in',
-        bottom: '0.6in',
-        left: '0.6in',
-      },
-      preferCSSPageSize: false,
+      margin: { top: '0', right: '0', bottom: '0', left: '0' },
+      preferCSSPageSize: true,
     });
-
-    // Write PDF
-    const { writeFile } = await import('fs/promises');
-    await writeFile(outputPath, pdfBuffer);
-
-    // Count pages (approximate from PDF structure)
-    const pdfString = pdfBuffer.toString('latin1');
-    const pageCount = (pdfString.match(/\/Type\s*\/Page[^s]/g) || []).length;
-
-    console.log(`✅ PDF generated: ${outputPath}`);
-    console.log(`📊 Pages: ${pageCount}`);
-    console.log(`📦 Size: ${(pdfBuffer.length / 1024).toFixed(1)} KB`);
-
-    return { outputPath, pageCount, size: pdfBuffer.length };
+    // Write to a temp file first so a crash never leaves a half-written PDF.
+    const tmp = `${outputPath}.${process.pid}.tmp`;
+    await writeFile(tmp, pdfBuffer);
+    await rename(tmp, outputPath);
+    const pages = (pdfBuffer.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    return { outputPath, pageCount: pages, size: pdfBuffer.length };
   } finally {
     await browser.close();
   }
 }
 
-generatePDF().catch((err) => {
-  console.error('❌ PDF generation failed:', err.message);
-  process.exit(1);
-});
+async function cli() {
+  const usage = 'Usage: node generate-pdf.mjs <input.html> <output.pdf> [--format=a4|letter]';
+  const paths = [];
+  let format = 'a4';
+  for (const arg of process.argv.slice(2)) {
+    if (arg.startsWith('--format=')) {
+      format = arg.slice('--format='.length).toLowerCase();
+      if (!format) { console.error(`--format needs a value.\n${usage}`); process.exit(2); }
+    } else if (arg.startsWith('--')) {
+      console.error(`Unknown argument: ${arg}\n${usage}`); process.exit(2);
+    } else paths.push(arg);
+  }
+  if (paths.length !== 2) { console.error(usage); process.exit(2); }
+
+  const r = await renderPdf(paths[0], paths[1], format);
+  console.log(`PDF: ${r.outputPath}`);
+  console.log(`Pages: ${r.pageCount}, size: ${(r.size / 1024).toFixed(1)} KB`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  cli().catch((err) => { console.error('PDF generation failed:', err.message); process.exit(1); });
+}
