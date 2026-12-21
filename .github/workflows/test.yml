@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      # Skip the chromium download: the PDF test skips itself without a browser.
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: First run on the fictional example artist
+        shell: bash
+        run: |
+          export MUSIC_OPS_ROOT="$(mktemp -d)"
+          node setup.mjs --example
+          node doctor.mjs --check-data
+          node sync-check.mjs
+          node build-epk.mjs --example --html-only --out "$MUSIC_OPS_ROOT/epk"

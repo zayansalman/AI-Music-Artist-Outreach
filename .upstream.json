@@ -1,0 +1,9 @@
+{
+  "repo": "career-ops-hq/career-ops",
+  "url": "https://github.com/career-ops-hq/career-ops.git",
+  "remote": "upstream",
+  "tagPrefix": "career-ops-v",
+  "basedOn": { "version": "2.0.0", "tag": "career-ops-v2.0.0", "commit": "540be9dd85a55de85a0855c60cbfeefb35552bab" },
+  "reviewedThrough": { "commit": "d022e6fd53782652f32d3f51239b299a1dd17c4c", "date": "2026-12-21" },
+  "note": "No shared git history. Sync by reading upstream's changelog and porting by hand. See docs/UPSTREAM.md."
+}
