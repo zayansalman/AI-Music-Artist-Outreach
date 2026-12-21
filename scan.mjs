@@ -30,19 +30,25 @@
  *   node scan.mjs --no-browser           # HTTP-only, skip Playwright fallback
  */
 
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'fs';
-import { chromium } from 'playwright';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, renameSync } from 'fs';
 import yaml from 'js-yaml';
 const parseYaml = yaml.load;
 
 // ── Config ──────────────────────────────────────────────────────────
 
-const PORTALS_PATH = 'portals.yml';
-const SCAN_HISTORY_PATH = 'data/scan-history.tsv';
-const PIPELINE_PATH = 'data/pipeline.md';
-const SUBMISSIONS_PATH = 'data/submissions.md';
+import { ROOT } from './lib/tracker.mjs';
+import { join } from 'path';
+import { pathToFileURL } from 'url';
 
-mkdirSync('data', { recursive: true });
+const PORTALS_PATH = join(ROOT, 'portals.yml');
+const SCAN_HISTORY_PATH = join(ROOT, 'data/scan-history.tsv');
+const PIPELINE_PATH = join(ROOT, 'data/pipeline.md');
+const SUBMISSIONS_PATH = join(ROOT, 'data/submissions.md');
+
+mkdirSync(join(ROOT, 'data'), { recursive: true });
+
+const USER_AGENT = 'music-ops-scanner/2.0 (+https://github.com/zayansalman/claude-code-music-career)';
+const MAX_BODY_BYTES = 2_000_000;
 
 const FETCH_TIMEOUT_MS = 10_000;
 const BROWSER_TIMEOUT_MS = 30_000;
@@ -75,37 +81,99 @@ const SKIPPED_CATEGORIES = [
 
 // ── Fetch helpers ───────────────────────────────────────────────────
 
+// Only public http(s) pages. portals.yml is yours, but a pasted entry should never
+// be able to point the scanner at your own machine or network.
+function assertPublicHttp(url) {
+  const u = new URL(url);
+  if (!/^https?:$/.test(u.protocol)) throw new Error(`blocked scheme ${u.protocol}`);
+  const h = u.hostname.toLowerCase();
+  if (h === 'localhost' || h.endsWith('.local') || h === '[::1]' || /^(127|10|0)\./.test(h) ||
+      /^192\.168\./.test(h) || /^169\.254\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h)) {
+    throw new Error('blocked private address');
+  }
+}
+
+// robots.txt: be a polite guest. Cached per host. If robots.txt is missing or
+// unreadable we carry on; if it says Disallow for this path, we skip the portal.
+const robotsCache = new Map();
+async function robotsAllows(url) {
+  const u = new URL(url);
+  if (!robotsCache.has(u.origin)) {
+    robotsCache.set(u.origin, (async () => {
+      try {
+        const res = await fetch(`${u.origin}/robots.txt`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(5000), redirect: 'follow' });
+        if (!res.ok) return [];
+        return parseRobots((await res.text()).slice(0, 200_000));
+      } catch { return []; }
+    })());
+  }
+  const rules = await robotsCache.get(u.origin);
+  const path = u.pathname + u.search;
+  let best = { len: -1, allow: true };
+  for (const r of rules) {
+    if (r.path && path.startsWith(r.path) && r.path.length > best.len) best = { len: r.path.length, allow: r.allow };
+  }
+  return best.allow;
+}
+
+export function parseRobots(text) {
+  const rules = [];
+  let applies = false, inGroup = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim();
+    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase(), val = m[2].trim();
+    if (key === 'user-agent') {
+      if (!inGroup) applies = false;
+      inGroup = true;
+      if (val === '*' || /music-ops/i.test(val)) applies = true;
+    } else {
+      inGroup = false;
+      if (!applies) continue;
+      if (key === 'disallow' && val) rules.push({ path: val.replace(/\*$/, ''), allow: false });
+      if (key === 'allow' && val) rules.push({ path: val.replace(/\*$/, ''), allow: true });
+    }
+  }
+  return rules;
+}
+
+async function readCapped(res) {
+  const len = Number(res.headers.get('content-length') || 0);
+  if (len > MAX_BODY_BYTES * 5) throw new Error('page too large');
+  return (await res.text()).slice(0, MAX_BODY_BYTES);
+}
+
 async function fetchTextPlain(url) {
+  assertPublicHttp(url);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; music-ops-scanner/1.0)',
+        'User-Agent': USER_AGENT,
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.text();
+    return await readCapped(res);
   } finally {
     clearTimeout(timer);
   }
 }
 
+// Browser fallback is for pages that need JavaScript to show their text. It identifies
+// itself honestly and gives up at a captcha: music-ops never gets around bot checks.
 async function fetchTextBrowser(url, browser) {
-  const context = await browser.newContext({
-    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-  });
+  assertPublicHttp(url);
+  const context = await browser.newContext({ userAgent: USER_AGENT });
   const page = await context.newPage();
   try {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'webdriver', { get: () => false });
-    });
     await page.goto(url, { waitUntil: 'networkidle', timeout: BROWSER_TIMEOUT_MS });
-    const html = await page.content();
+    const html = (await page.content()).slice(0, MAX_BODY_BYTES);
     if (html.length < 5000 && /Attention Required|You have been blocked|Please verify you are a human/i.test(html)) {
-      throw new Error('blocked by captcha');
+      throw new Error('blocked by captcha (skipped, not bypassed)');
     }
     return html;
   } finally {
@@ -115,6 +183,7 @@ async function fetchTextBrowser(url, browser) {
 }
 
 async function fetchText(url, browser) {
+  if (!(await robotsAllows(url))) throw new Error('disallowed by robots.txt (skipped)');
   try {
     return await fetchTextPlain(url);
   } catch (httpErr) {
@@ -201,6 +270,17 @@ function fetchOpenCallSignal(portal, html, _titleFilter, category) {
 
 // ── Dedup ───────────────────────────────────────────────────────────
 
+// Same page, different spelling: strip fragment, tracking params, trailing slash, www.
+export function urlKey(raw) {
+  try {
+    const u = new URL(raw);
+    u.hash = '';
+    for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid|gclid|mc_)/i.test(k)) u.searchParams.delete(k);
+    const host = u.hostname.replace(/^www\./, '').toLowerCase();
+    return `${host}${u.pathname.replace(/\/+$/, '')}${u.search}`;
+  } catch { return raw; }
+}
+
 function loadSeenUrls() {
   const seen = new Set();
 
@@ -208,21 +288,21 @@ function loadSeenUrls() {
     const lines = readFileSync(SCAN_HISTORY_PATH, 'utf-8').split('\n');
     for (const line of lines.slice(1)) {
       const url = line.split('\t')[0];
-      if (url) seen.add(url);
+      if (url) seen.add(urlKey(url));
     }
   }
 
   if (existsSync(PIPELINE_PATH)) {
     const text = readFileSync(PIPELINE_PATH, 'utf-8');
     for (const match of text.matchAll(/- \[[ x]\] (https?:\/\/\S+)/g)) {
-      seen.add(match[1]);
+      seen.add(urlKey(match[1]));
     }
   }
 
   if (existsSync(SUBMISSIONS_PATH)) {
     const text = readFileSync(SUBMISSIONS_PATH, 'utf-8');
     for (const match of text.matchAll(/https?:\/\/[^\s|)]+/g)) {
-      seen.add(match[0]);
+      seen.add(urlKey(match[0]));
     }
   }
 
@@ -236,10 +316,10 @@ function appendToPipeline(offers) {
 
   let text = existsSync(PIPELINE_PATH) ? readFileSync(PIPELINE_PATH, 'utf-8') : '';
 
-  const marker = '## Pendientes';
+  const marker = text.includes('## Pendientes') ? '## Pendientes' : '## Pending';
   const idx = text.indexOf(marker);
   if (idx === -1) {
-    const procIdx = text.indexOf('## Procesadas');
+    const procIdx = text.search(/^## (Procesadas|Processed)/m);
     const insertAt = procIdx === -1 ? text.length : procIdx;
     const block = `\n${marker}\n\n` + offers.map(o =>
       `- [ ] ${o.url} | ${o.source} | ${o.title} | ${o.archetype} | ${o.territory}`
@@ -256,7 +336,9 @@ function appendToPipeline(offers) {
     text = text.slice(0, insertAt) + block + text.slice(insertAt);
   }
 
-  writeFileSync(PIPELINE_PATH, text, 'utf-8');
+  const tmp = `${PIPELINE_PATH}.${process.pid}.tmp`;
+  writeFileSync(tmp, text, 'utf-8');
+  renameSync(tmp, PIPELINE_PATH);
 }
 
 function appendToScanHistory(offers, date) {
@@ -327,34 +409,23 @@ async function rateLimitedFetch(tasks) {
 
 function parseArgs(argv) {
   const args = argv.slice(2);
-  const flags = {
-    dryRun: false,
-    portal: null,
-    category: null,
-    territory: null,
-    noBrowser: false,
+  const flags = { dryRun: false, portal: null, category: null, territory: null, noBrowser: false };
+  const usage = 'Usage: node scan.mjs [--dry-run] [--no-browser] [--portal NAME] [--category NAME] [--territory CODE]';
+  const needValue = (flag, v) => {
+    if (!v || v.startsWith('--')) { console.error(`${flag} needs a value.\n${usage}`); process.exit(2); }
+    return v;
   };
 
   for (let i = 0; i < args.length; i++) {
     switch (args[i]) {
-      case '--dry-run':
-        flags.dryRun = true;
-        break;
-      case '--no-browser':
-        flags.noBrowser = true;
-        break;
-      case '--portal':
-        flags.portal = args[++i]?.toLowerCase() || null;
-        break;
-      case '--category':
-        flags.category = args[++i]?.toLowerCase() || null;
-        break;
-      case '--territory':
-        flags.territory = args[++i]?.toUpperCase() || null;
-        break;
+      case '--dry-run': flags.dryRun = true; break;
+      case '--no-browser': flags.noBrowser = true; break;
+      case '--portal': flags.portal = needValue('--portal', args[++i]).toLowerCase(); break;
+      case '--category': flags.category = needValue('--category', args[++i]).toLowerCase(); break;
+      case '--territory': flags.territory = needValue('--territory', args[++i]).toUpperCase(); break;
+      default: console.error(`Unknown argument: ${args[i]}\n${usage}`); process.exit(2);
     }
   }
-
   return flags;
 }
 
@@ -373,7 +444,7 @@ async function main() {
 
   // 1. Read portals.yml
   if (!existsSync(PORTALS_PATH)) {
-    console.error('Error: portals.yml not found. Run onboarding first.');
+    console.error('Error: portals.yml not found. Run: node setup.mjs');
     process.exit(1);
   }
 
@@ -434,11 +505,9 @@ async function main() {
   let browser = null;
   if (!flags.noBrowser) {
     try {
-      browser = await chromium.launch({
-        headless: true,
-        args: ['--disable-blink-features=AutomationControlled'],
-      });
-      console.log('Browser: Chromium headless (fallback for 403/blocked sites)');
+      const { chromium } = await import('playwright');
+      browser = await chromium.launch({ headless: true });
+      console.log('Browser: Chromium headless (fallback for pages that need JavaScript)');
     } catch (err) {
       console.log(`Browser: unavailable (${err.message}) — HTTP-only mode`);
     }
@@ -451,7 +520,8 @@ async function main() {
   const seenUrls = loadSeenUrls();
 
   // 5. Fetch all portals with per-host rate limiting
-  const date = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const runnableTasks = scanTasks.map(t => ({
     url: t.url,
     run: async () => {
@@ -499,11 +569,11 @@ async function main() {
     if (!categoryBreakdown[category]) categoryBreakdown[category] = 0;
 
     for (const opp of opportunities) {
-      if (seenUrls.has(opp.url)) {
+      if (seenUrls.has(urlKey(opp.url))) {
         totalDupes++;
         continue;
       }
-      seenUrls.add(opp.url);
+      seenUrls.add(urlKey(opp.url));
       categoryBreakdown[category]++;
       newOffers.push(opp);
     }
@@ -564,7 +634,9 @@ async function main() {
   console.log(`\n→ Run /music-ops pipeline to evaluate new offers.`);
 }
 
-main().catch(err => {
-  console.error('Fatal:', err.message);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(err => {
+    console.error('Fatal:', err.message);
+    process.exit(1);
+  });
+}
