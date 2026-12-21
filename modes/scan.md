@@ -1,63 +1,44 @@
 # Mode: scan -- Portal scanner
 
-`scan.mjs` is a zero-LLM-token scanner. It reads `portals.yml`, hits public URLs, detects open-call signals, and appends new opportunities to `data/pipeline.md`.
+`scan.mjs` costs no AI tokens. It reads `portals.yml`, fetches public pages, detects open-call wording, and adds new finds to `data/pipeline.md` and `data/scan-history.tsv`.
 
 ## What it scans (configured in `portals.yml`)
 
-| Category | Method |
-|----------|--------|
-| `festivals` | Homepage open-call signal detection (regex on plain text) |
-| `label_demo_pages` | Demo submission signal detection |
-| `grants` | Grant/residency open-call signal detection |
-| `sync` | Sync brief/open-call signal detection |
+| Category | Looks for |
+|----------|-----------|
+| `festivals` | open-call or submission wording on the festival page |
+| `label_demo_pages` | demo submission wording |
+| `grants` | open call or application wording |
+| `sync` | sync brief or open call wording |
 
-**Skipped** (reference-only, used by `/music-ops promo` + `/music-ops outreach`):
-- `festival_feeds`, `press`, `playlist_platforms`, `blog_targets`, `radio_and_mix_series`, `playlist_and_curator_engines`, `youtube_channels`
-
-**Skipped** (requires LLM):
-- `search_queries` → run `/music-ops scan` for WebSearch coverage
+Reference-only (used by `promo`, `djs` and `outreach`, not scanned): `festival_feeds`, `press`, `playlist_platforms`, `blog_targets`, `radio_and_mix_series`, `playlist_and_curator_engines`, `youtube_channels`. `search_queries` need an AI search: run `/music-ops scan` and work through them.
 
 ## Usage
 
 ```bash
-node scan.mjs                        # scan all enabled categories + portals
-node scan.mjs --dry-run              # preview, no file writes
-node scan.mjs --portal "MUTEK"       # scan a single portal (substring match)
-node scan.mjs --category grants      # scan a single category
-node scan.mjs --territory SE_ASIA    # filter by territory group
-node scan.mjs --territory TH         # filter by country code
-node scan.mjs --no-browser           # HTTP-only, skip Playwright fallback
+node scan.mjs --dry-run                 # preview, writes nothing
+node scan.mjs                           # scan all enabled portals
+node scan.mjs --category grants         # one category
+node scan.mjs --portal "MUTEK"          # one portal (substring)
+node scan.mjs --territory EU            # a group: SE_ASIA, SOUTH_ASIA, EU, NA, GCC
+node scan.mjs --territory PT            # or a country code
+node scan.mjs --no-browser              # plain HTTP only
 ```
 
-### Territory groups
-
-| Group | Countries |
-|-------|-----------|
-| `SE_ASIA` | TH, SG, MY, ID, VN, PH, LK, MM, KH, LA |
-| `SOUTH_ASIA` | IN, BD, NP, PK, MV |
-| `EU` | DE, UK, NL, ES, FR, IT, PL, RS, ... |
-| `NA` | US, CA, MX |
-| `GCC` | AE, SA, QA, BH, KW, OM |
-
-Unknown `--territory` values are treated as literal country codes (case-insensitive).
+Unknown flags are refused (exit 2) so a typo never runs a full scan by accident.
 
 ## Output
 
-- New opportunities appended to `data/pipeline.md` under `## Pendientes`.
-- Line format: `- [ ] <url> | <source> | <title> | <archetype> | <territory>`
-- Dedup via `data/scan-history.tsv` + `data/pipeline.md` + `data/submissions.md`.
-- Summary: categories scanned, portals reached, opportunities found, dedup, errors.
+- New lines under `## Pending` in `data/pipeline.md`: `- [ ] <url> | <source> | <title> | <archetype> | <territory>`
+- Dedup against `data/scan-history.tsv`, `data/pipeline.md` and `data/submissions.md`. The same page under a different spelling (www, tracking parameters, trailing slash) counts as seen.
+- Summary: categories, portals reached, found, already tracked, errors.
 
-## Browser fallback
+## Good manners (built in, not optional)
 
-The scanner tries plain HTTP first (fast). When a site returns 403/timeout/error, it falls back to **Playwright headless Chromium** to render the page. This handles most anti-bot protection.
+- Reads each site's `robots.txt` and skips what it disallows.
+- Identifies itself honestly. Gives up at a captcha or bot check; it never gets around one.
+- One request at a time per host, 2 seconds apart; up to 8 hosts at once.
+- Only public http(s) pages. Never anything behind a login. Never private network addresses.
+- Headless browser is only a fallback for pages that need JavaScript.
 
-- `--no-browser` disables the fallback (HTTP-only mode, faster but fewer sites reached)
-- Browser adds ~5-15s per fallback request; plain HTTP takes <1s
-
-## Rules
-
-- Respect portal ToS. No scraping behind login. Use published HTML where permitted.
-- Rate-limit: per-host serialization with 2s delay between requests on the same domain.
-- Up to 8 hosts processed in parallel.
-- Skip expired (past deadline) — `check-liveness.mjs` handles.
+Next step: `/music-ops pipeline` to score what the scan found. Expired calls are dropped by the open-call wording check; read the page before you pitch.

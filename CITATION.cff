@@ -1,19 +1,25 @@
 cff-version: 1.2.0
-message: "If you use career-ops, please cite it using these metadata."
-title: "Career-Ops: AI-Powered Job Search Pipeline"
+message: "If you use music-ops, please cite it using these metadata."
+title: "music-ops: AI Music Career Pipeline"
 type: software
 authors:
-  - family-names: "Fernández de Valderrama"
-    given-names: "Santiago"
-    website: "https://santifer.io"
-url: "https://santifer.io"
-repository-code: "https://github.com/santifer/career-ops"
+  - family-names: "Khan"
+    given-names: "Zayan"
+repository-code: "https://github.com/zayansalman/claude-code-music-career"
 license: MIT
 keywords:
   - ai
-  - job-search
+  - music
+  - electronic-music
   - claude-code
-  - career
-  - automation
-  - llmops
-  - go-tui
+  - booking
+  - grants
+  - press-kit
+references:
+  - type: software
+    title: "career-ops"
+    authors:
+      - family-names: "Fernández de Valderrama"
+        given-names: "Santiago"
+    url: "https://github.com/career-ops-hq/career-ops"
+    license: MIT

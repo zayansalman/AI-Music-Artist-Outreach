@@ -1,0 +1,52 @@
+name: No private data in PRs
+
+# Blocks any PR that adds or changes the artist's private files. Those live only
+# on the artist's own machine (see DATA_CONTRACT.md). Example and sample data go
+# under examples/. Tracked placeholders (.gitkeep, folder READMEs) are fine.
+# Adapted from upstream career-ops. Uses the API so it works for fork PRs too.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pull_number = context.payload.pull_request.number;
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number, per_page: 100 });
+
+            const PRIVATE = [
+              /^\.env$/,
+              /^epk\.md$/,
+              /^cv\.md$/,
+              /^article-digest\.md$/,
+              /^config\/profile\.yml$/,
+              /^modes\/_profile\.md$/,
+              /^portals\.yml$/,
+              /^data\//,
+              /^reports\//,
+              /^output\//,
+              /^press-kit\//,
+              /^batch\/(tracker-additions|logs)\//,
+            ];
+            const OK_NAMES = new Set(['.gitkeep', 'README.md']);
+            const bad = files
+              .filter((f) => PRIVATE.some((re) => re.test(f.filename)))
+              .filter((f) => !(OK_NAMES.has(f.filename.split('/').pop()) && /^(data|reports|output|press-kit|batch\/(tracker-additions|logs))\//.test(f.filename)))
+              .map((f) => f.filename);
+
+            if (bad.length) {
+              core.setFailed(
+                'This PR touches private files:\n  ' + bad.join('\n  ') +
+                '\n\nThese stay on your machine. Put fictional sample data under examples/ instead.'
+              );
+            }

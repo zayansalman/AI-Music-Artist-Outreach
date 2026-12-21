@@ -2,7 +2,7 @@
 
 ## 1. Nature of the Project
 
-`career-ops` is a collection of Markdown prompts, Node.js scripts, and HTML templates. It is strictly a local execution tool. The maintainers do not host, deploy, or operate an AI system, nor do we provide API access to Large Language Models (LLMs).
+`music-ops` is a collection of Markdown prompts, Node.js scripts, and HTML templates. It is strictly a local execution tool. The maintainers do not host, deploy, or operate an AI system, nor do we provide API access to Large Language Models (LLMs).
 
 Users download the code, run it on their own machines, and connect it to their own AI provider (Anthropic, OpenAI, or any other). The maintainers have no visibility into, control over, or responsibility for how the tool is used after download.
 
@@ -10,7 +10,7 @@ Users download the code, run it on their own machines, and connect it to their o
 
 The maintainers do not act as a Data Controller or Data Processor under GDPR or any other data protection regulation.
 
-- All Personal Identifiable Information (PII) you input — CVs, contact details, career history — is processed locally on your machine.
+- All Personal Identifiable Information (PII) you input — bios, contact details, fee history, contracts — is processed locally on your machine.
 - When you use an AI CLI tool (Claude Code, Codex, OpenCode), your data is sent directly to the AI provider you chose. Review their privacy policies.
 - We do not collect analytics, telemetry, or usage data of any kind.
 - API keys, credentials, and personal files are gitignored by default. Never commit them to a public fork.
@@ -19,35 +19,35 @@ The maintainers do not act as a Data Controller or Data Processor under GDPR or 
 
 This tool interfaces with AI models via third-party CLI tools. The maintainers do not control these models and cannot guarantee their behavior.
 
-- **Hallucinations:** AI models may fabricate skills, job history, qualifications, or company information. You must manually verify all generated documents before submitting them to an employer.
-- **Safety guardrails:** The default prompts instruct the AI never to auto-submit applications and to stop before the final send/apply action. However, AI compliance is not guaranteed. If you use different models, modify the system prompts, or override the safety instructions, you accept full responsibility for the AI's actions.
-- **Evaluation accuracy:** Job offer scores and recommendations are AI-generated opinions based on pattern matching, not professional career advice. They should inform your judgment, not replace it.
+- **Hallucinations:** AI models may fabricate plays, past shows, press quotes, credits or facts about a promoter or label. You must verify every generated pitch, bio and EPK before you send it.
+- **Safety guardrails:** The default prompts instruct the AI never to send a pitch, demo or application and to stop before the final send. However, AI compliance is not guaranteed. If you use different models, modify the system prompts, or override the safety instructions, you accept full responsibility for the AI's actions.
+- **Evaluation accuracy:** Opportunity scores and recommendations are AI-generated opinions, not professional, legal or financial advice. Have a lawyer read any contract. They should inform your judgment, not replace it.
 
 ## 4. Third-Party Platforms
 
-career-ops interacts with career portals and job boards (Greenhouse, Lever, Ashby, Workday, and others).
+music-ops reads public festival, label, grant and sync pages, and drafts messages for submission platforms and social networks.
 
 - Users must comply with the Terms of Service of every platform they interact with.
 - Do not use this tool to scrape platforms that prohibit automated access.
-- Do not use this tool to spam employers, overwhelm ATS systems, or submit mass applications.
+- Do not use this tool to spam promoters, labels or curators, or to mass-submit demos.
 - Any consequences from ToS violations — including IP bans, account restrictions, or legal action from platforms — are solely the responsibility of the user.
 - The maintainers actively reject contributions that facilitate ToS violations (see CONTRIBUTING.md).
 
 ## 5. Acceptable Use
 
-career-ops is designed to help individuals make better career decisions, not to automate away human judgment. Acceptable use includes:
+music-ops is designed to help independent artists make better career decisions, not to automate away human judgment. Acceptable use includes:
 
-- Evaluating job offers to prioritize your time
-- Generating tailored CVs that you review and edit before submitting
-- Scanning public career pages for open positions
-- Tracking your application pipeline
+- Scoring opportunities to prioritise your time
+- Drafting pitches, bios and EPKs that you review and edit before sending
+- Scanning public pages for open calls
+- Tracking your submissions
 
 Unacceptable use includes:
 
-- Auto-submitting applications without human review
+- Sending pitches or submissions without human review
 - Scraping platforms that prohibit automated access
-- Submitting AI-generated content without verifying its accuracy
-- Using the tool to discriminate, deceive, or misrepresent qualifications
+- Sending AI-generated content without verifying its accuracy
+- Misrepresenting streams, followers, past shows or credits
 
 ## 6. EU AI Act
 
@@ -55,7 +55,7 @@ Because this tool runs locally, is free, and is open-source, the maintainers are
 
 ## 7. Indemnification
 
-By using career-ops, you agree to indemnify, defend, and hold harmless the authors, contributors, and any affiliated parties from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising from your use of this software, your violation of these terms, or your violation of any third-party terms of service.
+By using music-ops, you agree to indemnify, defend, and hold harmless the authors, contributors, and any affiliated parties from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising from your use of this software, your violation of these terms, or your violation of any third-party terms of service.
 
 ## 8. Cost Responsibility
 

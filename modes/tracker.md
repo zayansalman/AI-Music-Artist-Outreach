@@ -1,23 +1,30 @@
 # Mode: tracker -- Submission overview
 
-Read `data/submissions.md`. Present a dashboard:
+Read `data/submissions.md`, then run the checks:
 
-## Sections
+```bash
+node verify-pipeline.mjs       # format, statuses, links, duplicates
+node normalize-statuses.mjs    # tidy loose wording (--dry-run first)
+node dedup-tracker.mjs         # merge duplicates (--dry-run first)
+```
 
-1. **In flight** -- Drafted, Sent, Awaiting response, Follow-up due
-2. **Wins** -- Confirmed, Booked, Signed, Featured, Released
-3. **Passed** -- Declined (by them), Declined (by me), Expired, Ghosted
-4. **By archetype** -- festival | club | label | grant | sync | press | brand counts
+## Present
 
-## Metrics
+1. **In flight:** Drafted, Ready to send, Sent, Awaiting response, Follow-up due, Follow-up sent
+2. **Talking:** In conversation, Offer received, Negotiating
+3. **Wins:** Booked, Signed, Released, Featured
+4. **Closed:** Declined (them), Declined (me), Skipped, Expired, Ghosted
+5. **By archetype and territory:** counts per bucket
 
-- Response rate (replies / sent) by archetype
-- Conversion rate (booked or signed / sent)
-- Median days to response, by archetype
-- Top 3 territories by activity
+## Metrics (use `node analyze-patterns.mjs --summary`)
+
+- Reply rate and win rate by archetype and territory
+- Ghost rate by archetype
+- Whether the 3.5 score bar predicts results
 
 ## Actions
 
-- Flag items overdue for follow-up (trigger `/music-ops followup`).
-- Flag items with stale status for manual review.
-- Offer to archive >180-day items to `data/archive/submissions-{YYYY}.md`.
+- Flag rows overdue for a nudge (`/music-ops followup`).
+- Flag rows stuck in one status for over 60 days.
+- Offer to archive rows older than 180 days to `data/archive/submissions-{YYYY}.md` (move, never delete).
+- Money owed: any Booked row whose date has passed with no payment noted. Prompt the artist to chase (`/music-ops advance`).

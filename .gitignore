@@ -24,3 +24,14 @@ node_modules/
 
 # OS
 .DS_Store
+
+# Batch work files and script backups
+batch/batch-input.tsv
+batch/batch-state.tsv
+batch/.runner.lock
+batch/logs/*
+!batch/logs/.gitkeep
+batch/tracker-additions/*
+!batch/tracker-additions/.gitkeep
+data/batch-*.tsv
+*.bak

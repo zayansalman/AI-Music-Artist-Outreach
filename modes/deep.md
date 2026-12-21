@@ -8,7 +8,7 @@ Before cold-pitching a high-value target, run deep research.
 2. **Roster / lineup / editorial history** -- top 10 most-recent signings / bookings / features. Identify the *sonic centre of gravity*.
 3. **Decision-makers** -- named A&R / booker / editor / curator + their public taste signals.
 4. **Recent signals** -- last 30-90 days: new signings, tour news, layoffs, editorial direction shifts.
-5. **Fit analysis for the artist** -- specific roster slots where Zayan fits; gaps in their catalogue Zayan could fill.
+5. **Fit analysis for the artist** -- specific roster slots where the artist fits; gaps in their catalogue the artist could fill.
 6. **Pay-to-play / scam check** -- legitimacy signals (Block G).
 7. **Angle** -- the single best pitch angle based on all of the above.
 

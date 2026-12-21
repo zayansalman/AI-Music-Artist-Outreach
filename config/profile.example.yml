@@ -1,182 +1,94 @@
-# music-ops Profile Configuration
-# Copy to config/profile.yml. Single source of truth across all modes.
-# Source data extracted from https://zayankhanmusic.netlify.app
+# music-ops profile. Copy to config/profile.yml (node setup.mjs does it for you).
+# Single source of truth for every mode: who you are, how you perform, what you charge.
+# Fill in only what is true. Modes quote these numbers, so never round up.
+# A filled-in example lives in examples/zayan-khan/profile.yml.
 
 artist:
-  stage_name: "Zayan Khan"
-  real_name: "Zayan Khan"
-  email: "zayan_k@icloud.com"
-  booking_email: "zayan_k@icloud.com"
+  stage_name: "Your Stage Name"
+  real_name: ""
+  email: ""
+  booking_email: ""
   phone: ""
-  website: "https://zayankhanmusic.netlify.app"
-  base_city: "Dhaka"
-  base_country: "Bangladesh"
-  passport: "Bangladesh"
-  tax_country: "Bangladesh"
+  website: ""
+  base_city: ""
+  base_country: ""
+  passport: ""            # drives visa logic in the gig evaluation
+  tax_country: ""
   management: ""
   agent: ""
 
-# 3 distinct projects (not three solo aliases)
-projects:
-  - name: "Zayan Khan"
-    type: "solo"
-    active: "2020–present"
-    role: "producer / DJ / audio engineer"
+projects:                  # aliases, bands, side projects. Mark one primary.
+  - name: "Your Stage Name"
+    type: "solo"           # solo | duo | band | collaboration
+    active: "2020-present"
+    role: "producer / DJ"
     primary: true
-  - name: "Bedheadz"
-    type: "duo"
-    partner: "Kadin"
-    active: "2014–2019"
-    legacy: true
-    breakout: "Circles (2016) — 180K YouTube, 50K SoundCloud, aired GaanBangla TV, opened for Diplo in Dhaka (2017)"
-  - name: "Fantasy Induced × MESSUP"
-    type: "collaboration"
-    partner: "MESSUP"
-    active: "collaborative"
-    signature_track: "AGONY (80.5K SoundCloud)"
 
-# Live performance policy — HARD RULE
+# How you perform live. Booking pitches obey this.
 live_performance:
-  duo_name: "Zayan Khan × SupahFunk"
-  duo_required_for_live: true
-  solo_ok_for: ["DJ sets (explicitly scoped)"]
-  live_format: "DJing + live saxophone + guitar + grooveboxes + live improvisation"
-  set_policy: "curated arc, no requests, no open format"
-
-# Live partner
-collaborator_live:
-  name: "SupahFunk"
-  role: "live instrumentalist + co-producer"
-  instruments: ["saxophone", "guitar", "grooveboxes"]
-  sonic_focus: "repetitive groove-driven house with extended live-jam sections"
-  other_projects:
-    - "Sauce.koi (band booking) — founder"
-    - "Off Record (grassroots electronic events) — founder"
-    - "Butternote Jazz Cafe — resident artist"
-  past_shows: ["Burning Crab Festival", "Mixmag Lab Dhaka", "Breakfast Club Dhaka", "Bhai Bhai Soundsystem", "Pryzm"]
-  spotify_releases: ["Bondhua", "Maya Lagaise", "Priyotoma Megh", "Dreams"]
+  format: "solo"                 # solo | duo | band
+  duo_required_for_live: false   # true = never pitch a solo live show; name the partner
+  partner: ""
+  live_format: ""                # e.g. "DJ set" or "hardware live set"
+  set_policy: ""
 
 links:
-  spotify: "https://open.spotify.com/artist/4oVuqDzKMv1OFaYbiyqqN5"
-  apple_music: "https://music.apple.com/us/artist/zayan-khan/1529037891"
-  soundcloud: "https://soundcloud.com/zayankhan"
-  soundcloud_legacy_bedheadz: "https://soundcloud.com/bedheadz"
-  tidal: "https://tidal.com/browse/artist/14998592"
-  deezer: "https://www.deezer.com/en/artist/57921152"
-  instagram: "https://www.instagram.com/zayan_k"
-  instagram_bedheadz: "https://www.instagram.com/bedheadzmusic"
+  spotify: ""
+  soundcloud: ""
   bandcamp: ""
+  instagram: ""
   youtube: ""
   beatport: ""
   discogs: ""
 
-metrics:
-  total_plays: "500000+"       # 500K+ across platforms
-  years_active: 10             # since 2014
-  projects_count: 3
-  top_tracks:
-    - { title: "Circles", project: "Bedheadz", platform: "YouTube", plays: 180000, year: 2016 }
-    - { title: "Shakle Habetek (ZK Remix)", platform: "YouTube", plays: 100000 }
-    - { title: "AGONY", project: "Fantasy Induced × MESSUP", platform: "SoundCloud", plays: 80500, year: 2018 }
-    - { title: "Circles", project: "Bedheadz", platform: "SoundCloud", plays: 50000 }
-    - { title: "Same Old Reason", platform: "SoundCloud", plays: 26900 }
-    - { title: "think & feel", platform: "Spotify", plays: 9157, year: 2022 }
-    - { title: "LOVERBOY", platform: "Spotify", plays: 5682, year: 2024 }
-    - { title: "Loverboy Re-Work", platform: "SoundCloud", plays: 4800 }
-    - { title: "EKAKI MON", platform: "Spotify", plays: 2533 }
-    - { title: "Cigarette Smile", platform: "Spotify", plays: 1102 }
+metrics:                   # real numbers only, with a source in article-digest.md
+  total_plays: ""
+  years_active: 0
+  projects_count: 1
+  top_tracks: []
+  # - { title: "", platform: "Spotify", plays: 0, year: 2024 }
 
 positioning:
-  one_liner: "Dhaka-based electronic producer & DJ. London-trained. 10+ years, 500K+ plays. Live as Zayan Khan × SupahFunk."
-  genre_primary: "Electronic / dance"
-  genre_secondary: ["House", "Deep house", "Techno", "Bass", "South Asian fusion"]
-  sonic_dna:
-    - "House / deep house / techno foundation"
-    - "South Asian instrumentation + Bengali vocals woven in"
-    - "Live duo: repetitive groove-driven house + saxophone + guitar + grooveboxes"
+  one_liner: ""
+  genre_primary: ""
+  genre_secondary: []
+  sonic_dna: []
 
-target_archetypes:
-  # Four equal priorities — gigs, releases, promo/streams, grants.
-  - { name: "Festival (SE Asia / GCC / EU-covered)", fit: "primary" }
-  - { name: "Label release",                          fit: "primary" }
-  - { name: "Blog / press / radio / playlist (streams + views)", fit: "primary" }
-  - { name: "Grant / residency / fellowship",         fit: "primary" }
-  - { name: "Club booking (duo live or solo DJ)",    fit: "primary" }
-  - { name: "Sync placement",                         fit: "secondary" }
-  - { name: "Brand activation",                       fit: "adjacent" }
+target_archetypes:         # fit: primary | secondary | adjacent
+  - { name: "Festival", fit: "primary" }
+  - { name: "Label release", fit: "primary" }
+  - { name: "Club booking", fit: "primary" }
+  - { name: "Press / radio / playlist", fit: "secondary" }
+  - { name: "Grant / residency", fit: "secondary" }
+  - { name: "Sync placement", fit: "adjacent" }
 
-fee_targets:
+fee_targets:               # your floor and your ask. Negotiation reads these.
   currency: "USD"
-  # Duo fees are ~1.8× solo DJ (covers SupahFunk fee-share + extra travel)
   dj_solo_club:
-    south_asia:        { min: 300,  target: "500-800" }
-    se_asia:           { min: 500,  target: "800-1500" }
-    gcc:               { min: 600,  target: "1000-2000" }
-    eu_costs_covered:  { min: 600,  target: "1200-2500" }
-    na_costs_covered:  { min: 1200, target: "2000-4000" }
-  duo_live_club:
-    south_asia:        { min: 600,  target: "900-1400" }
-    se_asia:           { min: 900,  target: "1500-2800" }
-    gcc:               { min: 1100, target: "1800-3500" }
-    eu_costs_covered:  { min: 1100, target: "2200-4500" }
-    na_costs_covered:  { min: 2200, target: "3600-7000" }
-  festival_duo:
-    south_asia:        { min: 1500, target: "2800-5500" }
-    se_asia:           { min: 1800, target: "3500-9000" }
-    eu_costs_covered:  { min: 2800, target: "5500-14000" }
-    na_costs_covered:  { min: 4500, target: "9000-18000" }
-  label_advance_ep:    { min: 500,  target: "1500-5000" }
-  sync_non_exclusive:  { min_upfront: 500, target_upfront: "2000-10000", backend_floor: "50/50" }
+    home_region: { min: 0, target: "" }
+  festival:
+    home_region: { min: 0, target: "" }
+  label_advance_ep: { min: 0, target: "" }
+  sync_non_exclusive: { min_upfront: 0, target_upfront: "", backend_floor: "50/50" }
 
-travel_requirements:
-  note: "For live duo bookings, all travel coverage doubles (Zayan + SupahFunk)."
-  eu_uk_schengen:
-    must_cover: ["flights_round_trip_x2_for_duo", "hotel_nights", "per_diem", "visa_invitation_letter_each", "ground_transport"]
-    lead_time_days: 42
-  north_america:
-    must_cover: ["flights_round_trip_x2", "hotel_nights", "per_diem", "visa_fees_O_or_P", "visa_petition_sponsorship", "ground_transport"]
-    lead_time_days: 90
-  japan_korea_au_nz:
-    must_cover: ["flights_round_trip_x2", "hotel_nights", "visa_invitation_letter_each"]
-    lead_time_days: 30
-  gcc:
-    must_cover: ["flights_round_trip_x2", "hotel_nights"]
-    lead_time_days: 14
-  se_asia_south_asia:
-    must_cover: ["fee", "any_flight_gap"]
-    lead_time_days: 10
+# Passport-driven travel rules. Block C of every booking evaluation reads this.
+travel:
+  passport: ""
+  visa_easy: []            # regions where entry is easy for your passport
+  sponsorship_required: [] # regions where you need a sponsored visa: promoter must cover it
+  must_cover: {}           # per region: what the promoter has to pay (flights, hotel, visa fees ...)
+  lead_time_days: {}       # per region: minimum notice you need
 
 priorities:
-  territories_order:
-    - "South Asia (IN, LK, NP, MV)"
-    - "SE Asia (TH, MY, SG, ID, VN, PH)"
-    - "GCC (UAE, SA, QA)"
-    - "EU (DE, UK, NL, ES, FR) — costs covered"
-    - "NA (US, CA) — costs + O/P visa covered"
-    - "APAC tier-2 (JP, KR, AU, NZ)"
-  archetypes_order:
-    - "Festival (duo)"
-    - "Label release (solo productions)"
-    - "Press / radio / playlist (streams + views)"
-    - "Grant / residency"
-    - "Club / residency (duo live or DJ solo)"
-    - "Sync"
-    - "Brand"
+  territories_order: []
+  archetypes_order: []
 
 visuals:
-  hero_image: "assets/hero.jpg"
-  press_shots_dir: "assets/press-shots/"
-  logo: "assets/logo.svg"
+  hero_image: ""           # square press shot for the EPK
   brand_colors:
     background: "#0a0a0a"
     accent: "#C9FF3B"
-  fonts:
-    heading: "Space Grotesk"
-    body: "DM Sans"
 
 demo_assets:
   mix_20min_url: ""
   demo_ep_zip_url: ""
-  instrumentals_folder: ""
-  sync_reel_url: ""
-  live_duo_reel_url: ""   # Zayan × SupahFunk live reel — for promoters evaluating duo format

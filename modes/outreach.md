@@ -7,7 +7,7 @@ Power move for cold targets. Steps:
 Use WebSearch + the org name. Priority order:
 1. **Named booker / A&R / editor / music supervisor** -- check RA (booker field), label About page, LinkedIn, masthead, Discogs credits.
 2. **Public @ handle of that person** on IG / Twitter / Bluesky.
-3. **Direct email** (published on site, Discogs, LinkedIn, or inferred from domain pattern `first.last@domain`).
+3. **Direct email**, only if it is published (site, Discogs, press page). Never infer or guess an address from a domain pattern.
 4. **Warm-intro path** -- does the artist's network (see `config/profile.yml` connections) include any 1st-degree contact at this org?
 
 Output: **Best contact** + **Backup contact** + **Confidence level** (High / Medium / Low).
@@ -33,7 +33,7 @@ Both must:
 
 ## Step 4 -- Log it
 
-Append to `data/submissions.md` with status `Outreach sent`, target name, channel, and follow-up date (default 10 days).
+Log it through `batch/tracker-additions/{###}.tsv` and `node merge-tracker.mjs` with status `Drafted`. After the artist sends it, set Status to `Sent` and fill the `Sent` date; `node followup-cadence.mjs --summary` will then time the nudges. Put the channel in Notes.
 
 ## Rules
 

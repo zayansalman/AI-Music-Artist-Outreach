@@ -1,13 +1,15 @@
-# Mode: interview-prep -- Press / podcast / panel prep
+# Mode: interview-prep -- Press, podcast, panel and A&R call prep
 
-For scheduled press interviews, podcast recordings, panel appearances, or label A&R calls.
+For a scheduled interview, podcast, panel or label call.
 
 ## Output
 
-1. **Outlet intel** -- host, audience, prior guests in same genre, typical question style.
-2. **Probable questions** -- 8-12, tailored to outlet + archetype.
-3. **STAR+R answers** -- pulled from `press-kit/story-bank.md` + new ones for this context.
-4. **3 soundbites** -- 1-sentence quoteables the artist should drop naturally.
-5. **Landmines** -- questions the artist should redirect (e.g. dated scene drama, comparison to other BD artists, political framing).
+1. **Outlet or person intel:** host, audience, recent guests in the same genre, usual question style (WebSearch; cite sources).
+2. **Probable questions:** 8 to 12, tailored to the outlet and archetype.
+3. **Answers:** pull from `press-kit/story-bank.md`; write new ones where there is a gap, in the artist's own voice and from facts in `epk.md` and `article-digest.md` only.
+4. **Three soundbites:** one-sentence lines to drop in naturally.
+5. **Redirects:** topics the artist would rather steer away from (old scene drama, comparisons, politics) with a calm way back.
+6. **Questions to ask them:** two good ones, so it is a conversation.
+7. **Logistics:** recording setup, time zone, what to send beforehand (bio, photos, links).
 
-Save to `press-kit/{outlet}-{YYYY-MM-DD}.md`.
+Save to `press-kit/{outlet}-{YYYY-MM-DD}.md` and add new good answers to the story bank.
