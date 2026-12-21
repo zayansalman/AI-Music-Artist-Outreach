@@ -1,4 +1,4 @@
-# Music-Ops
+# AI Music Artist Outreach
 
 **Run your music career pipeline from Claude Code.** For independent artists who pitch labels, book gigs, apply for grants and chase press by hand.
 
@@ -11,8 +11,8 @@ It is built for electronic and club artists, but the nine opportunity types (fes
 You need [Node 20+](https://nodejs.org) and [Claude Code](https://claude.com/claude-code).
 
 ```bash
-git clone https://github.com/zayansalman/claude-code-music-career.git
-cd claude-code-music-career
+git clone https://github.com/zayansalman/AI-Music-Artist-Outreach.git
+cd AI-Music-Artist-Outreach
 npm install
 node setup.mjs --example     # fills in the example artist, Zayan Khan
 node build-epk.mjs --example --for="Sample Label"   # one-page EPK, HTML and PDF

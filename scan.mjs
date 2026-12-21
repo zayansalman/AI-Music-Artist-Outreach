@@ -47,7 +47,7 @@ const SUBMISSIONS_PATH = join(ROOT, 'data/submissions.md');
 
 mkdirSync(join(ROOT, 'data'), { recursive: true });
 
-const USER_AGENT = 'music-ops-scanner/2.0 (+https://github.com/zayansalman/claude-code-music-career)';
+const USER_AGENT = 'music-ops-scanner/2.0 (+https://github.com/zayansalman/AI-Music-Artist-Outreach)';
 const MAX_BODY_BYTES = 2_000_000;
 
 const FETCH_TIMEOUT_MS = 10_000;

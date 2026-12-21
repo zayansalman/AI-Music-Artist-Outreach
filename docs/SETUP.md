@@ -9,8 +9,8 @@
 ## Install
 
 ```bash
-git clone https://github.com/zayansalman/claude-code-music-career.git
-cd claude-code-music-career
+git clone https://github.com/zayansalman/AI-Music-Artist-Outreach.git
+cd AI-Music-Artist-Outreach
 npm install
 ```
 

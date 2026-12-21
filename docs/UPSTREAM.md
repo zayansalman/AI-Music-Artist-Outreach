@@ -44,11 +44,11 @@ Today this repo is still a GitHub fork of career-ops, so GitHub shows "forked fr
 
 1. Optional: merge the sync pull request first, so the detached repo starts from the new code.
 2. Ask GitHub Support to detach the fork. Only Support can do this: https://support.github.com/contact (choose "Repository"). Suggested text:
-   > Please detach `zayansalman/claude-code-music-career` from its fork network (parent `career-ops-hq/career-ops`). I want it as a standalone repository. I understand this cannot be undone. It currently has one fork; please tell me what happens to it.
+   > Please detach `zayansalman/AI-Music-Artist-Outreach` from its fork network (parent `career-ops-hq/career-ops`). I want it as a standalone repository. I understand this cannot be undone. It currently has one fork; please tell me what happens to it.
 3. Edit the repository description (it still says it is a fork of career-ops) and add topics, for example `music`, `claude-code`, `epk`, `independent-artist`.
 4. Check it worked:
    ```bash
-   gh repo view zayansalman/claude-code-music-career --json isFork,parent
+   gh repo view zayansalman/AI-Music-Artist-Outreach --json isFork,parent
    ```
    `isFork` should be `false`.
 

@@ -5,7 +5,7 @@
 **Do NOT open a public issue for security vulnerabilities.**
 
 Report it privately: open the repo's **Security** tab and click **Report a vulnerability**
-(https://github.com/zayansalman/claude-code-music-career/security/advisories/new). The report stays between you and the maintainer.
+(https://github.com/zayansalman/AI-Music-Artist-Outreach/security/advisories/new). The report stays between you and the maintainer.
 
 Include:
 

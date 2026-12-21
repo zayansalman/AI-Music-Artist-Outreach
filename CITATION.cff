@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use music-ops, please cite it using these metadata."
-title: "music-ops: AI Music Career Pipeline"
+message: "If you use AI Music Artist Outreach, please cite it using these metadata."
+title: "AI Music Artist Outreach: a Claude Code pipeline for independent artists"
 type: software
 authors:
   - family-names: "Khan"
     given-names: "Zayan"
-repository-code: "https://github.com/zayansalman/claude-code-music-career"
+repository-code: "https://github.com/zayansalman/AI-Music-Artist-Outreach"
 license: MIT
 keywords:
   - ai

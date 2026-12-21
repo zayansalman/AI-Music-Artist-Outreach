@@ -6,8 +6,8 @@ music-ops is a small open source project maintained in spare time.
 
 | Question type | Where |
 |---|---|
-| **Bug** (something is broken) | [GitHub Issues](https://github.com/zayansalman/claude-code-music-career/issues): use the Bug Report template |
-| **Feature idea** | [GitHub Issues](https://github.com/zayansalman/claude-code-music-career/issues): use the Feature Request template |
+| **Bug** (something is broken) | [GitHub Issues](https://github.com/zayansalman/AI-Music-Artist-Outreach/issues): use the Bug Report template |
+| **Feature idea** | [GitHub Issues](https://github.com/zayansalman/AI-Music-Artist-Outreach/issues): use the Feature Request template |
 | **Setup help** | Run `node doctor.mjs` first, then read [docs/SETUP.md](docs/SETUP.md), then open an issue |
 | **Security vulnerability** | Report privately, see [SECURITY.md](SECURITY.md) |
 
