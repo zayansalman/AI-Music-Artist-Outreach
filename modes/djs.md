@@ -12,7 +12,7 @@ Returns a ranked shortlist of DJs (and label bosses, radio hosts, podcast hosts)
 
 Any of:
 - **Genre string** — `"afro house 120bpm"`, `"organic house, downtempo, sax lead"`, `"Middle-Eastern electronic 100bpm"`
-- **Track description** — `"jazzy downtempo, 95bpm, dusty drums, SupahFunk sax, half-time hook"`
+- **Track description** — `"jazzy downtempo, 95bpm, dusty drums, live sax, half-time hook"`
 - **Track file / private link** — I'll extract genre/BPM/mood and match
 - **Refinement** — `"djs SE Asia house 120-124"` (narrow by territory), `"djs afro house UK mid-tier"` (tier + region)
 
@@ -107,9 +107,9 @@ After the user confirms which DJs to keep (`"save #1, #3, #7"`), append those ro
   bandcamp: null
   label: "Life and Death"
   last_contact: 2026-04-20
-  last_track_sent: "SupahGroove (Fantasy Induced × MESSUP)"
+  last_track_sent: "Example Track (Artist Name)"
   reply: null               # null | no-reply | replied-no | replied-yes | played-it
-  notes: "Plays a lot of SupahFunk-adjacent jazz-electronic"
+  notes: "Plays a lot of jazz-electronic"
 ```
 
 ## Hard rules
@@ -119,7 +119,7 @@ After the user confirms which DJs to keep (`"save #1, #3, #7"`), append those ro
 - **Instagram first.** Unless the DJ explicitly says "demos only to {email}" on their bio, lead with IG.
 - **Honor per-DJ submission rules.** If bio says "no demos via DM" → skip IG, use email. If bio says "Groover / SubmitHub only" → route through that.
 - **Genre honesty.** If a DJ plays melodic techno and your track is jazz-downtempo, don't force-fit them just to pad the list. 8 good matches > 15 mediocre.
-- **Duo credit.** When the track is `Zayan Khan × SupahFunk`, reflect that in the DM — don't claim solo authorship of duo work.
+- **Credit honestly.** If the track is a collaboration or a duo release (see `projects` and `live_performance` in `config/profile.yml`), say so in the DM; never claim solo authorship of shared work.
 - **Never send on behalf.** Music-ops drafts the DM; user sends it manually.
 - **Log everything.** Every DM drafted / sent goes into `data/djs.yml` with `last_contact` and `last_track_sent`, so the next query can dedup and so `/music-ops patterns` can analyze reply rates.
 

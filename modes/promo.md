@@ -23,7 +23,7 @@ Write to: `output/promo/{release-slug}/campaign-{YYYY-MM-DD}.md`
 Structure:
 
 ### Block A — Release summary
-- Title, project (Zayan Khan / Bedheadz / Fantasy Induced × MESSUP), release date, label if any, genres
+- Title, project or alias (from `projects` in `config/profile.yml`), release date, label if any, genres
 - Elevator line (one sentence describing the track for curators)
 - Reference artists / playlists / scenes the track sits in
 - Assets ready: ISRC, album art (3000×3000), Spotify/SC links, press photo, bio (80w), one-sheet
@@ -78,31 +78,31 @@ For each: avg placement rate, cost, curator list relevance to genre, genre tag t
 
 ### Block D — Drafts (short, numbered)
 For each target segment, ready-to-send templates personalized with:
-- Zayan's identity (from `config/profile.yml` and `epk.md`)
+- The artist's identity (from `config/profile.yml` and `epk.md`)
 - Track-specific hook (one specific, truthful detail about the track)
 - Platform-specific ask (feature / playlist add / premiere / mix slot)
 - 180-word cap; no false flattery; no stream inflation
 
 **Example blog pitch (shape):**
-> Subject: Zayan Khan (Dhaka) — new [genre] cut / [Homegrown India / Border Movement] previously
-> Hi [editor], short note — I'm Zayan Khan, Dhaka-based electronic producer (10+ yrs, 500K+ plays, 3 projects). You've covered my previous work [link], thought you might like this next one. [Track name] drops [date] — [one-sentence hook: e.g. "house cut built around a sampled Bengali vocal line, 124bpm, nods to Midland and Peach"]. Private link: [URL]. Happy to send stems / interview / premiere window if it clicks. — Z
+> Subject: [Artist] ([city]) — new [genre] cut / [outlet that covered an earlier release]
+> Hi [editor], short note — I'm [Artist], [city]-based [genre] producer ([years] years, [plays figure from profile.yml]). You've covered my previous work [link], thought you might like this next one. [Track name] drops [date] — [one-sentence hook: e.g. "house cut built around a sampled tram bell, 124bpm, nods to two artists the editor has covered"]. Private link: [URL]. Happy to send stems / interview / premiere window if it clicks. — [first name]
 
 **Example playlist curator pitch:**
 > Subject: [Track] for [Playlist name]
-> Hi — Zayan Khan here, Dhaka electronic producer, 500K+ plays across projects. Submitting [track] for [playlist] — sits alongside [2 reference artists already on the playlist]. Spotify: [URL]. Thanks for a listen.
+> Hi — [Artist] here, [city] [genre] producer. Submitting [track] for [playlist] — sits alongside [2 reference artists already on the playlist]. Spotify: [URL]. Thanks for a listen.
 
 ### Block E — Budget & tracking
 - **SubmitHub premium credits:** target spend $[X], expected yield [Y] placements
 - **Musosoup / Groover / Playlist Push:** if used
 - **Paid ad amplification:** only for tracks already gaining traction (Meta + YouTube)
-- **Tracking:** every pitch logged to `data/submissions.md` with status (Drafted/Sent/Heard-back/Placed/Ghosted/Rejected) and channel
+- **Tracking:** every pitch logged to `data/submissions.md` with a status from `templates/states.yml` (Drafted, Sent, In conversation, Featured, Ghosted, Declined (them)) and the channel in Notes, via `batch/tracker-additions/` and `node merge-tracker.mjs`
 
 ### Block F — Success metrics
 For each track: starting plays, 30-day target, 90-day target, driver channels. Be honest — if the track is a catalogue cut not a single, target 500 new Spotify plays + 1 blog feature, not 10K streams.
 
 ## Hard rules
-- **Never inflate metrics** — pull numbers from `config/profile.yml`. "500K+ total plays across projects" is fine; "500K plays on this track" is not.
+- **Never inflate metrics** — pull numbers from `config/profile.yml`. A career-wide total is fine as a career-wide total; never present it as plays on this track.
 - **Never pay-to-play editorial.** Flag any blog/playlist asking for upfront cash with no listener guarantee.
 - **Flag pitches that require the artist to follow / subscribe** to the curator — it's a signal of a scam curator network.
-- **SolO Zayan project only for releases.** Bedheadz and Fantasy Induced × MESSUP catalogue are context/credentials, not the release being pitched.
+- **One project per release.** Other aliases and past projects are context and credentials, not the release being pitched (check `projects` in `config/profile.yml` for the primary one).
 - **Honor portal ToS** — no spray-and-pray, no scraping gated curator contacts, no bulk-emailing Spotify editorial.

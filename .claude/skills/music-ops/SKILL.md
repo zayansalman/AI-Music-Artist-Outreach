@@ -3,7 +3,7 @@ name: music-ops
 description: AI music-career command center -- evaluate gigs/labels/grants, generate EPKs, scan portals, track submissions
 user_invocable: true
 args: mode
-argument-hint: "[scan | deep | epk | gig | compare | pitch | promo | djs | management | batch | tracker | pipeline | outreach | release | collab | patterns | followup]"
+argument-hint: "[auto-pipeline | scan | deep | epk | gig | compare | pitch | promo | djs | management | batch | tracker | pipeline | outreach | release | collab | offer | contract | rider | advance | interview-prep | patterns | followup]"
 ---
 
 # music-ops -- Router
@@ -23,6 +23,11 @@ Determine the mode from `{{mode}}`:
 | `epk` | `epk` |
 | `release` | `release` |
 | `collab` | `collab` |
+| `offer` | `offer` |
+| `contract` | `contract` |
+| `rider` | `rider` |
+| `advance` | `advance` |
+| `interview-prep` | `interview-prep` |
 | `tracker` | `tracker` |
 | `pipeline` | `pipeline` |
 | `pitch` | `pitch` |
@@ -62,6 +67,11 @@ Available commands:
   /music-ops epk           → Generate one-sheet EPK tailored to the target
   /music-ops release       → Evaluate a release strategy (single / EP / LP / remix)
   /music-ops collab        → Evaluate a collab or remix idea
+  /music-ops offer         → Answer an offer: counter, accept or decline (drafts only)
+  /music-ops contract      → Plain-English read of a contract (not legal advice)
+  /music-ops rider         → Technical and hospitality rider
+  /music-ops advance       → Booked to paid: confirm, travel, invoice, chase
+  /music-ops interview-prep → Prep for a press, podcast or A&R call
   /music-ops tracker       → Submission status overview
   /music-ops pitch         → Draft a pitch (label / promoter / press / playlist / sync)
   /music-ops promo         → Launch a promo campaign — blogs / playlists / radio / YT (plays + views)
@@ -73,6 +83,7 @@ Available commands:
   /music-ops followup      → Follow-up cadence: flag overdue, draft follow-ups
 
 Inbox: add URLs to data/pipeline.md → /music-ops pipeline
+First time? Run: node setup.mjs   (or: node setup.mjs --example to try a fictional artist)
 ```
 
 ---
@@ -84,12 +95,12 @@ After determining the mode, load these files before executing:
 ### Modes that require `_shared.md` + their mode file:
 Read `modes/_shared.md` + `modes/_profile.md` + `modes/{mode}.md`
 
-Applies to: `auto-pipeline`, `gig`, `compare`, `epk`, `outreach`, `pitch`, `promo`, `djs`, `management`, `pipeline`, `scan`, `batch`.
+Applies to: `auto-pipeline`, `gig`, `compare`, `epk`, `outreach`, `pitch`, `promo`, `djs`, `management`, `pipeline`, `scan`, `batch`, `offer`, `contract`, `advance`.
 
 ### Standalone modes (only their mode file + `_profile.md`):
 Read `modes/_profile.md` + `modes/{mode}.md`
 
-Applies to: `deep`, `release`, `collab`, `tracker`, `patterns`, `followup`.
+Applies to: `deep`, `release`, `collab`, `tracker`, `patterns`, `followup`, `rider`, `interview-prep`.
 
 ---
 
