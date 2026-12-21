@@ -1,10 +1,16 @@
 # AI Music Artist Outreach
 
+<p align="center"><img src="docs/hero-banner.jpg" alt="Music-Ops: run your music career pipeline from Claude Code" width="720"></p>
+
+[![Tests](https://github.com/zayansalman/AI-Music-Artist-Outreach/actions/workflows/test.yml/badge.svg)](https://github.com/zayansalman/AI-Music-Artist-Outreach/actions/workflows/test.yml) [![MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Claude Code](https://img.shields.io/badge/built%20for-Claude%20Code-d97757.svg)](https://claude.com/claude-code)
+
 **Run your music career pipeline from Claude Code.** For independent artists who pitch labels, book gigs, apply for grants and chase press by hand.
 
 Paste in a festival call, a label demo page or a grant. Music-Ops scores it against *your* profile, tells you whether it is worth your time, drafts the pitch, builds a one-page EPK, and tracks every submission and follow-up. **It drafts. You send.** It never emails, signs or pays for you.
 
 It is built for electronic and club artists, but the nine opportunity types (festival, club, label, promo, press, grant, sync, brand, management) fit most independent musicians.
+
+<p align="center"><img src="docs/demo.gif" alt="Music-Ops scoring a festival call and drafting a pitch" width="640"></p>
 
 ## Try it in two minutes (no setup, no real data)
 
