@@ -4,31 +4,32 @@
 
 **Do NOT open a public issue for security vulnerabilities.**
 
-Instead, please email **hi@santifer.io** with:
+Report it privately: open the repo's **Security** tab and click **Report a vulnerability**
+(https://github.com/zayansalman/claude-code-music-career/security/advisories/new). The report stays between you and the maintainer.
 
-1. Description of the vulnerability
+Include:
+
+1. What the problem is
 2. Steps to reproduce
-3. Potential impact
-4. Suggested fix (if any)
+3. Who or what it affects
+4. A suggested fix, if you have one
 
-You will receive a response within 72 hours. We will work with you to understand and address the issue before any public disclosure.
+You will get a reply within 7 days. We fix first, then disclose, and credit you unless you prefer not to be named.
 
 ## Scope
 
-Security issues in the following are in scope:
+In scope:
 
-- **Scripts** (`*.mjs`) — command injection, path traversal, SSRF
-- **Dashboard** (`dashboard/`) — any Go binary vulnerabilities
-- **Templates** (`templates/`) — XSS in generated HTML/PDF
-- **Configuration** — secrets exposure, unsafe defaults
+- **Scripts** (`*.mjs`): command injection, path traversal, requests to private addresses
+- **Templates** (`templates/`): script injection in the generated EPK HTML or PDF
+- **Configuration**: secrets exposure, unsafe defaults, private files ending up in git
+- **Agent instructions** (`CLAUDE.md`, `modes/`, `batch/`): text on a web page, in a demo-submission form or in an email that makes the agent write files outside a mode's normal output, reveal secrets, or send or submit anything the artist has not approved
 
 ## Out of Scope
 
-- Issues in third-party dependencies (report upstream)
-- Issues requiring physical access to the user's machine
-- Social engineering attacks
-- career-ops is a local tool — there is no hosted service to attack
+- Problems in third-party dependencies (report them upstream)
+- Anything that needs physical access to your machine
+- Social engineering
+- Hosted attacks: music-ops runs locally, there is no server of ours to attack
 
-## Disclosure Policy
-
-We follow coordinated disclosure. Once a fix is released, we will credit the reporter (unless they prefer anonymity) in the release notes.
+"Local" does not mean "unreachable". If something only needs you to run music-ops and browse normally, it is in scope.

@@ -1,73 +1,82 @@
-# Contributing to Career-Ops
+# Contributing to music-ops
 
-Thanks for your interest in contributing! Career-Ops is built with Claude Code, and you can use it for development too.
+Thanks for helping. music-ops is built with Claude Code, and you can use it to work on itself.
 
-## Before Submitting a PR
+## Before you send a pull request
 
-**Please open an issue first to discuss the change you'd like to make.** This helps us align on direction before you invest time coding.
+Open an issue first for anything bigger than a bug fix, and wait for a yes. That saves you building something we cannot take.
 
-PRs without a corresponding issue may be closed if they don't align with the project's architecture or goals.
+A good pull request fixes a listed bug or adds something we agreed on, says what changed and why, and keeps the project simple.
 
-### What makes a good PR
-- Fixes a bug listed in Issues
-- Addresses a feature request that was discussed and approved
-- Includes a clear description of what changed and why
-- Follows the existing code style and project philosophy (simple, minimal, quality over quantity)
+## Quick start
 
-## Quick Start
+1. Open an issue.
+2. Fork the repo and make a branch.
+3. Make the change.
+4. Run the checks (below).
+5. Open a pull request that links the issue.
 
-1. Open an issue to discuss your idea
-2. Fork the repo
-3. Create a branch (`git checkout -b feature/my-feature`)
-4. Make your changes
-5. Test with a fresh clone (see [docs/SETUP.md](docs/SETUP.md))
-6. Commit and push
-7. Open a Pull Request referencing the issue
+## What to contribute
 
-## What to Contribute
+Good first contributions:
+- Festivals, labels, grants and sync libraries for `templates/portals.example.yml` (public pages only)
+- Better wording in modes, from how artists really work
+- Fictional example artists in `examples/` for other genres and passports
+- Docs fixes
 
-**Good first contributions:**
-- Add companies to `templates/portals.example.yml`
-- Translate modes to other languages
-- Improve documentation
-- Add example CVs for different roles (in `examples/`)
-- Report bugs via [Issues](https://github.com/santifer/career-ops/issues)
+Bigger ones:
+- Scoring changes in `modes/_shared.md`
+- New modes in `modes/`
+- Script improvements (`*.mjs`)
 
-**Bigger contributions:**
-- New evaluation dimensions or scoring logic
-- Dashboard TUI features (in `dashboard/`)
-- New skill modes (in `modes/`)
-- Script improvements (`.mjs` utilities)
+## Rules
 
-## Guidelines
+- Scripts handle missing files without crashing, refuse arguments they do not know, and write files atomically.
+- Never commit private data: your bio, profile, tracker, reports, contracts, fees. The `No private data in PRs` check blocks it. Use fictional data in `examples/`.
+- Mode files never hardcode one artist's facts. They read `config/profile.yml` and `modes/_profile.md`.
+- Numbers an artist quotes come from their own files, never from a mode.
 
-- Keep modes language-agnostic when possible (Claude handles both EN and ES)
-- Scripts should handle missing files gracefully (check `existsSync` before `readFileSync`)
-- Dashboard changes require `go build` — test with real data before submitting
-- Don't commit personal data (cv.md, profile.yml, applications.md, reports/)
+## What we do not accept
 
-## What we do NOT accept
+- Scraping behind a login, getting around captchas or robots.txt, or anything else that breaks a platform's terms.
+- Anything that sends a pitch, demo or application without the artist reading it first. music-ops drafts; the artist sends.
+- Pay-to-play features (buying plays, followers or placement).
+- New outside API dependencies without an issue first.
+- Real personal data of any kind.
 
-- **PRs that scrape platforms prohibiting automated access** (LinkedIn, etc.). We actively reject these to respect third-party ToS.
-- **PRs that enable auto-submitting applications** without human review. career-ops is a decision-support tool, not a spam bot.
-- **PRs that add external API dependencies** without prior discussion in an issue.
-- **PRs containing personal data** (real CVs, emails, phone numbers). Use `examples/` with fictional data instead.
-
-## Development
+## Checks
 
 ```bash
-# Scripts
-npm run doctor                # Setup validation
-node verify-pipeline.mjs     # Health check
-node cv-sync-check.mjs        # Config check
-
-# Dashboard
-cd dashboard && go build -o career-dashboard .
-./career-dashboard --path ..
+npm install
+npm test                      # unit tests
+node setup.mjs --example      # try the fictional artist (use MUSIC_OPS_ROOT=/tmp/x to keep it out of your folder)
+node doctor.mjs --check-data
+node build-epk.mjs --example --html-only
 ```
 
-## Need Help?
+A PDF test runs when `MUSIC_OPS_CHROME` points at a Chrome or Chromium binary.
 
-- [Join the Discord](https://discord.gg/8pRpHETxa4) — fastest way to get answers and connect with other contributors
-- [Open an issue](https://github.com/santifer/career-ops/issues)
-- [Read the architecture docs](docs/ARCHITECTURE.md)
+## Syncing from career-ops
+
+music-ops started from [career-ops](https://github.com/career-ops-hq/career-ops) (MIT). The two share no git history, so `git merge` and GitHub's Sync fork button do not work. We read upstream's releases and port what helps a musician. Do this every few months, or when `node update-system.mjs check --upstream` says there is a newer release.
+
+1. **Add the remote once** (named `upstream`, fetch only):
+   ```bash
+   git remote add upstream https://github.com/career-ops-hq/career-ops.git   # or: git remote set-url upstream ...
+   git remote set-url --push upstream DISABLED
+   ```
+2. **Check for news:** `node update-system.mjs check --upstream`. It compares the release in `.upstream.json` with upstream's latest tag.
+3. **Fetch and read:**
+   ```bash
+   git fetch upstream --no-tags
+   git worktree add ../career-ops-upstream upstream/main
+   ```
+   Read upstream's `CHANGELOG.md` from the version in `.upstream.json` up. Compare any file with `diff -u ../career-ops-upstream/<file> <file>`.
+4. **Sort every change** into take, skip or adapt using the table in [docs/UPSTREAM.md](docs/UPSTREAM.md).
+5. **Apply on a branch** named `sync/career-ops-X.Y.Z`: one area per commit, so each one reads and reverts on its own.
+6. **Run the checks** above. A script you took must pass `npm test` and a run on the example artist.
+7. **Record it:** update `basedOn` and `reviewedThrough` in `.upstream.json`, and add a dated entry to the sync log in `docs/UPSTREAM.md`.
+8. **Open a pull request** with a plain-language list of what was taken, skipped and adapted.
+9. Clean up: `git worktree remove ../career-ops-upstream`.
+
+Keep upstream's copyright line in `LICENSE`. We never push to upstream.
