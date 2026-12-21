@@ -85,7 +85,7 @@ If ANY are missing -> short onboarding: ask for the missing pieces, create them,
 
 **Exception:** opportunity is explicitly scoped as a **DJ set only** (no live instruments, no stage setup for them) → solo Zayan is fine and the `dj_solo_club` band applies. When unclear, ask the promoter.
 
-SupahFunk (real name: Shadwaan) plays saxophone, guitar, and grooveboxes. He founded Sauce.koi and Off Record, is resident at Butternote Jazz Cafe, and has played Burning Crab Festival and Mixmag Lab Dhaka. Full details in `modes/_profile.md` and `epk.md`.
+SupahFunk plays saxophone, guitar, and grooveboxes. He founded Sauce.koi and Off Record, is resident at Butternote Jazz Cafe, and has played Burning Crab Festival and Mixmag Lab Dhaka. Full details in `modes/_profile.md` and `epk.md`.
 
 ## Archetypes (Opportunity Types)
 
