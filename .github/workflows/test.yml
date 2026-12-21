@@ -41,4 +41,4 @@ jobs:
           node setup.mjs --example
           node doctor.mjs --check-data
           node sync-check.mjs
-          node build-epk.mjs --example --html-only --out "$MUSIC_OPS_ROOT/epk"
+          node build-epk.mjs --example --html-only --out="$MUSIC_OPS_ROOT/epk"
