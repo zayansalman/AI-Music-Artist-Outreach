@@ -2,6 +2,8 @@
 # Used by normalize-statuses.mjs to keep data/submissions.md clean.
 
 states:
+  - "Evaluated"           # scored, no pitch yet
+  - "Skipped"             # scored below your bar, or decided not to pursue
   - "Drafted"              # pitch/demo/EPK written but not sent
   - "Ready to send"        # approved by artist, awaiting send
   - "Sent"                 # outreach out
@@ -25,10 +27,17 @@ archetype_options:
   - "Festival"
   - "Club / Residency"
   - "Label Release"
-  - "Sync / Licensing"
+  - "Promo / Streams"
+  - "Press / Interview"
   - "Grant / Residency / Fellowship"
-  - "Press / Radio / Playlist"
+  - "Sync / Licensing"
   - "Brand / Commercial"
+  - "Management"
+
+# Tracker columns, in order (data/submissions.md):
+# | # | Logged | Archetype | Target | Territory | Score | Status | Sent | Report | Notes |
+# Follow-up log (data/follow-ups.md): | # | Row | Date | Target | Channel | Note |
+# Mirrors lib/tracker.mjs. Change both together.
 
 territory_buckets:
   - "South Asia"

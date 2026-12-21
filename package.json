@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "description": "AI-powered music-career pipeline built on Claude Code -- gigs, labels, grants, press, sync, playlists",
   "scripts": {
+    "setup": "node setup.mjs",
     "doctor": "node doctor.mjs",
     "verify": "node verify-pipeline.mjs",
     "normalize": "node normalize-statuses.mjs",
     "dedup": "node dedup-tracker.mjs",
     "merge": "node merge-tracker.mjs",
+    "followup": "node followup-cadence.mjs --summary",
+    "patterns": "node analyze-patterns.mjs --summary",
     "epk": "node generate-pdf.mjs",
-    "sync-check": "node cv-sync-check.mjs",
-    "scan": "node scan.mjs"
+    "sync-check": "node sync-check.mjs",
+    "scan": "node scan.mjs",
+    "test": "node --test "tests/*.test.mjs""
   },
   "keywords": [
     "music",
@@ -33,5 +37,8 @@
   "dependencies": {
     "js-yaml": "^4.1.1",
     "playwright": "^1.58.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
