@@ -1,105 +1,20 @@
-# Getting Started with Music-Ops
+# Getting started
 
-You've got a fully-seeded music-career AI pipeline. Here's how to light it up.
+1. **Install:** Node 20+, Claude Code, then `npm install`.
+2. **Try the example:** `node setup.mjs --example`, then `claude` and type `/music-ops`.
+3. **Make it yours:** `node setup.mjs` (blank), `claude`, answer Claude's questions. It fills `config/profile.yml`, `epk.md` and `modes/_profile.md`.
+4. **Check:** `node doctor.mjs` and `node sync-check.mjs`.
+5. **First real opportunity:** paste a URL or the call text after `/music-ops`.
 
-## 1. Push to GitHub (one-time)
+## A normal week
 
-The repo is already git-initialised with your first commit. To push it to your GitHub:
+- Monday: `/music-ops scan` for new open calls, then `/music-ops pipeline` to score the inbox.
+- Pitch only what scores 4.0 or more. Read the draft, edit, send it yourself, tell Claude the date.
+- Friday: `/music-ops followup` lists who is overdue a nudge. `/music-ops tracker` shows the whole picture.
+- Offer lands: `/music-ops offer`, then `contract` and `rider`. Booked: `/music-ops advance`.
 
-```bash
-cd "~/Documents/Claude/Projects/Artist EPK/music-ops"
+## If something looks wrong
 
-# Option A: using the gh CLI (recommended)
-gh repo create music-ops --public --source=. --remote=origin --push
-
-# Option B: manual — create an empty repo on github.com first, then:
-git remote add origin https://github.com/<your-username>/claude-code-music-career.git
-git branch -M main
-git push -u origin main
-```
-
-## 2. First-run setup
-
-```bash
-cd "~/Documents/Claude/Projects/Artist EPK/music-ops"
-
-# Install dependencies
-npm install
-npx playwright install chromium
-
-# Copy the example configs into their live locations
-cp config/profile.example.yml config/profile.yml
-cp templates/portals.example.yml portals.yml
-cp modes/_profile.template.md modes/_profile.md  # if not already present
-
-# Sanity check
-node doctor.mjs
-```
-
-Your identity is already pre-seeded in `epk.md`, `config/profile.example.yml`,
-and `modes/_profile.md` based on your artist profile (Dhaka-based electronic
-producer, BD passport, 500K+ plays, UK background, Naya Beat / SE-Asia /
-EU-costs-covered priorities). Review and tweak.
-
-## 3. Run it in Claude Code
-
-```bash
-cd "~/Documents/Claude/Projects/Artist EPK/music-ops"
-claude
-```
-
-Inside Claude Code, try:
-
-```
-/music-ops                             # show the menu
-/music-ops scan                        # scan portals for fresh opportunities
-/music-ops gig                         # evaluate one opportunity interactively
-/music-ops epk                         # generate your one-sheet PDF
-/music-ops pitch                       # draft a targeted pitch
-/music-ops outreach                    # find A&R/booker contacts + draft first-touch
-/music-ops tracker                     # see your submission state
-```
-
-Paste a URL (a festival call, label demo page, promoter email, grant listing)
-with no sub-command and it'll auto-pipeline: detect archetype → evaluate A-F
-→ draft pitch → draft EPK → log to tracker.
-
-## 4. Your territory/visa policy (already wired in)
-
-Music-Ops knows:
-
-- **South Asia + SE Asia + GCC** → easy entry, score logistics generously
-- **EU / UK / Schengen** → HARD filter: promoter must cover flights + hotel
-  + artist-visa invitation letter. Otherwise Block C = 1, report flags it.
-- **North America** → HARD filter: promoter must cover visa fees + travel +
-  hotel + confirm 90+ days lead time for O/P visa.
-- **JP / KR / AU / NZ** → possible with promoter-sponsored visa; confirm lead-time.
-
-## 5. What's seeded vs what you customize
-
-**Seeded (ready to use):**
-- 23 city RA feeds, ~35 festivals, 20 labels, 15 grants, 6 sync houses,
-  17 press outlets, 6 playlist platforms — all in `templates/portals.example.yml`
-- Your EPK markdown + brand palette (dark/neon-lime/Space Grotesk)
-- Archetype priorities + fee targets per territory bucket
-- Hybrid producer/DJ positioning across Club / Festival / Label / Sync / Press / Grant
-
-**Edit in `modes/_profile.md` (your personalization layer):**
-- Exit narrative, pitch scripts, label/press/grant shortlists
-- Negotiation scripts, fee floors, rider
-
-**Never edit (system layer — auto-updates wipe your edits):**
-- `modes/_shared.md`, `modes/gig.md`, other modes, `*.mjs`, `CLAUDE.md`
-
-## 6. Daily loop
-
-```
-/music-ops scan         # Monday: scan portals
-/music-ops batch        # evaluate everything in the inbox
-/music-ops tracker      # see what's in play
-/music-ops followup     # Friday: flag overdue, draft follow-ups
-/music-ops patterns     # monthly: analyse rejection silence patterns
-```
-
-That's it. Music-Ops is a filter, not a spray-and-pray tool — expect it to
-skip more than it ships.
+- `node doctor.mjs` says what is missing.
+- `node verify-pipeline.mjs` checks the tracker is tidy; `node normalize-statuses.mjs` and `node dedup-tracker.mjs` fix the usual mess.
+- Ask Claude. It knows the files.

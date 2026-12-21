@@ -1,110 +1,42 @@
 # Architecture
 
-## System Overview
+Claude Code is the engine. Markdown files are the instructions and the data. Small Node scripts do the maths so Claude never has to.
 
 ```
-                    ┌─────────────────────────────────┐
-                    │         Claude Code Agent        │
-                    │   (reads CLAUDE.md + modes/*.md) │
-                    └──────────┬──────────────────────┘
-                               │
-            ┌──────────────────┼──────────────────────┐
-            │                  │                       │
-     ┌──────▼──────┐   ┌──────▼──────┐   ┌───────────▼────────┐
-     │ Single Eval  │   │ Portal Scan │   │   Batch Process    │
-     │ (auto-pipe)  │   │  (scan.md)  │   │   (batch-runner)   │
-     └──────┬──────┘   └──────┬──────┘   └───────────┬────────┘
-            │                  │                       │
-            │           ┌──────▼──────┐          ┌────▼─────┐
-            │           │ pipeline.md │          │ N workers│
-            │           │ (URL inbox) │          │ (claude -p)
-            │           └─────────────┘          └────┬─────┘
-            │                                          │
-     ┌──────▼──────────────────────────────────────────▼──────┐
-     │                    Output Pipeline                      │
-     │  ┌──────────┐  ┌────────────┐  ┌───────────────────┐  │
-     │  │ Report.md│  │  PDF (HTML  │  │ Tracker TSV       │  │
-     │  │ (A-F eval)│  │  → Puppeteer)│  │ (merge-tracker)  │  │
-     │  └──────────┘  └────────────┘  └───────────────────┘  │
-     └────────────────────────────────────────────────────────┘
-                               │
-                    ┌──────────▼──────────┐
-                    │  data/applications.md │
-                    │  (canonical tracker)  │
-                    └──────────────────────┘
+config/profile.yml      who you are: fees, live format, passport and visa regions
+modes/_profile.md       your taste: target labels, voice, negotiation lines
+epk.md                  your master bio and credits
+article-digest.md       proof points (streams, plays, press), quoted exactly
+portals.yml             where the scanner looks
+
+modes/_shared.md        system: archetypes, scoring, tracker contract, guardrails
+modes/*.md              one file per command (gig, pitch, epk, offer, ...)
+.claude/skills/music-ops/SKILL.md   routes /music-ops <word> to a mode
+
+data/submissions.md     the tracker        data/follow-ups.md   nudges sent
+reports/                one evaluation per opportunity
+output/                 PDFs and pitch drafts
 ```
 
-## Evaluation Flow (Single Offer)
+## Layers
 
-1. **Input**: User pastes JD text or URL
-2. **Extract**: Playwright/WebFetch extracts JD from URL
-3. **Classify**: Detect archetype (1 of 6 types)
-4. **Evaluate**: 6 blocks (A-F):
-   - A: Role summary
-   - B: CV match (gaps + mitigation)
-   - C: Level strategy
-   - D: Comp research (WebSearch)
-   - E: CV personalization plan
-   - F: Interview prep (STAR stories)
-5. **Score**: Weighted average across 10 dimensions (1-5)
-6. **Report**: Save as `reports/{num}-{company}-{date}.md`
-7. **PDF**: Generate ATS-optimized CV (`generate-pdf.mjs`)
-8. **Track**: Write TSV to `batch/tracker-additions/`, auto-merged
+User layer (yours, never committed, never updated): the profile, EPK, digest, portals, `data/`, `reports/`, `output/`, `press-kit/`.
+System layer (safe to update): modes, scripts, `lib/`, templates, `batch/`, `tests/`. Full list in [DATA_CONTRACT.md](../DATA_CONTRACT.md).
 
-## Batch Processing
+Rule: a mode never contains one artist's facts. It reads the profile.
 
-The batch system processes multiple offers in parallel:
+## Flow
 
-```
-batch-input.tsv    →  batch-runner.sh  →  N × claude -p workers
-(id, url, source)     (orchestrator)       (self-contained prompt)
-                           │
-                    batch-state.tsv
-                    (tracks progress)
-```
+1. Input: a URL, pasted text, or an inbox line in `data/pipeline.md`.
+2. Evaluate: archetype, then blocks A-G in `modes/gig.md`. Score formula: `0.25A + 0.25B + 0.30C + 0.20D + E`, clamped 1.0-5.0.
+3. Log: write a row file to `batch/tracker-additions/`, run `node merge-tracker.mjs`. Nothing else edits the tracker.
+4. Draft: pitch, EPK, rider. You read and send.
+5. Follow up: `node followup-cadence.mjs` says who is due.
 
-Each worker is a headless Claude instance (`claude -p`) that receives the full `batch-prompt.md` as context. Workers produce:
-- Report .md
-- PDF
-- Tracker TSV line
+## Shared code
 
-The orchestrator manages parallelism, state, retries, and resume.
+`lib/tracker.mjs` holds the table parser, status and archetype vocab and safe writes. Every tracker script uses it, so there is one definition of a row.
 
-## Data Flow
+## Batch
 
-```
-cv.md                    →  Evaluation context
-article-digest.md        →  Proof points for matching
-config/profile.yml       →  Candidate identity
-portals.yml              →  Scanner configuration
-templates/states.yml     →  Canonical status values
-templates/cv-template.html → PDF generation template
-```
-
-## File Naming Conventions
-
-- Reports: `{###}-{company-slug}-{YYYY-MM-DD}.md` (3-digit zero-padded)
-- PDFs: `cv-candidate-{company-slug}-{YYYY-MM-DD}.pdf`
-- Tracker TSVs: `batch/tracker-additions/{id}.tsv`
-
-## Pipeline Integrity
-
-Scripts maintain data consistency:
-
-| Script | Purpose |
-|--------|---------|
-| `merge-tracker.mjs` | Merges batch TSV additions into applications.md |
-| `verify-pipeline.mjs` | Health check: statuses, duplicates, links |
-| `dedup-tracker.mjs` | Removes duplicate entries by company+role |
-| `normalize-statuses.mjs` | Maps status aliases to canonical values |
-| `cv-sync-check.mjs` | Validates setup consistency |
-
-## Dashboard TUI
-
-The `dashboard/` directory contains a standalone Go TUI application that visualizes the pipeline:
-
-- Filter tabs: All, Evaluada, Aplicado, Entrevista, Top >=4, No Aplicar
-- Sort modes: Score, Date, Company, Status
-- Grouped/flat view
-- Lazy-loaded report previews
-- Inline status picker
+`batch/batch-runner.sh` starts one headless `claude -p` worker per opportunity, limited to Read, WebFetch and WebSearch. Workers print one tab-separated line; the runner turns it into a tracker addition and runs merge and verify. State is in `batch/batch-state.tsv`, so a stopped run resumes.

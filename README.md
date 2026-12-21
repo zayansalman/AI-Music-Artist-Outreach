@@ -1,195 +1,70 @@
 # Music-Ops
 
-<p align="center">
-  <em>I spent years pitching labels, festivals, and promoters the hard way.<br>
-  Now my AI runs the pipeline.</em><br>
-  <strong>Music-Ops turns Claude Code into a music-career command center.</strong>
-</p>
+**Run your music career pipeline from Claude Code.** For independent artists who pitch labels, book gigs, apply for grants and chase press by hand.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Claude_Code-000?style=flat&logo=anthropic&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white" alt="Playwright">
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT">
-</p>
+Paste in a festival call, a label demo page or a grant. Music-Ops scores it against *your* profile, tells you whether it is worth your time, drafts the pitch, builds a one-page EPK, and tracks every submission and follow-up. **It drafts. You send.** It never emails, signs or pays for you.
 
----
+It is built for electronic and club artists, but the nine opportunity types (festival, club, label, promo, press, grant, sync, brand, management) fit most independent musicians.
 
-## What it is
+## Try it in two minutes (no setup, no real data)
 
-Music-Ops is a hard fork of [santifer/career-ops](https://github.com/santifer/career-ops) re-engineered for **independent electronic music artists**. Same agentic architecture (Claude Code + modes + portal scanner + parallel workers + markdown tracker), different domain: **gigs, festivals, labels, sync, grants, press, playlists**.
-
-Built for Zayan Khan ([zayankhanmusic.netlify.app](https://zayankhanmusic.netlify.app)) -- Dhaka-based electronic producer with UK roots, 500K+ plays across three aliases, targeting SE Asia, EU, NA (EU/NA **full-cost-covered only** due to Bangladeshi passport + Dhaka base).
-
-**It's a filter, not a spray-and-pray tool.** Music-Ops stops you pitching the wrong label, the wrong club, the wrong festival, and helps you land the few that are actually worth your time.
-
-## Features
-
-| Feature | Description |
-|---------|-------------|
-| **Auto-pipeline** | Paste a URL -> evaluation + EPK + drafted pitch + tracker row |
-| **7-archetype scoring** | Festival / Club / Label / Sync / Grant / Press / Brand, each with its own weights |
-| **Visa-aware logistics** | Hard filter: EU/NA bookings auto-score 1 unless full cost coverage + visa letter confirmed |
-| **EPK generator** | One-page tailored press-kit PDF per opportunity, matching your brand palette |
-| **Portal scanner** | RA / Dice / Bandsintown by city + label demo pages + grant feeds + sync briefs |
-| **Batch processor** | Parallel evaluation of 10+ opportunities with `claude -p` workers |
-| **Follow-up cadence** | Flags overdue submissions, drafts follow-ups |
-| **Pay-to-play detection** | Block G flags ticket-sale, ad-spend, placement-fee schemes |
-| **Human-in-the-loop** | Music-Ops **never** sends a pitch. Drafts only; you always press send. |
-| **Story bank** | STAR+R answers accumulate across interviews / pitches for reuse |
-
-## Architecture
-
-```
-music-ops/
-├── CLAUDE.md                    # Agent instructions
-├── epk.md                       # Your master EPK (create from template)
-├── article-digest.md            # Proof points (optional but powerful)
-├── config/
-│   └── profile.example.yml      # Artist identity + fee targets + visa rules
-├── modes/                       # 17 skill modes
-│   ├── _shared.md               # System: archetypes, scoring, territory rules
-│   ├── _profile.template.md     # USER: copy to _profile.md, customize
-│   ├── gig.md                   # A-G evaluation
-│   ├── epk.md                   # PDF generation
-│   ├── pitch.md                 # Draft pitch message
-│   ├── outreach.md              # Find contacts + first touch
-│   ├── scan.md                  # Portal scanner
-│   ├── batch.md                 # Parallel workers
-│   ├── compare.md               # Rank opportunities
-│   ├── deep.md                  # Deep label/festival research
-│   ├── auto-pipeline.md         # End-to-end when you just paste a URL
-│   ├── tracker.md               # Status overview
-│   ├── patterns.md              # Rejection pattern analysis
-│   ├── followup.md              # Cadence tracker
-│   ├── release.md               # Release strategy eval
-│   ├── collab.md                # Collab/remix eval
-│   ├── interview-prep.md        # Press / podcast prep
-│   └── pipeline.md              # Inbox processor
-├── templates/
-│   ├── epk-template.html        # One-sheet EPK template (brand-matched)
-│   ├── portals.example.yml      # Scanner config template
-│   └── states.yml               # Canonical submission statuses
-├── batch/
-│   ├── batch-prompt.md
-│   └── batch-runner.sh
-├── data/                        # Your tracker data (gitignored)
-├── reports/                     # Evaluation reports (gitignored)
-├── output/                      # Generated PDFs + pitch drafts (gitignored)
-├── press-kit/                   # Story bank + outlet intel (gitignored)
-├── fonts/                       # Space Grotesk + DM Sans
-└── dashboard/                   # (inherited Go TUI; music variant WIP)
-```
-
-## Quick Start
+You need [Node 20+](https://nodejs.org) and [Claude Code](https://claude.com/claude-code).
 
 ```bash
-# 1. Clone and install
 git clone https://github.com/zayansalman/claude-code-music-career.git
-cd claude-code-music-career && npm install
-npx playwright install chromium    # Required for EPK PDF generation
-
-# 2. Check setup
-npm run doctor                     # Validates prerequisites
-
-# 3. Configure
-cp config/profile.example.yml config/profile.yml   # Fill in your details
-cp templates/portals.example.yml portals.yml        # Customize your territories
-# Edit epk.md -- your master EPK in markdown
-# (optional) Edit article-digest.md -- proof points
-
-# 4. Personalise
-cp modes/_profile.template.md modes/_profile.md
-
-# 5. Run Claude Code in the folder
-claude
-
-# Then ask Claude Code to:
-#   "Update _profile.md with my target labels: [list]"
-#   "Add these 10 festivals to portals.yml"
-#   "Draft a pitch for Magnetic Fields 2026"
-#   "Scan for SE Asia clubs this quarter"
-
-# 6. Paste any opportunity URL:
-#   /music-ops https://magneticfields.in/apply
+cd claude-code-music-career
+npm install
+node setup.mjs --example     # fills in a fictional artist, Aria Vale
+node build-epk.mjs --example --for="Cais Records"   # one-page EPK, HTML and PDF
+claude                        # then type: /music-ops
 ```
 
-## The 17 Modes
+The example is a made-up Lisbon house and breaks artist with five tracked submissions. Ask Claude to "show my tracker" or "who is overdue a follow-up".
 
-```
-/music-ops {URL or text} → AUTO-PIPELINE: evaluate + EPK + pitch + tracker
-/music-ops pipeline      → Process pending URLs from inbox
-/music-ops gig           → Single-opportunity evaluation (A-F + G legitimacy)
-/music-ops compare       → Rank multiple opportunities side-by-side
-/music-ops outreach      → Find A&R / promoter / booker contacts + draft message
-/music-ops deep          → Deep research on a label / festival / promoter
-/music-ops epk           → Tailored one-sheet EPK (PDF)
-/music-ops release       → Evaluate a release strategy (single / EP / LP)
-/music-ops collab        → Evaluate a collab / remix idea
-/music-ops tracker       → Submission status overview
-/music-ops pitch         → Draft a pitch email (label / promoter / press / playlist / sync)
-/music-ops scan          → Scan portals and discover new opportunities
-/music-ops batch         → Parallel workers for bulk evaluation
-/music-ops patterns      → Rejection / silence pattern analysis
-/music-ops followup      → Cadence tracker (flag overdue, draft follow-ups)
-/music-ops interview-prep → Press / podcast / A&R call prep (story bank)
+## Set it up for you
+
+```bash
+node setup.mjs     # blank templates
+claude             # Claude asks a few plain questions and fills them in
 ```
 
-## Seeded Portals (out of the box)
+Claude asks for your stage name, city and passport, links, live format (solo, duo, band), a rough fee floor and a bio paragraph. Nothing is invented: unknown numbers stay blank. Then `node doctor.mjs` checks everything is in place.
 
-**RA event feeds by city** -- Bangkok, Singapore, Kuala Lumpur, Jakarta, Bali, Ho Chi Minh City, Hanoi, Manila, Colombo, Mumbai, Delhi, Bangalore, Goa, Dubai, Berlin, London, Amsterdam, Barcelona, Paris, NYC, LA, Detroit, Montreal.
+PDFs need Chrome or Chromium (`npx playwright install chromium`, or point `MUSIC_OPS_CHROME` at a Chrome you already have).
 
-**Festivals** -- Wonderfruit, Epizode, Ultra Bali, Zoukout, Good Vibes Malaysia, Maho Rasop, Djakarta Warehouse Project, Magnetic Fields, Echoes of Earth, Sunburn, Wild City Festival, Ziro, Sonar, CTM, Unsound, Dekmantel, Lente Kabinet, Nuits Sonores, DGTL, Draaimolen, Field Day, Boiler Room, Primavera Sound, Melt, Exit, Kappa Futur, Movement Detroit, MUTEK Montreal, MUTEK Mexico, CRSSD, Sole DXB, MDLBeast Soundstorm.
+## What you do by hand
 
-**Labels (demo pages)** -- Naya Beat, Krunk, Wild City, Ninja Tune, Warp, XL, Brainfeeder, Mad Decent, Hyperdub, Hessle Audio, Innervisions, Afterlife, Keinemusik, Diynamic, Anjunadeep, Anjunabeats, Higher Ground, Nervous Horizon, Livity Sound, Night Slugs.
+- Fill in your profile and EPK once, and keep your numbers true.
+- Read every draft, then send it yourself.
+- Log the date you sent (the tracker does the follow-up maths).
+- Check anything flagged as pay-to-play or a visa risk with the promoter.
+- Contracts and money: Music-Ops reads and explains, it is not legal advice. Ask a lawyer or your collecting society.
 
-**Grants / Residencies** -- British Council DYCP + ICG, Prince Claus Fund, Asian Cultural Council, New Music USA, Bengal Foundation, Goethe-Institut, Creative Capital, Spotify EQUAL, Keychange, OSSOM, Amplify10, Music Moves Europe, PRS Foundation, Arts Council England.
+## What it does
 
-**Sync** -- Musicbed, Songtradr, Marmoset, Artlist, Position Music, Epidemic Sound.
+| Command | Does |
+|---------|------|
+| `/music-ops <url or text>` | Score it, log it, and draft a pitch if it is worth it |
+| `gig` · `compare` · `deep` | Full A-G evaluation, rank several, research a label or promoter |
+| `pitch` · `outreach` · `epk` | Draft the message, find the named person, build the EPK |
+| `promo` · `djs` · `management` | Release campaign, DJs who play your sound, managers to approach |
+| `release` · `collab` | Dated release plan, collab or remix check |
+| `offer` · `contract` · `rider` · `advance` | Answer an offer, read a contract in plain English, write a rider, run booked-to-paid |
+| `scan` · `pipeline` · `batch` | Look for open calls, work through an inbox, score many at once |
+| `tracker` · `followup` · `patterns` | Overview, who is overdue, what replies and what goes quiet |
 
-**Press / Radio** -- Mixmag Asia, Mixmag, DJ Mag, Resident Advisor, Wild City, Crack, Dummy, Bandcamp Daily, Beatportal, NTS, Rinse, Worldwide FM, Kiosk Radio, Hor Berlin, Fault Radio, BBC 1Xtra, Pitchfork.
+A **4.5+** score means pitch now, **4.0-4.4** pitch with a specific angle, **3.5-3.9** only with a reason, under 3.5 skip. It is a filter, not spray and pray.
 
-**Playlist platforms** -- SubmitHub, Groover, Musosoup, IndieMono, Playlist Push, Spotify For Artists editorial.
+Where entry to a country needs sponsorship, an offer that does not cover flights, hotel and the visa letter is capped at 3.0. If your profile says you perform as a duo, every live pitch is priced and written for the duo. Both rules come from your profile, not from the code.
 
-## Visa / Logistics (hard rules)
+## Your files stay yours
 
-Music-Ops is visa-aware. For a Bangladeshi passport based in Dhaka:
+Your profile, EPK, tracker, reports and PDFs are never committed and never overwritten by an update. See [DATA_CONTRACT.md](DATA_CONTRACT.md). Change anything by asking Claude; personal choices go in `config/profile.yml` and `modes/_profile.md`.
 
-| Territory | Baseline | Promoter must cover |
-|-----------|----------|---------------------|
-| SE / South Asia | 4 if fee present | Fee (easy visa) |
-| GCC | 4 if fee present | Fee + hotel |
-| EU / UK / Schengen | **1 unless covered** | Flights + hotel + per-diem + visa invitation letter |
-| NA (US / CA) | **1 unless covered** | All EU above + O/P visa sponsorship + 90-day lead-time |
-| JP / KR / AU / NZ | 2 baseline | Flights + hotel + visa letter |
+## Docs
 
-Change these in `modes/_profile.md` and `config/profile.yml` if your situation differs.
-
-## Ethical Use
-
-- Music-Ops **never submits** a pitch, demo, or application automatically. It drafts; you send.
-- **Never misrepresent** plays / followers / credits. Numbers come from your `profile.yml` + `article-digest.md` and must match reality.
-- **Respect portal ToS** -- no spray-and-pray, no bulk emails to A&R, no login-walled scraping.
-- **Pay-to-play flagged.** Block G flags ticket-sale schemes, ad-spend requirements, placement fees.
-
-## Customizing
-
-Everything is designed to be edited by Claude Code itself. Open a Claude Code session in the project root and just ask:
-
-- "Change my fee targets for EU festivals to $4,000 minimum"
-- "Add Ninja Tune to my label priority list"
-- "Add these festivals to portals.yml: [paste]"
-- "Rewrite my 80-word bio to emphasise the UK years more"
-- "I just landed a mix on NTS -- add it to article-digest.md and update the credits"
-
-Your customisations live in `modes/_profile.md`, `config/profile.yml`, `epk.md`, `article-digest.md`, and `portals.yml`. Everything else is system layer and auto-updatable.
+[Getting started](GETTING_STARTED.md) · [Setup](docs/SETUP.md) · [Customising](docs/CUSTOMIZATION.md) · [Scripts](docs/SCRIPTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Staying in step with career-ops](docs/UPSTREAM.md) · [Contributing](CONTRIBUTING.md)
 
 ## Credit
 
-Music-Ops is a fork of [santifer/career-ops](https://github.com/santifer/career-ops) by Santiago Fernández de Valderrama. The architecture, scoring system, and batch-processing pattern are his. The music-industry adaptation, portal seed list, EPK template, and visa-aware logistics are this fork's contribution.
-
-If you used this, a star on the upstream repo is appreciated.
-
-## License
-
-MIT (same as upstream).
+Music-Ops started from [career-ops](https://github.com/career-ops-hq/career-ops) by Santiago Fernández de Valderrama (MIT), a Claude Code pipeline for job searches. The idea (modes, a scoring filter, a markdown tracker) is his; the music side is new. We check upstream from time to time and port fixes. MIT licence, see [LICENSE](LICENSE).

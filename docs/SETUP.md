@@ -1,68 +1,36 @@
-# Music-Ops Setup
+# Setup
 
-## 1. Prerequisites
+## You need
 
-- Node 18+
-- Claude Code CLI (`npm install -g @anthropic-ai/claude-code`)
-- A GitHub account (optional, for syncing your private tracker elsewhere)
+- Node 20 or newer
+- [Claude Code](https://claude.com/claude-code)
+- Chrome or Chromium for PDFs (optional until you build an EPK): `npx playwright install chromium`, or set `MUSIC_OPS_CHROME` to an existing Chrome binary
 
-## 2. Install
+## Install
 
 ```bash
-git clone https://github.com/zayank/music-ops.git
-cd music-ops
+git clone https://github.com/zayansalman/claude-code-music-career.git
+cd claude-code-music-career
 npm install
-npx playwright install chromium   # for EPK PDF generation
 ```
 
-## 3. Configure
+## First run
 
 ```bash
-cp config/profile.example.yml config/profile.yml
-cp templates/portals.example.yml portals.yml
-cp modes/_profile.template.md modes/_profile.md
+node setup.mjs --example   # try the fictional artist Aria Vale
+node setup.mjs             # or: blank templates for you
+node doctor.mjs            # what is missing
+node sync-check.mjs        # is your profile consistent
 ```
 
-Open each and fill in your specifics. Most of them are already seeded for Zayan's profile; replace with yours if you're forking.
+`setup.mjs` never overwrites a file you already have. It creates `config/profile.yml`, `modes/_profile.md`, `epk.md`, `article-digest.md`, `portals.yml` and the `data/` folder.
 
-## 4. Seed your EPK
+Then open `claude` in the folder. If anything is blank, Claude asks for it in plain language.
 
-Edit `epk.md` -- this is your master markdown press-kit. Keep it current; every pitch reads from it.
+## Try it somewhere else
 
-Optional: fill `article-digest.md` with press quotes, standout shows, and release metrics.
+Set `MUSIC_OPS_ROOT` to any folder to keep your data there instead of in the repo, for example `MUSIC_OPS_ROOT=$(mktemp -d) node setup.mjs --example`.
 
-## 5. Drop your assets
+## Updating
 
-- `assets/hero.jpg` -- your main press shot (1:1, 1500x1500+ recommended)
-- `assets/press-shots/` -- multiple press shots for variety
-- `assets/logo.svg` -- your logo
-
-## 6. Run Claude Code
-
-```bash
-cd music-ops
-claude
-```
-
-Then ask it anything:
-
-```
-/music-ops scan
-/music-ops https://magneticfields.in/apply
-/music-ops pitch Naya Beat
-/music-ops deep "Resident Advisor Bangkok scene"
-/music-ops tracker
-```
-
-## 7. Optional: schedule the scanner
-
-```bash
-# crontab -e
-0 8 * * * cd ~/music-ops && node scan.mjs >> logs/scan.log 2>&1
-```
-
-Weekly-batch-evaluate whatever's new:
-
-```bash
-0 9 * * 1 cd ~/music-ops && bash batch/batch-runner.sh 5
-```
+`node update-system.mjs check` looks for a new Music-Ops release. `node update-system.mjs apply` fast-forwards only and refuses if you have changed tracked files. Your own files are never touched.
