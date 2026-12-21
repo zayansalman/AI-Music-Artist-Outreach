@@ -86,7 +86,7 @@ music-ops/
 ```bash
 # 1. Clone and install
 git clone https://github.com/zayansalman/claude-code-music-career.git
-cd music-ops && npm install
+cd claude-code-music-career && npm install
 npx playwright install chromium    # Required for EPK PDF generation
 
 # 2. Check setup
