@@ -1,80 +1,49 @@
-# Batch Processing
+# Batch processing
 
-Process multiple job offers in parallel via `claude -p` workers. Each worker runs the full evaluation pipeline (A-F report + PDF + tracker line) autonomously.
+Score many opportunities at once with headless Claude workers. Each worker reads one URL and returns one line. The runner turns those lines into tracker rows. Workers are read-only (they can read files and fetch pages, nothing else) and never draft a pitch or send anything.
 
-## Quick Start
+## Quick start
 
-1. **Add offers** to `batch-input.tsv` (tab-separated: `id`, `url`, `source`, `notes`):
+1. Put opportunities in `batch/batch-input.tsv` (tab-separated, header line optional):
 
    ```tsv
    id	url	source	notes
-   1	https://jobs.example.com/role-a	LinkedIn	
-   2	https://greenhouse.io/company/role-b	Greenhouse	priority
+   1	https://example-festival.com/open-call	scan	
+   2	https://example-label.com/demos	scan	priority
    ```
 
-2. **Dry run** to preview what will be processed:
+2. Preview:
 
    ```bash
    ./batch/batch-runner.sh --dry-run
    ```
 
-3. **Run the batch**:
+3. Run:
 
    ```bash
-   ./batch/batch-runner.sh
+   ./batch/batch-runner.sh --parallel 3
    ```
 
-4. **Results** are automatically merged into `data/applications.md` and verified with `verify-pipeline.mjs` at the end of the run.
+4. Results are merged into `data/submissions.md` and checked with `verify-pipeline.mjs` at the end.
 
 ## Options
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--parallel N` | `1` | Number of concurrent `claude -p` workers |
-| `--dry-run` | off | Preview pending offers without processing |
-| `--retry-failed` | off | Only retry offers marked as `failed` in state |
-| `--start-from N` | `0` | Skip offers with ID below N |
-| `--max-retries N` | `2` | Max retry attempts per offer before giving up |
+| Flag | Default | What it does |
+|------|---------|--------------|
+| `--parallel N` | 1 | Workers at once |
+| `--dry-run` | off | Show what would run |
+| `--retry-failed` | off | Only retry failures that have attempts left |
+| `--max-retries N` | 2 | Attempts per URL before giving up |
+| `--start-from N` | 0 | Skip ids below N |
 
-## Directory Layout
+## Files
 
-```
-batch/
-  batch-runner.sh          # Orchestrator script
-  batch-prompt.md          # Prompt template sent to each worker
-  batch-input.tsv          # Input offers (you create this)
-  batch-state.tsv          # Processing state (auto-managed, resumable)
-  logs/                    # Per-offer worker logs ({report_num}-{id}.log)
-  tracker-additions/       # TSV lines produced by workers
-    merged/                # TSVs already merged into applications.md
-```
+| File | Purpose |
+|------|---------|
+| `batch-input.tsv` | Your list (private, not committed) |
+| `batch-state.tsv` | Per-id status, so a stopped run resumes |
+| `tracker-additions/` | One file per scored URL, merged by `merge-tracker.mjs` into `merged/` |
+| `logs/` | Worker error output |
+| `batch-prompt.md` | The worker's instructions |
 
-## How It Works
-
-1. **batch-runner.sh** reads `batch-input.tsv` and `batch-state.tsv` to determine which offers need processing.
-2. For each pending offer, it assigns a report number and launches a `claude -p` worker with `batch-prompt.md` as the system prompt (placeholders like `{{URL}}`, `{{REPORT_NUM}}` are resolved).
-3. Each worker evaluates the offer, writes a report to `reports/`, generates a PDF to `output/`, and writes a tracker TSV to `tracker-additions/`.
-4. After all workers finish, batch-runner calls `merge-tracker.mjs` to merge TSVs into `data/applications.md` and runs `verify-pipeline.mjs` to check integrity.
-
-## Tracker Merge
-
-Workers write one TSV per offer to `batch/tracker-additions/`. The merge script (`npm run merge`) handles:
-
-- Deduplication by company + role fuzzy match and report number
-- Column order conversion (TSV has status before score; applications.md has score before status)
-- In-place updates when a re-evaluation scores higher than the existing entry
-- Moving processed TSVs to `tracker-additions/merged/`
-
-Run `npm run merge` manually if you need to merge outside of a batch run.
-
-## Resumability
-
-`batch-state.tsv` tracks the status of every offer (`pending`, `processing`, `completed`, `failed`). If the batch is interrupted, re-running `batch-runner.sh` picks up where it left off -- completed offers are skipped automatically.
-
-A PID-based lock file (`batch-runner.pid`) prevents concurrent batch runs. If a previous run crashed, the stale lock is detected and removed automatically.
-
-## Prerequisites
-
-- `claude` CLI in PATH (Claude Max subscription for default model)
-- Node.js >= 18, Playwright chromium installed (`npm run doctor` to verify)
-- `batch-input.tsv` with at least one offer
+Rows under 3.5 are logged as `Skipped`; the rest as `Evaluated`. Use `/music-ops gig` for a full evaluation of the best ones.
