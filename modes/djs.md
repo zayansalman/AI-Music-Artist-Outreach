@@ -28,6 +28,7 @@ For each DJ, one row:
 1. @handle — Name  (tier: peer/mid/top) (territory)
    Style fit: {one line, why this DJ}
    Reach: IG={yes/no}, Email={address or "DM only"}, Label={if runs one}
+   Set moment: {timestamped set link + the track playing there, or "none found"}
    Last interaction: {from djs.yml, or "new"}
    DM draft: {80-140 chars, track-specific, name-a-detail they care about}
 ```
@@ -71,6 +72,15 @@ For each DJ, find in this priority order:
 
 **Never scrape behind login.** Only public contact info. If email isn't public, say `Email: DM only` — do not guess.
 
+### Step 3b — Find a set moment
+
+For each DJ, look for a moment in a recent public set where they played something close to the user's track. A DM that points to it shows the user listened.
+
+- Use published evidence: a timestamped tracklist (1001Tracklists, the video or mix description) or a timestamped comment naming the track.
+- Open the page and confirm the DJ, the track and the time. Link to the moment where the platform allows it (YouTube `?t=`, SoundCloud `#t=`), otherwise give the link and write the time next to it.
+- **Never guess or build a timestamp.** If nothing can be confirmed, write `Set moment: none found`. That does not drop the DJ.
+- A tracklist shows what was played, not how it sounds. Tell the user to play the moment before sending.
+
 ### Step 4 — Rank by fit × reachability
 
 Score each candidate 1–5 on:
@@ -82,7 +92,7 @@ Top of list = high on all three.
 
 ### Step 5 — Draft a DM per DJ
 
-One or two sentences. Reference something specific about *them*. Format:
+One or two sentences. Reference something specific about *them*. If Step 3b found a set moment, lead with it and put the link in the DM (the link does not count toward the length). Never mention a moment that was not confirmed. Format:
 
 > Hey [name] — made a [genre + one-detail] cut, thought it'd sit alongside your [recent set / label track / residency]. 2-min private listen? [SC/Dropbox link]
 
@@ -110,6 +120,7 @@ After the user confirms which DJs to keep (`"save #1, #3, #7"`), append those ro
   last_track_sent: "Example Track (Artist Name)"
   reply: null               # null | no-reply | replied-no | replied-yes | played-it
   notes: "Plays a lot of jazz-electronic"
+  set_ref: null             # confirmed set link with timestamp, or null
 ```
 
 ## Hard rules
