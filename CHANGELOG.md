@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/zayansalman/AI-Music-Artist-Outreach/compare/music-ops-v1.0.0...music-ops-v1.1.0) (2026-12-22)
+
+
+### Features
+
+* sync with career-ops v2.0.0 and make it an artist-first tool ([efb27fe](https://github.com/zayansalman/AI-Music-Artist-Outreach/commit/efb27feba61a6f3e644e40ff3dc165700633280b))
+
 ## [1.4.0](https://github.com/santifer/career-ops/compare/v1.3.0...v1.4.0) (2026-04-13)
 
 

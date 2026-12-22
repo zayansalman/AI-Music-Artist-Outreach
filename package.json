@@ -1,6 +1,6 @@
 {
   "name": "music-ops",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI-powered music-career pipeline built on Claude Code -- gigs, labels, grants, press, sync, playlists",
   "scripts": {
     "setup": "node setup.mjs",
